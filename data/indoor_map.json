@@ -1,0 +1,108 @@
+{
+  "name": "EC601 V0.2 Wheelchair-Aware Example Floor",
+  "nodes": [
+    {"id": "entrance", "label": "Entrance", "x": 0, "y": 0},
+    {"id": "lobby", "label": "Lobby", "x": 2, "y": 0},
+    {
+      "id": "stairs",
+      "label": "Stairs",
+      "x": 4,
+      "y": 0,
+      "wheelchair_accessible": false
+    },
+    {"id": "classroom", "label": "Classroom", "x": 6, "y": 0},
+    {"id": "narrow_door", "label": "Narrow Door", "x": 4, "y": -1.5},
+    {"id": "south_hall", "label": "South Hall", "x": 2, "y": -3},
+    {"id": "elevator", "label": "Elevator", "x": 4, "y": -3},
+    {"id": "east_hall", "label": "East Hall", "x": 6, "y": -3},
+    {"id": "restroom", "label": "Accessible WC", "x": 4, "y": -5}
+  ],
+  "edges": [
+    {
+      "source": "entrance",
+      "target": "lobby",
+      "distance": 2,
+      "wheelchair_accessible": true
+    },
+    {
+      "source": "lobby",
+      "target": "stairs",
+      "distance": 2,
+      "wheelchair_accessible": true,
+      "stairs": true,
+      "kind": "stairs",
+      "note": "Shortest route, but blocked by stairs"
+    },
+    {
+      "source": "stairs",
+      "target": "classroom",
+      "distance": 2,
+      "wheelchair_accessible": true,
+      "stairs": true,
+      "kind": "stairs"
+    },
+    {
+      "source": "lobby",
+      "target": "narrow_door",
+      "distance": 2.5,
+      "wheelchair_accessible": true
+    },
+    {
+      "source": "narrow_door",
+      "target": "classroom",
+      "distance": 2.5,
+      "wheelchair_accessible": true,
+      "stairs": false,
+      "slope": 0.04,
+      "door_width": 0.86,
+      "surface": "rough",
+      "automatic_door": false,
+      "kind": "doorway",
+      "note": "Traversable prototype shortcut with several inconvenience penalties"
+    },
+    {
+      "source": "lobby",
+      "target": "south_hall",
+      "distance": 2.5,
+      "wheelchair_accessible": true,
+      "slope": 0.01,
+      "surface": "smooth",
+      "kind": "ramp"
+    },
+    {
+      "source": "south_hall",
+      "target": "elevator",
+      "distance": 2,
+      "wheelchair_accessible": true,
+      "surface": "smooth"
+    },
+    {
+      "source": "elevator",
+      "target": "east_hall",
+      "distance": 2,
+      "wheelchair_accessible": true,
+      "surface": "smooth",
+      "kind": "elevator"
+    },
+    {
+      "source": "east_hall",
+      "target": "classroom",
+      "distance": 2.5,
+      "wheelchair_accessible": true,
+      "slope": 0.01,
+      "door_width": 1.05,
+      "surface": "smooth",
+      "automatic_door": true,
+      "kind": "doorway"
+    },
+    {
+      "source": "elevator",
+      "target": "restroom",
+      "distance": 2,
+      "wheelchair_accessible": true,
+      "door_width": 1.05,
+      "automatic_door": true,
+      "kind": "hallway"
+    }
+  ]
+}
