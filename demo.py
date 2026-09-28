@@ -1,4 +1,4 @@
-"""Run the default V0.2 wheelchair-aware routing demonstration."""
+"""Run the wheelchair-aware routing demonstration."""
 
 from wheelchair_navigation.cli import main
 

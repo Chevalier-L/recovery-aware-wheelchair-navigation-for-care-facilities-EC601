@@ -1,0 +1,26 @@
+{
+  "map": "data/assisted_care_map.json",
+  "scenarios": [
+    {
+      "id": "infeasible_shortest_path",
+      "title": "Shortest route is infeasible",
+      "start": "entrance",
+      "destination": "dining_room",
+      "profiles": ["balanced"]
+    },
+    {
+      "id": "comfort_cost_tradeoff",
+      "title": "Longer route has lower generalized cost",
+      "start": "resident_room_a",
+      "destination": "activity_room",
+      "profiles": ["balanced"]
+    },
+    {
+      "id": "profile_sensitivity",
+      "title": "Profile-specific hard constraints select different routes",
+      "start": "resident_room_b",
+      "destination": "nurse_station",
+      "profiles": ["slope_sensitive", "door_sensitive"]
+    }
+  ]
+}

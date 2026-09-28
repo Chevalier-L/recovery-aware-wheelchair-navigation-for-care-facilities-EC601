@@ -1,0 +1,150 @@
+{
+  "schema_version": "0.3",
+  "name": "Synthetic Assisted-Care Residence — Single Floor",
+  "description": "A hand-authored evaluation map. Geometry and accessibility values are synthetic prototype data, not measurements of a real facility.",
+  "synthetic": true,
+  "nodes": [
+    {"id": "entrance", "label": "Main Entrance", "x": 0, "y": 1},
+    {"id": "lobby", "label": "Reception Lobby", "x": 2, "y": 1},
+    {"id": "stairs_landing", "label": "Stair Landing", "x": 5, "y": 1, "wheelchair_accessible": false},
+    {"id": "main_junction", "label": "Main Junction", "x": 3, "y": -2},
+    {"id": "dining_entry", "label": "Dining Entry", "x": 6, "y": -2},
+    {"id": "dining_room", "label": "Dining Room", "x": 8, "y": 1},
+    {"id": "west_junction", "label": "West Wing", "x": 0, "y": -4},
+    {"id": "resident_room_a", "label": "Resident Room A", "x": -3, "y": -4},
+    {"id": "lounge_shortcut", "label": "Lounge Passage", "x": 0, "y": -7},
+    {"id": "activity_room", "label": "Activity Room", "x": 5, "y": -7},
+    {"id": "nurse_station", "label": "Nurse Station", "x": 5, "y": -4},
+    {"id": "east_junction", "label": "East Wing", "x": 9, "y": -4},
+    {"id": "resident_room_b", "label": "Resident Room B", "x": 12, "y": -4},
+    {"id": "narrow_connector", "label": "Quiet Connector", "x": 7, "y": -3},
+    {"id": "garden_junction", "label": "Indoor Garden", "x": 12, "y": -7},
+    {"id": "ramp_connector", "label": "Garden Ramp", "x": 8, "y": -7},
+    {"id": "accessible_bathroom", "label": "Accessible Bathroom", "x": 2, "y": -5.5},
+    {"id": "elevator_lobby", "label": "Elevator Lobby", "x": 3, "y": -7}
+  ],
+  "edges": [
+    {
+      "source": "entrance", "target": "lobby", "distance": 4,
+      "wheelchair_accessible": true, "stairs": false, "slope": 0,
+      "surface": "smooth", "door_width": 1.10, "automatic_door": true,
+      "kind": "doorway"
+    },
+    {
+      "source": "lobby", "target": "stairs_landing", "distance": 3,
+      "wheelchair_accessible": true, "stairs": true, "slope": 0,
+      "surface": "smooth", "door_width": "not_applicable",
+      "automatic_door": "not_applicable", "kind": "stairs"
+    },
+    {
+      "source": "stairs_landing", "target": "dining_room", "distance": 3,
+      "wheelchair_accessible": true, "stairs": true, "slope": 0,
+      "surface": "smooth", "door_width": "not_applicable",
+      "automatic_door": "not_applicable", "kind": "stairs"
+    },
+    {
+      "source": "lobby", "target": "main_junction", "distance": 5,
+      "wheelchair_accessible": true, "stairs": false, "slope": 0.01,
+      "surface": "smooth", "door_width": "not_applicable",
+      "automatic_door": "not_applicable"
+    },
+    {
+      "source": "main_junction", "target": "dining_entry", "distance": 5,
+      "wheelchair_accessible": true, "stairs": false, "slope": 0,
+      "surface": "unknown", "door_width": "not_applicable",
+      "automatic_door": "not_applicable",
+      "note": "Surface survey pending; default policy allows with an uncertainty penalty"
+    },
+    {
+      "source": "dining_entry", "target": "dining_room", "distance": 2,
+      "wheelchair_accessible": true, "stairs": false, "slope": 0,
+      "surface": "smooth", "door_width": 1.00, "automatic_door": "unknown",
+      "kind": "doorway"
+    },
+    {
+      "source": "resident_room_a", "target": "west_junction", "distance": 3,
+      "wheelchair_accessible": true, "stairs": false, "slope": 0,
+      "surface": "smooth", "door_width": 0.98, "automatic_door": true,
+      "kind": "doorway"
+    },
+    {
+      "source": "west_junction", "target": "lounge_shortcut", "distance": 4,
+      "wheelchair_accessible": true, "stairs": false, "slope": 0,
+      "surface": "moderate", "door_width": "not_applicable",
+      "automatic_door": "not_applicable"
+    },
+    {
+      "source": "lounge_shortcut", "target": "activity_room", "distance": 4,
+      "wheelchair_accessible": true, "stairs": false, "slope": 0,
+      "surface": "difficult", "door_width": 0.86, "automatic_door": false,
+      "kind": "doorway"
+    },
+    {
+      "source": "west_junction", "target": "main_junction", "distance": 4,
+      "wheelchair_accessible": true, "stairs": false, "slope": 0,
+      "surface": "smooth", "door_width": "not_applicable",
+      "automatic_door": "not_applicable"
+    },
+    {
+      "source": "main_junction", "target": "nurse_station", "distance": 3,
+      "wheelchair_accessible": true, "stairs": false, "slope": 0,
+      "surface": "smooth", "door_width": "not_applicable",
+      "automatic_door": "not_applicable"
+    },
+    {
+      "source": "nurse_station", "target": "activity_room", "distance": 7,
+      "wheelchair_accessible": true, "stairs": false, "slope": 0,
+      "surface": "smooth", "door_width": 1.00, "automatic_door": true,
+      "kind": "doorway"
+    },
+    {
+      "source": "resident_room_b", "target": "east_junction", "distance": 3,
+      "wheelchair_accessible": true, "stairs": false, "slope": 0,
+      "surface": "smooth", "door_width": 0.96, "automatic_door": true,
+      "kind": "doorway"
+    },
+    {
+      "source": "east_junction", "target": "narrow_connector", "distance": 3,
+      "wheelchair_accessible": true, "stairs": false, "slope": 0,
+      "surface": "smooth", "door_width": 0.84, "automatic_door": true,
+      "kind": "doorway"
+    },
+    {
+      "source": "narrow_connector", "target": "nurse_station", "distance": 4,
+      "wheelchair_accessible": true, "stairs": false, "slope": 0,
+      "surface": "smooth", "door_width": "not_applicable",
+      "automatic_door": "not_applicable"
+    },
+    {
+      "source": "resident_room_b", "target": "garden_junction", "distance": 4,
+      "wheelchair_accessible": true, "stairs": false, "slope": 0,
+      "surface": "smooth", "door_width": 0.96, "automatic_door": true,
+      "kind": "doorway"
+    },
+    {
+      "source": "garden_junction", "target": "ramp_connector", "distance": 3,
+      "wheelchair_accessible": true, "stairs": false, "slope": 0.045,
+      "surface": "smooth", "door_width": "not_applicable",
+      "automatic_door": "not_applicable", "kind": "ramp"
+    },
+    {
+      "source": "ramp_connector", "target": "nurse_station", "distance": 4,
+      "wheelchair_accessible": true, "stairs": false, "slope": 0.01,
+      "surface": "smooth", "door_width": "not_applicable",
+      "automatic_door": "not_applicable"
+    },
+    {
+      "source": "main_junction", "target": "accessible_bathroom", "distance": 3,
+      "wheelchair_accessible": true, "stairs": false, "slope": 0,
+      "surface": "smooth", "door_width": 1.00, "automatic_door": true,
+      "kind": "doorway"
+    },
+    {
+      "source": "main_junction", "target": "elevator_lobby", "distance": 4,
+      "wheelchair_accessible": true, "stairs": false, "slope": "unknown",
+      "surface": "unknown", "door_width": "not_applicable",
+      "automatic_door": "not_applicable",
+      "note": "Unsurveyed connector retained to exercise explicit uncertainty handling"
+    }
+  ]
+}

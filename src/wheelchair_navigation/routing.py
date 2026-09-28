@@ -1,38 +1,65 @@
-"""Distance-based and wheelchair-aware indoor route planning."""
+"""Standard and prototype wheelchair-aware routing algorithms."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from collections.abc import Callable
-from typing import Any, Mapping
+from enum import Enum
+from types import MappingProxyType
+from collections.abc import Sequence
+from typing import Mapping
 
 import networkx as nx
 
+from .data_semantics import (
+    KNOWN,
+    NOT_APPLICABLE,
+    UNKNOWN,
+    attribute_state,
+    unknown_attributes,
+)
 
-# These are tunable prototype assumptions, not claimed accessibility standards.
 MIN_DOOR_WIDTH = 0.80
 COMFORTABLE_DOOR_WIDTH = 0.95
 COMFORTABLE_SLOPE = 0.02
+MAX_SLOPE = 0.06
 
-WEIGHTS = {
-    "distance": 1.0,
-    "slope": 100.0,
-    "narrow_door": 4.0,
-    "surface": 1.0,
-    "manual_door": 3.0,
-}
+WEIGHTS = MappingProxyType(
+    {
+        "distance": 1.0,
+        "slope": 100.0,
+        "narrow_door": 4.0,
+        "surface": 1.0,
+        "manual_door": 3.0,
+        "unknown": 1.0,
+    }
+)
 
-SURFACE_FACTORS = {
-    "smooth": 0.0,
-    "low_pile_carpet": 2.0,
-    "rough": 6.0,
-}
+# Surface penalties are per metre, so longer difficult segments cost more.
+SURFACE_FACTORS = MappingProxyType(
+    {
+        "smooth": 0.0,
+        "easy": 0.0,
+        "low_pile_carpet": 0.15,
+        "moderate": 0.15,
+        "rough": 0.60,
+        "difficult": 0.60,
+    }
+)
+
+
+class UnknownDataPolicy(str, Enum):
+    """Prototype policies for edges with incomplete accessibility data."""
+
+    ALLOW_WITH_PENALTY = "allow_with_penalty"
+    REJECT = "reject"
 
 
 @dataclass(frozen=True)
-class WheelchairRoutingConfig:
-    """Tunable assumptions for hard constraints and convenience penalties."""
+class MobilityProfile:
+    """Synthetic routing preferences for prototype comparison only."""
 
+    name: str = "balanced"
+    max_slope: float = MAX_SLOPE
     min_door_width: float = MIN_DOOR_WIDTH
     comfortable_door_width: float = COMFORTABLE_DOOR_WIDTH
     comfortable_slope: float = COMFORTABLE_SLOPE
@@ -40,117 +67,352 @@ class WheelchairRoutingConfig:
     surface_factors: Mapping[str, float] = field(
         default_factory=lambda: dict(SURFACE_FACTORS)
     )
-    unknown_surface_factor: float = 3.0
+    unknown_surface_factor: float = 0.30
+    unknown_data_policy: UnknownDataPolicy = UnknownDataPolicy.ALLOW_WITH_PENALTY
+    untraversable_surfaces: frozenset[str] = frozenset({"untraversable"})
 
 
-DEFAULT_CONFIG = WheelchairRoutingConfig()
+def _weights(**overrides: float) -> dict[str, float]:
+    values = dict(WEIGHTS)
+    values.update(overrides)
+    return values
+
+
+BALANCED_PROFILE = MobilityProfile()
+SLOPE_SENSITIVE_PROFILE = MobilityProfile(
+    name="slope_sensitive",
+    max_slope=0.04,
+    comfortable_slope=0.015,
+    weights=_weights(slope=120.0),
+)
+DOOR_SENSITIVE_PROFILE = MobilityProfile(
+    name="door_sensitive",
+    max_slope=0.06,
+    min_door_width=0.88,
+    comfortable_door_width=0.98,
+    weights=_weights(slope=80.0, narrow_door=6.0),
+)
+
+PROTOTYPE_PROFILES: Mapping[str, MobilityProfile] = MappingProxyType(
+    {
+        profile.name: profile
+        for profile in (
+            BALANCED_PROFILE,
+            SLOPE_SENSITIVE_PROFILE,
+            DOOR_SENSITIVE_PROFILE,
+        )
+    }
+)
+
+# Backward-compatible V0.2 names.
+WheelchairRoutingConfig = MobilityProfile
+DEFAULT_CONFIG = BALANCED_PROFILE
+
+
+@dataclass(frozen=True)
+class CostBreakdown:
+    """Components of a generalized wheelchair route score."""
+
+    distance_cost: float = 0.0
+    slope_penalty: float = 0.0
+    surface_penalty: float = 0.0
+    door_penalty: float = 0.0
+    other_penalty: float = 0.0
+
+    @property
+    def total(self) -> float:
+        return (
+            self.distance_cost
+            + self.slope_penalty
+            + self.surface_penalty
+            + self.door_penalty
+            + self.other_penalty
+        )
+
+    def __add__(self, other: CostBreakdown) -> CostBreakdown:
+        return CostBreakdown(
+            distance_cost=self.distance_cost + other.distance_cost,
+            slope_penalty=self.slope_penalty + other.slope_penalty,
+            surface_penalty=self.surface_penalty + other.surface_penalty,
+            door_penalty=self.door_penalty + other.door_penalty,
+            other_penalty=self.other_penalty + other.other_penalty,
+        )
 
 
 @dataclass(frozen=True)
 class Route:
-    """A selected path plus distance and wheelchair-relevant metrics.
-
-    ``nodes`` and ``distance`` retain the V0.1 API. The remaining fields add
-    V0.2 information without breaking existing callers.
-    """
+    """A planned route and the measurements used to explain it."""
 
     nodes: list[str]
     distance: float
     wheelchair_cost: float | None = None
     penalties: tuple[str, ...] = ()
     accessibility_issues: tuple[str, ...] = ()
+    violating_edge_count: int = 0
+    cost_breakdown: CostBreakdown | None = None
+    unknown_attribute_count: int = 0
+    unknown_edge_count: int = 0
+    unknown_distance: float = 0.0
+    difficult_surface_distance: float = 0.0
+    max_slope: float | None = None
+    narrow_door_count: int = 0
 
     @property
     def edge_count(self) -> int:
         return max(0, len(self.nodes) - 1)
 
+    @property
+    def generalized_cost(self) -> float | None:
+        """Preferred V0.3 name; wheelchair_cost remains a V0.2 alias."""
 
-def edge_accessibility_issues(
-    edge_data: Mapping[str, Any],
-    config: WheelchairRoutingConfig = DEFAULT_CONFIG,
+        return self.wheelchair_cost
+
+    @property
+    def violation_reason_count(self) -> int:
+        """Number of hard-constraint reasons across all violating edges."""
+
+        return len(self.accessibility_issues)
+
+
+def _edge_hard_constraint_issues(
+    edge: Mapping[str, object],
+    profile: MobilityProfile,
 ) -> tuple[str, ...]:
-    """Return hard accessibility problems that make an edge unusable."""
-
     issues: list[str] = []
-    if not edge_data.get("wheelchair_accessible", False):
+
+    if edge.get("wheelchair_accessible") is False:
         issues.append("marked wheelchair-inaccessible")
-    if edge_data.get("stairs", False):
+
+    stairs_state = attribute_state(edge, "stairs")
+    if stairs_state == KNOWN and edge["stairs"] is True:
         issues.append("contains stairs")
 
-    door_width = edge_data.get("door_width")
-    if door_width is not None and float(door_width) < config.min_door_width:
+    door_state = attribute_state(edge, "door_width")
+    if door_state == KNOWN and float(edge["door_width"]) < profile.min_door_width:
         issues.append(
-            f"door width {float(door_width):g} m is below the "
-            f"{config.min_door_width:g} m prototype minimum"
+            f"door width {float(edge['door_width']):.2f} m is below "
+            f"{profile.min_door_width:.2f} m"
         )
+
+    slope_state = attribute_state(edge, "slope")
+    if slope_state == KNOWN and float(edge["slope"]) > profile.max_slope:
+        issues.append(
+            f"grade {float(edge['slope']):.3f} exceeds {profile.max_slope:.3f}"
+        )
+
+    surface_state = attribute_state(edge, "surface")
+    if (
+        surface_state == KNOWN
+        and str(edge["surface"]) in profile.untraversable_surfaces
+    ):
+        issues.append(f"surface {edge['surface']!r} is untraversable")
+
+    if profile.unknown_data_policy == UnknownDataPolicy.REJECT:
+        issues.extend(f"unknown {name}" for name in unknown_attributes(edge))
+
     return tuple(issues)
 
 
 def is_edge_wheelchair_accessible(
-    edge_data: Mapping[str, Any],
-    config: WheelchairRoutingConfig = DEFAULT_CONFIG,
+    edge: Mapping[str, object],
+    config: MobilityProfile = DEFAULT_CONFIG,
 ) -> bool:
-    """Return whether an edge passes every configured hard constraint."""
+    """Return whether an edge satisfies a profile's hard constraints."""
 
-    return not edge_accessibility_issues(edge_data, config)
+    return not _edge_hard_constraint_issues(edge, config)
 
 
-def _wheelchair_penalties(
-    edge_data: Mapping[str, Any],
-    config: WheelchairRoutingConfig,
-) -> tuple[float, tuple[str, ...]]:
-    distance = float(edge_data["distance"])
-    descriptions: list[str] = []
-    total = 0.0
+def wheelchair_edge_cost_breakdown(
+    edge: Mapping[str, object],
+    config: MobilityProfile = DEFAULT_CONFIG,
+) -> CostBreakdown:
+    """Compute the generalized cost components for one feasible edge."""
 
-    slope = float(edge_data.get("slope", 0.0))
-    if slope > config.comfortable_slope:
-        penalty = (
-            (slope - config.comfortable_slope)
+    issues = _edge_hard_constraint_issues(edge, config)
+    if issues:
+        raise ValueError("Inaccessible edge: " + "; ".join(issues))
+
+    distance = float(edge["distance"])
+    slope_penalty = 0.0
+    surface_penalty = 0.0
+    door_penalty = 0.0
+    other_penalty = 0.0
+
+    slope_state = attribute_state(edge, "slope")
+    if slope_state == KNOWN:
+        slope = float(edge["slope"])
+        slope_penalty = (
+            config.weights["slope"]
             * distance
-            * config.weights["slope"]
+            * max(0.0, slope - config.comfortable_slope)
         )
-        total += penalty
-        descriptions.append(f"slope {slope:g} (+{penalty:g})")
+    elif slope_state == UNKNOWN:
+        other_penalty += config.weights["unknown"] * distance
 
-    door_width = edge_data.get("door_width")
-    if door_width is not None and float(door_width) < config.comfortable_door_width:
-        penalty = config.weights["narrow_door"]
-        total += penalty
-        descriptions.append(f"narrow door {float(door_width):g} m (+{penalty:g})")
+    surface_state = attribute_state(edge, "surface")
+    if surface_state == KNOWN:
+        surface_factor = config.surface_factors.get(
+            str(edge["surface"]), config.unknown_surface_factor
+        )
+        surface_penalty = config.weights["surface"] * distance * surface_factor
+    elif surface_state == UNKNOWN:
+        surface_penalty = (
+            config.weights["surface"] * distance * config.unknown_surface_factor
+        )
 
-    surface = str(edge_data.get("surface", "smooth")).lower()
-    surface_factor = config.surface_factors.get(surface, config.unknown_surface_factor)
-    surface_penalty = surface_factor * config.weights["surface"]
-    if surface_penalty:
-        total += surface_penalty
-        descriptions.append(f"{surface} surface (+{surface_penalty:g})")
+    door_state = attribute_state(edge, "door_width")
+    if door_state == KNOWN:
+        door_width = float(edge["door_width"])
+        if door_width < config.comfortable_door_width:
+            door_penalty += config.weights["narrow_door"]
+    elif door_state == UNKNOWN:
+        door_penalty += config.weights["unknown"]
 
-    if not edge_data.get("automatic_door", True):
-        penalty = config.weights["manual_door"]
-        total += penalty
-        descriptions.append(f"manual door (+{penalty:g})")
+    automatic_state = attribute_state(edge, "automatic_door")
+    if automatic_state == KNOWN and edge["automatic_door"] is False:
+        door_penalty += config.weights["manual_door"]
+    elif automatic_state == UNKNOWN:
+        door_penalty += config.weights["unknown"]
 
-    return total, tuple(descriptions)
+    if attribute_state(edge, "stairs") == UNKNOWN:
+        other_penalty += config.weights["unknown"]
+
+    return CostBreakdown(
+        distance_cost=config.weights["distance"] * distance,
+        slope_penalty=slope_penalty,
+        surface_penalty=surface_penalty,
+        door_penalty=door_penalty,
+        other_penalty=other_penalty,
+    )
 
 
 def wheelchair_edge_cost(
-    edge_data: Mapping[str, Any],
-    config: WheelchairRoutingConfig = DEFAULT_CONFIG,
+    edge: Mapping[str, object],
+    config: MobilityProfile = DEFAULT_CONFIG,
 ) -> float:
-    """Return distance plus interpretable wheelchair-convenience penalties.
+    """Compute generalized wheelchair cost for one feasible edge."""
 
-    Callers should only calculate a cost for traversable edges. A hard
-    constraint violation therefore raises ``ValueError`` rather than silently
-    assigning a finite cost.
-    """
+    return wheelchair_edge_cost_breakdown(edge, config).total
 
-    issues = edge_accessibility_issues(edge_data, config)
-    if issues:
-        raise ValueError("Edge is not wheelchair-accessible: " + "; ".join(issues))
-    base_cost = float(edge_data["distance"]) * config.weights["distance"]
-    penalty_cost, _ = _wheelchair_penalties(edge_data, config)
-    return base_cost + penalty_cost
+
+def _edge_penalty_descriptions(
+    edge: Mapping[str, object],
+    config: MobilityProfile,
+) -> tuple[str, ...]:
+    descriptions: list[str] = []
+    distance = float(edge["distance"])
+
+    slope_state = attribute_state(edge, "slope")
+    if slope_state == KNOWN and float(edge["slope"]) > config.comfortable_slope:
+        descriptions.append(f"slope {float(edge['slope']):.3f}")
+    elif slope_state == UNKNOWN:
+        descriptions.append("unknown slope")
+
+    surface_state = attribute_state(edge, "surface")
+    if surface_state == KNOWN:
+        surface = str(edge["surface"])
+        factor = config.surface_factors.get(surface, config.unknown_surface_factor)
+        if factor > 0:
+            descriptions.append(f"{surface} surface for {distance:.1f} m")
+    elif surface_state == UNKNOWN:
+        descriptions.append(f"unknown surface for {distance:.1f} m")
+
+    door_state = attribute_state(edge, "door_width")
+    if door_state == KNOWN and float(edge["door_width"]) < config.comfortable_door_width:
+        descriptions.append(f"narrow door {float(edge['door_width']):.2f} m")
+    elif door_state == UNKNOWN:
+        descriptions.append("unknown door width")
+
+    automatic_state = attribute_state(edge, "automatic_door")
+    if automatic_state == KNOWN and edge["automatic_door"] is False:
+        descriptions.append("manual door")
+    elif automatic_state == UNKNOWN:
+        descriptions.append("unknown door operation")
+
+    if attribute_state(edge, "stairs") == UNKNOWN:
+        descriptions.append("unknown stairs status")
+
+    return tuple(descriptions)
+
+
+def _path_edges(graph: nx.Graph, nodes: Sequence[str]):
+    for source, target in zip(nodes, nodes[1:]):
+        yield source, target, graph.edges[source, target]
+
+
+def evaluate_route(
+    graph: nx.Graph,
+    nodes: list[str] | tuple[str, ...],
+    config: MobilityProfile = DEFAULT_CONFIG,
+) -> Route:
+    """Evaluate distance, feasibility, costs, and data exposure for a path."""
+
+    route_nodes = list(nodes)
+    distance = 0.0
+    breakdown = CostBreakdown()
+    penalties: list[str] = []
+    issues: list[str] = []
+    violating_edge_count = 0
+    unknown_attribute_count = 0
+    unknown_edge_count = 0
+    unknown_distance = 0.0
+    difficult_surface_distance = 0.0
+    maximum_slope: float | None = None
+    narrow_door_count = 0
+
+    for source, target, edge in _path_edges(graph, route_nodes):
+        edge_distance = float(edge["distance"])
+        distance += edge_distance
+
+        edge_unknowns = unknown_attributes(edge)
+        unknown_attribute_count += len(edge_unknowns)
+        if edge_unknowns:
+            unknown_edge_count += 1
+            unknown_distance += edge_distance
+
+        if attribute_state(edge, "surface") == KNOWN and str(edge["surface"]) in {
+            "rough",
+            "difficult",
+        }:
+            difficult_surface_distance += edge_distance
+
+        if attribute_state(edge, "slope") == KNOWN:
+            slope = float(edge["slope"])
+            maximum_slope = slope if maximum_slope is None else max(maximum_slope, slope)
+
+        if (
+            attribute_state(edge, "door_width") == KNOWN
+            and float(edge["door_width"]) < config.comfortable_door_width
+        ):
+            narrow_door_count += 1
+
+        edge_issues = _edge_hard_constraint_issues(edge, config)
+        if edge_issues:
+            violating_edge_count += 1
+        issues.extend(f"{source} -> {target}: {issue}" for issue in edge_issues)
+        if not edge_issues:
+            breakdown += wheelchair_edge_cost_breakdown(edge, config)
+            penalties.extend(
+                f"{source} -> {target}: {description}"
+                for description in _edge_penalty_descriptions(edge, config)
+            )
+
+    feasible = not issues
+    return Route(
+        nodes=route_nodes,
+        distance=distance,
+        wheelchair_cost=breakdown.total if feasible else None,
+        penalties=tuple(penalties),
+        accessibility_issues=tuple(issues),
+        violating_edge_count=violating_edge_count,
+        cost_breakdown=breakdown if feasible else None,
+        unknown_attribute_count=unknown_attribute_count,
+        unknown_edge_count=unknown_edge_count,
+        unknown_distance=unknown_distance,
+        difficult_surface_distance=difficult_surface_distance,
+        max_slope=maximum_slope,
+        narrow_door_count=narrow_door_count,
+    )
 
 
 def _validate_endpoints(graph: nx.Graph, start: str, destination: str) -> None:
@@ -159,133 +421,87 @@ def _validate_endpoints(graph: nx.Graph, start: str, destination: str) -> None:
         raise ValueError(f"Unknown map node(s): {', '.join(missing)}")
 
 
-def evaluate_route(
+def _wheelchair_accessible_graph(
     graph: nx.Graph,
-    nodes: list[str],
-    config: WheelchairRoutingConfig = DEFAULT_CONFIG,
-) -> Route:
-    """Calculate distance, cost, edge count, penalties, and hard issues."""
-
-    distance = 0.0
-    wheelchair_cost = 0.0
-    penalties: list[str] = []
-    accessibility_issues: list[str] = []
-
-    for source, target in zip(nodes, nodes[1:]):
-        edge_data = graph[source][target]
-        distance += float(edge_data["distance"])
-        edge_name = f"{source} -> {target}"
-        issues = edge_accessibility_issues(edge_data, config)
-        accessibility_issues.extend(f"{edge_name}: {issue}" for issue in issues)
-        if not issues:
-            wheelchair_cost += wheelchair_edge_cost(edge_data, config)
-            _, edge_penalties = _wheelchair_penalties(edge_data, config)
-            penalties.extend(f"{edge_name}: {item}" for item in edge_penalties)
-
-    return Route(
-        nodes=nodes,
-        distance=distance,
-        wheelchair_cost=None if accessibility_issues else wheelchair_cost,
-        penalties=tuple(penalties),
-        accessibility_issues=tuple(accessibility_issues),
-    )
-
-
-def _accessible_graph(
-    graph: nx.Graph,
-    config: WheelchairRoutingConfig,
+    config: MobilityProfile,
 ) -> nx.Graph:
-    accessible_nodes = [
-        node
+    accessible = nx.Graph()
+    accessible.graph.update(graph.graph)
+    accessible.add_nodes_from(
+        (node, attributes.copy())
         for node, attributes in graph.nodes(data=True)
         if attributes.get("wheelchair_accessible", True)
-    ]
-    result = graph.subgraph(accessible_nodes).copy()
-    result.remove_edges_from(
-        (source, target)
-        for source, target, attributes in list(result.edges(data=True))
-        if not is_edge_wheelchair_accessible(attributes, config)
     )
-    return result
+
+    accessible.add_edges_from(
+        (source, target, attributes.copy())
+        for source, target, attributes in graph.edges(data=True)
+        if source in accessible
+        and target in accessible
+        and is_edge_wheelchair_accessible(attributes, config)
+    )
+    return accessible
 
 
-def _find_route_nodes(
+def standard_shortest_path(
     graph: nx.Graph,
     start: str,
     destination: str,
-    weight: str | Callable[[str, str, Mapping[str, Any]], float],
-) -> list[str]:
-    try:
-        return nx.shortest_path(graph, start, destination, weight=weight)
-    except nx.NetworkXNoPath as exc:
-        raise ValueError(f"No route from '{start}' to '{destination}'") from exc
-
-
-def find_shortest_route(
-    graph: nx.Graph,
-    start: str,
-    destination: str,
-    config: WheelchairRoutingConfig = DEFAULT_CONFIG,
+    config: MobilityProfile = DEFAULT_CONFIG,
 ) -> Route:
-    """Find the minimum-distance route with no accessibility constraints."""
+    """Find the conventional shortest-distance path."""
 
     _validate_endpoints(graph, start, destination)
-    nodes = _find_route_nodes(graph, start, destination, "distance")
+    try:
+        nodes = nx.shortest_path(graph, start, destination, weight="distance")
+    except nx.NetworkXNoPath as error:
+        raise ValueError(f"No route from {start!r} to {destination!r}") from error
     return evaluate_route(graph, nodes, config)
 
 
-def _validate_accessible_endpoints(
-    graph: nx.Graph, start: str, destination: str
-) -> None:
-    inaccessible = [
-        node
-        for node in (start, destination)
-        if not graph.nodes[node].get("wheelchair_accessible", True)
-    ]
-    if inaccessible:
-        raise ValueError("Wheelchair-inaccessible endpoint(s): " + ", ".join(inaccessible))
-
-
-def find_accessible_route(
+def shortest_accessible_path(
     graph: nx.Graph,
     start: str,
     destination: str,
-    config: WheelchairRoutingConfig = DEFAULT_CONFIG,
+    config: MobilityProfile = DEFAULT_CONFIG,
 ) -> Route:
-    """Find the shortest-distance route that passes all hard constraints."""
+    """Find the shortest path after hard accessibility filtering."""
 
     _validate_endpoints(graph, start, destination)
-    _validate_accessible_endpoints(graph, start, destination)
+    accessible = _wheelchair_accessible_graph(graph, config)
     try:
-        nodes = _find_route_nodes(
-            _accessible_graph(graph, config), start, destination, "distance"
-        )
-    except ValueError as exc:
+        nodes = nx.shortest_path(accessible, start, destination, weight="distance")
+    except (nx.NetworkXNoPath, nx.NodeNotFound) as error:
         raise ValueError(
-            f"No wheelchair-accessible route from '{start}' to '{destination}'"
-        ) from exc
+            f"No wheelchair-accessible route from {start!r} to {destination!r}"
+        ) from error
     return evaluate_route(graph, nodes, config)
 
 
-def find_wheelchair_optimal_route(
+def wheelchair_optimal_path(
     graph: nx.Graph,
     start: str,
     destination: str,
-    config: WheelchairRoutingConfig = DEFAULT_CONFIG,
+    config: MobilityProfile = DEFAULT_CONFIG,
 ) -> Route:
-    """Find the accessible route with the lowest wheelchair-specific cost."""
+    """Find the lowest generalized-cost route for a mobility profile."""
 
     _validate_endpoints(graph, start, destination)
-    _validate_accessible_endpoints(graph, start, destination)
-    accessible_graph = _accessible_graph(graph, config)
+    accessible = _wheelchair_accessible_graph(graph, config)
 
-    def cost(_source: str, _target: str, attributes: Mapping[str, Any]) -> float:
+    def cost(_source: str, _target: str, attributes: dict[str, object]) -> float:
         return wheelchair_edge_cost(attributes, config)
 
     try:
-        nodes = _find_route_nodes(accessible_graph, start, destination, cost)
-    except ValueError as exc:
+        nodes = nx.shortest_path(accessible, start, destination, weight=cost)
+    except (nx.NetworkXNoPath, nx.NodeNotFound) as error:
         raise ValueError(
-            f"No wheelchair-accessible route from '{start}' to '{destination}'"
-        ) from exc
+            f"No wheelchair-accessible route from {start!r} to {destination!r}"
+        ) from error
     return evaluate_route(graph, nodes, config)
+
+
+# Descriptive aliases retained for the V0.1/V0.2 public API.
+find_shortest_route = standard_shortest_path
+find_accessible_route = shortest_accessible_path
+find_wheelchair_optimal_route = wheelchair_optimal_path

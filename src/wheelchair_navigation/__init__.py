@@ -2,8 +2,15 @@
 
 from .map_graph import load_indoor_map
 from .routing import (
+    BALANCED_PROFILE,
     DEFAULT_CONFIG,
+    DOOR_SENSITIVE_PROFILE,
+    PROTOTYPE_PROFILES,
+    SLOPE_SENSITIVE_PROFILE,
+    CostBreakdown,
+    MobilityProfile,
     Route,
+    UnknownDataPolicy,
     WheelchairRoutingConfig,
     find_accessible_route,
     find_shortest_route,
@@ -12,8 +19,15 @@ from .routing import (
 )
 
 __all__ = [
+    "BALANCED_PROFILE",
+    "CostBreakdown",
     "DEFAULT_CONFIG",
+    "DOOR_SENSITIVE_PROFILE",
+    "MobilityProfile",
+    "PROTOTYPE_PROFILES",
     "Route",
+    "SLOPE_SENSITIVE_PROFILE",
+    "UnknownDataPolicy",
     "WheelchairRoutingConfig",
     "find_accessible_route",
     "find_shortest_route",
@@ -22,4 +36,4 @@ __all__ = [
     "wheelchair_edge_cost",
 ]
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"

@@ -7,7 +7,12 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import networkx as nx
 
-from .routing import Route, is_edge_wheelchair_accessible
+from .routing import (
+    DEFAULT_CONFIG,
+    MobilityProfile,
+    Route,
+    is_edge_wheelchair_accessible,
+)
 
 
 def _route_edges(route: Route) -> list[tuple[str, str]]:
@@ -21,6 +26,7 @@ def draw_routes(
     output_path: str | Path | None = None,
     show: bool = False,
     wheelchair_route: Route | None = None,
+    profile: MobilityProfile = DEFAULT_CONFIG,
 ) -> tuple[plt.Figure, plt.Axes]:
     """Draw accessibility and distance/cost route choices.
 
@@ -34,12 +40,12 @@ def draw_routes(
     accessible_edges = [
         (u, v)
         for u, v, data in graph.edges(data=True)
-        if is_edge_wheelchair_accessible(data)
+        if is_edge_wheelchair_accessible(data, profile)
     ]
     barrier_edges = [
         (u, v)
         for u, v, data in graph.edges(data=True)
-        if not is_edge_wheelchair_accessible(data)
+        if not is_edge_wheelchair_accessible(data, profile)
     ]
 
     nx.draw_networkx_edges(
@@ -76,7 +82,7 @@ def draw_routes(
             label=(
                 "Wheelchair-optimal "
                 f"({wheelchair_route.distance:g} m, cost "
-                f"{wheelchair_route.wheelchair_cost:g})"
+                f"{wheelchair_route.generalized_cost:g})"
             ),
             ax=axes,
         )
