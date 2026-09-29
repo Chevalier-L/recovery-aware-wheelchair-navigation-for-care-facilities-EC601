@@ -2,20 +2,28 @@
 
 from __future__ import annotations
 
+from collections import Counter
+from collections.abc import Sequence
 from dataclasses import dataclass, field
+from datetime import date
 from enum import Enum
 from types import MappingProxyType
-from collections.abc import Sequence
 from typing import Mapping
 
 import networkx as nx
 
 from .data_semantics import (
+    ACCESSIBILITY_ATTRIBUTES,
     KNOWN,
     NOT_APPLICABLE,
     UNKNOWN,
     attribute_state,
     unknown_attributes,
+)
+from .provenance import (
+    DEFAULT_STALE_AFTER_DAYS,
+    AttributeDataQuality,
+    edge_attribute_provenance,
 )
 
 MIN_DOOR_WIDTH = 0.80
@@ -153,6 +161,14 @@ class Route:
     unknown_attribute_count: int = 0
     unknown_edge_count: int = 0
     unknown_distance: float = 0.0
+    known_data_distance: float = 0.0
+    data_coverage_ratio: float = 1.0
+    low_confidence_attribute_count: int = 0
+    stale_attribute_count: int = 0
+    recent_attribute_count: int = 0
+    no_timestamp_attribute_count: int = 0
+    unknown_provenance_attribute_count: int = 0
+    attribute_data_quality: tuple[AttributeDataQuality, ...] = ()
     difficult_surface_distance: float = 0.0
     max_slope: float | None = None
     narrow_door_count: int = 0
@@ -172,6 +188,20 @@ class Route:
         """Number of hard-constraint reasons across all violating edges."""
 
         return len(self.accessibility_issues)
+
+    @property
+    def unknown_data_distance(self) -> float:
+        """Preferred V0.5 name for distance exposed to unknown values."""
+
+        return self.unknown_distance
+
+    def data_quality_for(self, attribute: str) -> AttributeDataQuality:
+        """Return route-level counts for one accessibility attribute."""
+
+        for summary in self.attribute_data_quality:
+            if summary.attribute == attribute:
+                return summary
+        raise KeyError(attribute)
 
 
 def _edge_hard_constraint_issues(
@@ -344,6 +374,9 @@ def evaluate_route(
     graph: nx.Graph,
     nodes: list[str] | tuple[str, ...],
     config: MobilityProfile = DEFAULT_CONFIG,
+    *,
+    stale_after_days: int = DEFAULT_STALE_AFTER_DAYS,
+    as_of: date | None = None,
 ) -> Route:
     """Evaluate distance, feasibility, costs, and data exposure for a path."""
 
@@ -356,6 +389,20 @@ def evaluate_route(
     unknown_attribute_count = 0
     unknown_edge_count = 0
     unknown_distance = 0.0
+    low_confidence_attribute_count = 0
+    stale_attribute_count = 0
+    recent_attribute_count = 0
+    no_timestamp_attribute_count = 0
+    unknown_provenance_attribute_count = 0
+    quality_counts = {
+        name: {
+            "known": 0,
+            "unknown": 0,
+            "not_applicable": 0,
+            "sources": Counter(),
+        }
+        for name in ACCESSIBILITY_ATTRIBUTES
+    }
     difficult_surface_distance = 0.0
     maximum_slope: float | None = None
     narrow_door_count = 0
@@ -369,6 +416,29 @@ def evaluate_route(
         if edge_unknowns:
             unknown_edge_count += 1
             unknown_distance += edge_distance
+
+        for name in ACCESSIBILITY_ATTRIBUTES:
+            state = attribute_state(edge, name)
+            quality_counts[name][state] += 1
+            if state == NOT_APPLICABLE:
+                continue
+
+            provenance = edge_attribute_provenance(edge, name)
+            quality_counts[name]["sources"][provenance.source] += 1
+            if provenance.source == UNKNOWN:
+                unknown_provenance_attribute_count += 1
+            if provenance.confidence == "low":
+                low_confidence_attribute_count += 1
+
+            freshness = provenance.freshness(
+                as_of=as_of, stale_after_days=stale_after_days
+            )
+            if freshness == "stale":
+                stale_attribute_count += 1
+            elif freshness == "recent":
+                recent_attribute_count += 1
+            elif freshness == "no_timestamp":
+                no_timestamp_attribute_count += 1
 
         if attribute_state(edge, "surface") == KNOWN and str(edge["surface"]) in {
             "rough",
@@ -398,6 +468,18 @@ def evaluate_route(
             )
 
     feasible = not issues
+    known_data_distance = max(0.0, distance - unknown_distance)
+    data_coverage_ratio = known_data_distance / distance if distance else 1.0
+    attribute_data_quality = tuple(
+        AttributeDataQuality(
+            attribute=name,
+            known_count=quality_counts[name][KNOWN],
+            unknown_count=quality_counts[name][UNKNOWN],
+            not_applicable_count=quality_counts[name][NOT_APPLICABLE],
+            source_counts=tuple(sorted(quality_counts[name]["sources"].items())),
+        )
+        for name in ACCESSIBILITY_ATTRIBUTES
+    )
     return Route(
         nodes=route_nodes,
         distance=distance,
@@ -409,6 +491,14 @@ def evaluate_route(
         unknown_attribute_count=unknown_attribute_count,
         unknown_edge_count=unknown_edge_count,
         unknown_distance=unknown_distance,
+        known_data_distance=known_data_distance,
+        data_coverage_ratio=data_coverage_ratio,
+        low_confidence_attribute_count=low_confidence_attribute_count,
+        stale_attribute_count=stale_attribute_count,
+        recent_attribute_count=recent_attribute_count,
+        no_timestamp_attribute_count=no_timestamp_attribute_count,
+        unknown_provenance_attribute_count=unknown_provenance_attribute_count,
+        attribute_data_quality=attribute_data_quality,
         difficult_surface_distance=difficult_surface_distance,
         max_slope=maximum_slope,
         narrow_door_count=narrow_door_count,
@@ -448,6 +538,9 @@ def standard_shortest_path(
     start: str,
     destination: str,
     config: MobilityProfile = DEFAULT_CONFIG,
+    *,
+    stale_after_days: int = DEFAULT_STALE_AFTER_DAYS,
+    as_of: date | None = None,
 ) -> Route:
     """Find the conventional shortest-distance path."""
 
@@ -456,7 +549,9 @@ def standard_shortest_path(
         nodes = nx.shortest_path(graph, start, destination, weight="distance")
     except nx.NetworkXNoPath as error:
         raise ValueError(f"No route from {start!r} to {destination!r}") from error
-    return evaluate_route(graph, nodes, config)
+    return evaluate_route(
+        graph, nodes, config, stale_after_days=stale_after_days, as_of=as_of
+    )
 
 
 def shortest_accessible_path(
@@ -464,6 +559,9 @@ def shortest_accessible_path(
     start: str,
     destination: str,
     config: MobilityProfile = DEFAULT_CONFIG,
+    *,
+    stale_after_days: int = DEFAULT_STALE_AFTER_DAYS,
+    as_of: date | None = None,
 ) -> Route:
     """Find the shortest path after hard accessibility filtering."""
 
@@ -475,7 +573,9 @@ def shortest_accessible_path(
         raise ValueError(
             f"No wheelchair-accessible route from {start!r} to {destination!r}"
         ) from error
-    return evaluate_route(graph, nodes, config)
+    return evaluate_route(
+        graph, nodes, config, stale_after_days=stale_after_days, as_of=as_of
+    )
 
 
 def wheelchair_optimal_path(
@@ -483,6 +583,9 @@ def wheelchair_optimal_path(
     start: str,
     destination: str,
     config: MobilityProfile = DEFAULT_CONFIG,
+    *,
+    stale_after_days: int = DEFAULT_STALE_AFTER_DAYS,
+    as_of: date | None = None,
 ) -> Route:
     """Find the lowest generalized-cost route for a mobility profile."""
 
@@ -498,7 +601,9 @@ def wheelchair_optimal_path(
         raise ValueError(
             f"No wheelchair-accessible route from {start!r} to {destination!r}"
         ) from error
-    return evaluate_route(graph, nodes, config)
+    return evaluate_route(
+        graph, nodes, config, stale_after_days=stale_after_days, as_of=as_of
+    )
 
 
 # Descriptive aliases retained for the V0.1/V0.2 public API.

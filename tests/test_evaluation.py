@@ -116,3 +116,6 @@ def test_evaluation_cli_reports_metrics(
     assert "violation reasons=" in output
     assert "detour ratio=" in output
     assert "unknown attributes=" in output
+    assert "data quality:" in output
+    assert "known distance=" in output
+    assert "attribute coverage:" in output

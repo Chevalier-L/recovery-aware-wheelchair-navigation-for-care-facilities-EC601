@@ -1,4 +1,4 @@
-# Indoor Wheelchair Navigation V0.3
+# Indoor Wheelchair Navigation V0.5
 
 This EC601 prototype turns a manually authored, single-floor indoor map into a
 NetworkX graph and compares three routing decisions:
@@ -11,6 +11,73 @@ Matplotlib visualizes the alternatives. All maps, profiles, thresholds, and
 weights in this repository are synthetic prototype assumptions. They are not
 measurements of a real facility, population models, accessibility standards,
 or safety guidance.
+
+## V0.5 — Evidence Traceability and Data Provenance
+
+V0.5 makes the existing V0.3 routing decisions easier to audit without adding
+new route objectives. It answers two different provenance questions:
+
+1. **Model provenance:** where thresholds, weights, surface factors, and
+   profile choices came from.
+2. **Map-data provenance:** where an edge attribute came from, when it was
+   collected or verified, and its qualitative confidence.
+
+These questions must remain separate from whether an attribute concept matters.
+For example, published participant studies support the conclusion that slope
+can affect wheelchair travel. They do **not** validate the prototype's
+`max_slope = 0.040` threshold or slope coefficient. The executable parameter
+records and full table are documented in
+[`docs/V05_PARAMETER_PROVENANCE.md`](docs/V05_PARAMETER_PROVENANCE.md), while
+[`docs/V05_EVIDENCE_TRACEABILITY.md`](docs/V05_EVIDENCE_TRACEABILITY.md) links
+V0.4 concepts to implementation choices and remaining gaps.
+
+Map edges may optionally include an `attribute_provenance` sidecar for
+`distance`, `wheelchair_accessible`, `stairs`, `slope`, `surface`,
+`door_width`, and `automatic_door`. Each record can contain:
+
+This is a hypothetical schema example; its measurement claim and dates do not
+represent a real observation or verification by this project.
+
+```json
+{
+  "source": "manual_measurement",
+  "collected_at": "2026-09-28",
+  "verified_at": "2026-10-01",
+  "confidence": "high",
+  "notes": "Clear opening measured at the narrowest point."
+}
+```
+
+Allowed sources include manual measurements, facility documents, floor plans,
+staff/user reports, literature, synthetic or inferred data, and unknown source.
+Confidence is `high`, `medium`, `low`, or `unknown`; these are qualitative
+labels, not probabilities. A recent or high-confidence record does not prove
+correctness or safety.
+
+Route reports now include known-data distance, unknown-data distance, distance
+coverage, unknown and low-confidence attribute counts, and recent, stale, or
+undated metadata counts. The default stale threshold is 180 days and may be
+changed for reporting with `--stale-after-days`. Data age, confidence, and
+source do not change hard constraints or generalized cost. Missing provenance
+also does not prevent legacy maps from loading; it becomes explicit unknown
+metadata.
+
+Run the provenance-aware assisted-care demonstration with:
+
+```bash
+source .venv/bin/activate
+python -m wheelchair_navigation.evaluation_cli --stale-after-days 180
+```
+
+The checked-in assisted-care map is still synthetic. Its selected Scenario 1
+route intentionally mixes known and unknown values, confidence labels, and
+recent/old/missing dates so the report exposes uncertainty rather than hiding
+it. See [`docs/V05_DATA_PROVENANCE.md`](docs/V05_DATA_PROVENANCE.md) for the
+schema and metric definitions.
+
+V0.5 provenance does not prove safety, certify accessibility, validate exact
+weights, or replace direct work with intended users. The project still has no
+Level 2 interviews or prototype validation collected by this team.
 
 ## V0.3 — explicit uncertainty and profile-sensitive routing
 
@@ -213,7 +280,9 @@ Tests cover normal versus accessible routing, hard exclusions, accessible
 shortest versus generalized-cost optimization, profile sensitivity, maximum
 slope, door width, missing-data policy, unknown exposure, distance-scaled
 surfaces, cost explanations, the three stored scenarios, visualization, CLI
-output, and V0.1/V0.2 interface compatibility.
+output, parameter provenance, optional/legacy map provenance, confidence and
+freshness validation, route data coverage, routing invariance, and V0.1/V0.2
+interface compatibility.
 
 ## Project layout
 
@@ -221,7 +290,10 @@ output, and V0.1/V0.2 interface compatibility.
 data/indoor_map.json                 Original toy regression map
 data/assisted_care_map.json          Synthetic V0.3 single-floor map
 data/evaluation_scenarios.json       Exactly three reproducible scenarios
-docs/data_dictionary.md              Manual map fields and data states
+docs/data_dictionary.md              Manual map fields, states, and provenance
+docs/V05_PARAMETER_PROVENANCE.md     Exact parameter origins and status
+docs/V05_EVIDENCE_TRACEABILITY.md    Literature-to-code traceability matrix
+docs/V05_DATA_PROVENANCE.md          Sources, confidence, freshness, and metrics
 src/wheelchair_navigation/           Graph, routing, evaluation, plot, and CLI
 tests/                               Pytest regression and V0.3 coverage
 output/                              Generated plots (ignored by Git)
@@ -229,7 +301,9 @@ output/                              Generated plots (ignored by Git)
 
 ## Current scope and limitations
 
-The map is manual and static, and all routing values remain unvalidated
-heuristics. V0.3 does not include SLAM, BLE/Wi-Fi positioning, mobile apps,
-real-time localization, dynamic obstacles, computer vision, ROS, cloud
-services, or multi-floor navigation.
+The map and provenance metadata are manual and static, and routing values
+remain partly unvalidated heuristics. V0.5 does not include deployment, SLAM,
+BLE/Wi-Fi positioning, mobile apps, real-time localization, live map updates,
+elevator status, sensor fusion, dynamic obstacles, crowdsourcing, machine
+learning, automatic tuning, computer vision, ROS, cloud services, safety
+certification, clinical claims, or multi-floor navigation.

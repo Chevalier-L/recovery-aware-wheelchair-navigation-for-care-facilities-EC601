@@ -1,4 +1,4 @@
-"""Command-line interface for the V0.3 route-planning demo."""
+"""Command-line interface for the provenance-aware route-planning demo."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 from .map_graph import MapFormatError, load_indoor_map
+from .provenance import DEFAULT_STALE_AFTER_DAYS
 from .routing import (
     PROTOTYPE_PROFILES,
     Route,
@@ -31,11 +32,28 @@ def build_parser() -> argparse.ArgumentParser:
         default="balanced",
         help="Synthetic prototype mobility profile (default: balanced)",
     )
+    parser.add_argument(
+        "--stale-after-days",
+        type=int,
+        default=DEFAULT_STALE_AFTER_DAYS,
+        help="Report known attributes older than this many days as stale",
+    )
     return parser
 
 
 def _format_route(nodes: list[str]) -> str:
     return " -> ".join(nodes)
+
+
+def _attribute_coverage(route: Route, attribute: str) -> str:
+    summary = route.data_quality_for(attribute)
+    sources = ", ".join(
+        f"{source}={count}" for source, count in summary.source_counts
+    )
+    return (
+        f"{summary.known_count}/{summary.relevant_count} known"
+        f" (sources: {sources or 'none'})"
+    )
 
 
 def _print_route(title: str, route: Route) -> None:
@@ -56,10 +74,30 @@ def _print_route(title: str, route: Route) -> None:
             f"total={breakdown.total:g}"
         )
     print(
+        "  Data coverage: "
+        f"known distance={route.known_data_distance:g} m, "
+        f"unknown distance={route.unknown_data_distance:g} m, "
+        f"coverage={route.data_coverage_ratio:.1%}"
+    )
+    print(
         "  Unknown exposure: "
         f"attributes={route.unknown_attribute_count}, "
         f"edges={route.unknown_edge_count}, "
-        f"distance={route.unknown_distance:g} m"
+        f"distance={route.unknown_data_distance:g} m"
+    )
+    print(
+        "  Provenance quality: "
+        f"low confidence={route.low_confidence_attribute_count}, "
+        f"stale={route.stale_attribute_count}, "
+        f"no timestamp={route.no_timestamp_attribute_count}, "
+        f"unknown source={route.unknown_provenance_attribute_count}"
+    )
+    print(
+        "  Attribute coverage: "
+        f"slope={_attribute_coverage(route, 'slope')}, "
+        f"surface={_attribute_coverage(route, 'surface')}, "
+        f"door width={_attribute_coverage(route, 'door_width')}, "
+        f"door operation={_attribute_coverage(route, 'automatic_door')}"
     )
     if route.accessibility_issues:
         print(
@@ -78,13 +116,25 @@ def main(argv: list[str] | None = None) -> int:
     try:
         graph = load_indoor_map(args.map)
         standard = find_shortest_route(
-            graph, args.start, args.destination, profile
+            graph,
+            args.start,
+            args.destination,
+            profile,
+            stale_after_days=args.stale_after_days,
         )
         accessible = find_accessible_route(
-            graph, args.start, args.destination, profile
+            graph,
+            args.start,
+            args.destination,
+            profile,
+            stale_after_days=args.stale_after_days,
         )
         wheelchair_optimal = find_wheelchair_optimal_route(
-            graph, args.start, args.destination, profile
+            graph,
+            args.start,
+            args.destination,
+            profile,
+            stale_after_days=args.stale_after_days,
         )
     except (OSError, MapFormatError, ValueError) as exc:
         print(f"Error: {exc}")

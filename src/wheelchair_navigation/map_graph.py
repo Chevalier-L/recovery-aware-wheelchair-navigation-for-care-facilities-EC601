@@ -9,6 +9,7 @@ from typing import Any
 import networkx as nx
 
 from .data_semantics import NOT_APPLICABLE, UNKNOWN
+from .provenance import build_attribute_provenance
 
 
 SURFACE_CATEGORIES = {
@@ -58,7 +59,8 @@ def load_indoor_map(path: str | Path) -> nx.Graph:
     ``source``, ``target``, ``distance``, and ``wheelchair_accessible``.
     Missing slope/surface/stairs data is stored as ``unknown``. Door attributes
     omitted on non-doorway edges are stored as ``not_applicable``; omitted
-    doorway attributes are ``unknown``.
+    doorway attributes are ``unknown``. Optional ``attribute_provenance``
+    sidecars are normalized without changing the flat routing values.
     """
 
     map_path = Path(path)
@@ -176,23 +178,30 @@ def load_indoor_map(path: str | Path) -> nx.Graph:
             raise MapFormatError(
                 f"Edge '{source}-{target}' has unsupported surface {surface!r}"
             )
-        graph.add_edge(
-            source,
-            target,
-            distance=float(distance),
-            wheelchair_accessible=edge["wheelchair_accessible"],
-            stairs=stairs,
-            slope=slope if slope == UNKNOWN else float(slope),
-            door_width=(
+        edge_attributes: dict[str, Any] = {
+            "distance": float(distance),
+            "wheelchair_accessible": edge["wheelchair_accessible"],
+            "stairs": stairs,
+            "slope": slope if slope == UNKNOWN else float(slope),
+            "door_width": (
                 door_width
                 if door_width == UNKNOWN or door_width == NOT_APPLICABLE
                 else float(door_width)
             ),
-            surface=surface,
-            automatic_door=automatic_door,
-            kind=kind,
-            note=str(edge.get("note", "")),
-        )
+            "surface": surface,
+            "automatic_door": automatic_door,
+            "kind": kind,
+            "note": str(edge.get("note", "")),
+        }
+        try:
+            edge_attributes["attribute_provenance"] = build_attribute_provenance(
+                edge_attributes, edge.get("attribute_provenance")
+            )
+        except ValueError as exc:
+            raise MapFormatError(
+                f"Edge '{source}-{target}' has invalid provenance: {exc}"
+            ) from exc
+        graph.add_edge(source, target, **edge_attributes)
 
     if graph.number_of_nodes() == 0:
         raise MapFormatError("Map must contain at least one node")

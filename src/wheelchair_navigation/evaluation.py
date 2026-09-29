@@ -16,6 +16,7 @@ from .routing import (
     standard_shortest_path,
     wheelchair_optimal_path,
 )
+from .provenance import DEFAULT_STALE_AFTER_DAYS
 
 
 @dataclass(frozen=True)
@@ -99,6 +100,8 @@ def load_scenarios(path: str | Path) -> tuple[ScenarioDefinition, ...]:
 def evaluate_scenario(
     graph: nx.Graph,
     scenario: ScenarioDefinition,
+    *,
+    stale_after_days: int = DEFAULT_STALE_AFTER_DAYS,
 ) -> tuple[ScenarioEvaluation, ...]:
     """Evaluate all profiles named by one scenario."""
 
@@ -110,13 +113,25 @@ def evaluate_scenario(
                 scenario=scenario,
                 profile=profile,
                 shortest=standard_shortest_path(
-                    graph, scenario.start, scenario.destination, profile
+                    graph,
+                    scenario.start,
+                    scenario.destination,
+                    profile,
+                    stale_after_days=stale_after_days,
                 ),
                 accessible_shortest=shortest_accessible_path(
-                    graph, scenario.start, scenario.destination, profile
+                    graph,
+                    scenario.start,
+                    scenario.destination,
+                    profile,
+                    stale_after_days=stale_after_days,
                 ),
                 optimal=wheelchair_optimal_path(
-                    graph, scenario.start, scenario.destination, profile
+                    graph,
+                    scenario.start,
+                    scenario.destination,
+                    profile,
+                    stale_after_days=stale_after_days,
                 ),
             )
         )
@@ -125,6 +140,17 @@ def evaluate_scenario(
 
 def _path(route: Route) -> str:
     return " -> ".join(route.nodes)
+
+
+def _coverage(route: Route, attribute: str) -> str:
+    summary = route.data_quality_for(attribute)
+    sources = ", ".join(
+        f"{source}={count}" for source, count in summary.source_counts
+    )
+    return (
+        f"{summary.known_count}/{summary.relevant_count} known"
+        f" (sources: {sources or 'none'})"
+    )
 
 
 def format_evaluation(evaluation: ScenarioEvaluation) -> str:
@@ -172,6 +198,23 @@ def format_evaluation(evaluation: ScenarioEvaluation) -> str:
             f"detour ratio={evaluation.detour_ratio:.3f}; "
             f"difficult surface={optimal.difficult_surface_distance:g} m; "
             f"max slope={max_slope}; narrow doors={optimal.narrow_door_count}"
+        ),
+        (
+            "  data quality: "
+            f"known distance={optimal.known_data_distance:g} m; "
+            f"unknown distance={optimal.unknown_data_distance:g} m; "
+            f"coverage={optimal.data_coverage_ratio:.1%}; "
+            f"low-confidence attributes={optimal.low_confidence_attribute_count}; "
+            f"stale attributes={optimal.stale_attribute_count}; "
+            f"no-timestamp attributes={optimal.no_timestamp_attribute_count}; "
+            f"unknown-source attributes={optimal.unknown_provenance_attribute_count}"
+        ),
+        (
+            "  attribute coverage: "
+            f"slope={_coverage(optimal, 'slope')}; "
+            f"surface={_coverage(optimal, 'surface')}; "
+            f"door width={_coverage(optimal, 'door_width')}; "
+            f"door operation={_coverage(optimal, 'automatic_door')}"
         ),
     ]
     return "\n".join(lines)

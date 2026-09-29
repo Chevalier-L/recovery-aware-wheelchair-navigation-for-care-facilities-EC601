@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .evaluation import evaluate_scenario, format_evaluation, load_scenarios
 from .map_graph import MapFormatError, load_indoor_map
+from .provenance import DEFAULT_STALE_AFTER_DAYS
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -16,6 +17,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--scenarios", type=Path, default=Path("data/evaluation_scenarios.json")
+    )
+    parser.add_argument(
+        "--stale-after-days",
+        type=int,
+        default=DEFAULT_STALE_AFTER_DAYS,
+        help="Report known attributes older than this many days as stale",
     )
     return parser
 
@@ -28,7 +35,9 @@ def main(argv: list[str] | None = None) -> int:
         reports = [
             format_evaluation(evaluation)
             for scenario in scenarios
-            for evaluation in evaluate_scenario(graph, scenario)
+            for evaluation in evaluate_scenario(
+                graph, scenario, stale_after_days=args.stale_after_days
+            )
         ]
     except (OSError, KeyError, TypeError, ValueError, MapFormatError) as exc:
         print(f"Error: {exc}")

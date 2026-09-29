@@ -14,4 +14,7 @@ def test_cli_generates_route_summary_and_image(example_map, tmp_path, capsys):
     assert "generalized cost: 20.5" in captured.out
     assert "Cost breakdown:" in captured.out
     assert "Unknown exposure:" in captured.out
+    assert "Data coverage:" in captured.out
+    assert "Provenance quality:" in captured.out
+    assert "Attribute coverage:" in captured.out
     assert output.exists()

@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.3",
+  "schema_version": "0.5",
   "name": "Synthetic Assisted-Care Residence — Single Floor",
   "description": "A hand-authored evaluation map. Geometry and accessibility values are synthetic prototype data, not measurements of a real facility.",
   "synthetic": true,
@@ -28,7 +28,29 @@
       "source": "entrance", "target": "lobby", "distance": 4,
       "wheelchair_accessible": true, "stairs": false, "slope": 0,
       "surface": "smooth", "door_width": 1.10, "automatic_door": true,
-      "kind": "doorway"
+      "kind": "doorway",
+      "attribute_provenance": {
+        "distance": {
+          "source": "synthetic", "collected_at": "2026-09-28",
+          "confidence": "medium", "notes": "Authored for the prototype scenario; not measured in a facility."
+        },
+        "slope": {
+          "source": "synthetic", "collected_at": "2026-09-28",
+          "confidence": "medium"
+        },
+        "surface": {
+          "source": "synthetic", "collected_at": "2026-09-28",
+          "confidence": "medium"
+        },
+        "door_width": {
+          "source": "synthetic", "collected_at": "2026-09-28",
+          "confidence": "medium"
+        },
+        "automatic_door": {
+          "source": "synthetic", "collected_at": "2026-09-28",
+          "confidence": "medium"
+        }
+      }
     },
     {
       "source": "lobby", "target": "stairs_landing", "distance": 3,
@@ -46,20 +68,42 @@
       "source": "lobby", "target": "main_junction", "distance": 5,
       "wheelchair_accessible": true, "stairs": false, "slope": 0.01,
       "surface": "smooth", "door_width": "not_applicable",
-      "automatic_door": "not_applicable"
+      "automatic_door": "not_applicable",
+      "attribute_provenance": {
+        "slope": {
+          "source": "synthetic", "collected_at": "2026-09-28",
+          "confidence": "low", "notes": "Synthetic grade used to demonstrate qualitative confidence reporting."
+        }
+      }
     },
     {
       "source": "main_junction", "target": "dining_entry", "distance": 5,
       "wheelchair_accessible": true, "stairs": false, "slope": 0,
       "surface": "unknown", "door_width": "not_applicable",
       "automatic_door": "not_applicable",
-      "note": "Surface survey pending; default policy allows with an uncertainty penalty"
+      "note": "Surface survey pending; default policy allows with an uncertainty penalty",
+      "attribute_provenance": {
+        "surface": {
+          "source": "unknown", "confidence": "unknown",
+          "notes": "No source or observation supports a surface value in this synthetic scenario."
+        }
+      }
     },
     {
       "source": "dining_entry", "target": "dining_room", "distance": 2,
       "wheelchair_accessible": true, "stairs": false, "slope": 0,
       "surface": "smooth", "door_width": 1.00, "automatic_door": "unknown",
-      "kind": "doorway"
+      "kind": "doorway",
+      "attribute_provenance": {
+        "door_width": {
+          "source": "synthetic", "collected_at": "2024-01-15",
+          "confidence": "low", "notes": "Deliberately old synthetic metadata for the freshness demonstration."
+        },
+        "automatic_door": {
+          "source": "synthetic", "collected_at": "2026-09-28",
+          "confidence": "low", "notes": "Illustrative unconfirmed value; no real staff report was collected."
+        }
+      }
     },
     {
       "source": "resident_room_a", "target": "west_junction", "distance": 3,
