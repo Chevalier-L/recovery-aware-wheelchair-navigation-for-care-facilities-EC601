@@ -1,4 +1,4 @@
-# Indoor Wheelchair Navigation V0.5
+# Indoor Wheelchair Navigation — V0.6 Stage A
 
 This EC601 prototype turns a manually authored, single-floor indoor map into a
 NetworkX graph and compares three routing decisions:
@@ -11,6 +11,40 @@ Matplotlib visualizes the alternatives. All maps, profiles, thresholds, and
 weights in this repository are synthetic prototype assumptions. They are not
 measurements of a real facility, population models, accessibility standards,
 or safety guidance.
+
+## V0.6 — Real-environment data collection pilot (Stage A)
+
+Stage A provides collection worksheets, an importer, and a read-only dataset
+audit. No actual building has been selected or measured, and no real pilot map
+has been generated. Stage B begins only after actual observations are supplied.
+A university corridor can serve as a technical proxy; it does not validate the
+assisted-care product context or replace direct user validation.
+
+Start with [the pilot plan](docs/V06_PILOT_PLAN.md) and
+[collection protocol](docs/V06_DATA_COLLECTION_PROTOCOL.md). Blank worksheets:
+[nodes](data/v06_nodes_template.csv) and
+[edge observations](data/v06_collection_template.csv). Use seven observation
+rows per edge to keep source, confidence, dates, and method notes independent.
+Unknown values remain explicit; approximate measurements retain their methods
+and qualitative confidence. Required unresolved distance/availability inputs
+block import instead of being guessed.
+
+```bash
+source .venv/bin/activate
+python -m wheelchair_navigation.real_map_import \
+  --nodes tests/fixtures/v06_synthetic_test_fixture_nodes.csv \
+  --observations tests/fixtures/v06_synthetic_test_fixture_observations.csv \
+  --dataset-type synthetic_test_fixture --name synthetic_test_fixture \
+  --output /tmp/v06_synthetic_test_fixture.json
+python -m wheelchair_navigation.dataset_audit /tmp/v06_synthetic_test_fixture.json
+```
+
+Choose a fresh output path; import refuses overwrite. This demo contains only
+invented test observations. The audit reports complete edges, known/unknown
+distance, unknown values, sources, confidence, and timestamp coverage. It does
+not certify accessibility. Routing parameters remain unchanged and unvalidated.
+[Synthetic-versus-real analysis](docs/V06_SYNTHETIC_VS_REAL.md) is explicitly
+pending Stage B, including real scenarios and collection-time evidence.
 
 ## V0.5 — Evidence Traceability and Data Provenance
 

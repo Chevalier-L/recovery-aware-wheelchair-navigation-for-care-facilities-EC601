@@ -1,0 +1,15 @@
+edge_id,source,target,kind,attribute,value,data_source,confidence,collected_at,verified_at,notes
+e1,a,b,hallway,distance,3,synthetic,medium,2026-09-29,,synthetic_test_fixture: invented distance
+e1,a,b,hallway,wheelchair_accessible,true,synthetic,medium,2026-09-29,,synthetic_test_fixture: no separate exclusion
+e1,a,b,hallway,stairs,false,synthetic,medium,2026-09-29,,synthetic_test_fixture: invented observation
+e1,a,b,hallway,slope,0.01,synthetic,low,2026-09-29,,synthetic_test_fixture: invented approximate grade
+e1,a,b,hallway,surface,smooth,synthetic,medium,2026-09-29,,synthetic_test_fixture: invented observation
+e1,a,b,hallway,door_width,not_applicable,synthetic,medium,,,synthetic_test_fixture: no doorway
+e1,a,b,hallway,automatic_door,not_applicable,synthetic,medium,,,synthetic_test_fixture: no doorway
+e2,b,c,doorway,distance,2,synthetic,medium,2026-09-29,,synthetic_test_fixture: invented distance
+e2,b,c,doorway,wheelchair_accessible,true,synthetic,medium,2026-09-29,,synthetic_test_fixture: no separate exclusion
+e2,b,c,doorway,stairs,false,synthetic,medium,2026-09-29,,synthetic_test_fixture: invented observation
+e2,b,c,doorway,slope,unknown,unknown,unknown,,,synthetic_test_fixture: grade not supplied
+e2,b,c,doorway,surface,unknown,unknown,unknown,,,synthetic_test_fixture: surface not supplied
+e2,b,c,doorway,door_width,0.90,synthetic,low,2026-09-29,2026-09-29,synthetic_test_fixture: invented width and verification
+e2,b,c,doorway,automatic_door,false,synthetic,medium,,,synthetic_test_fixture: invented manual door
