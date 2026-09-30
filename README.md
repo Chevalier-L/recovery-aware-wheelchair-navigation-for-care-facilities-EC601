@@ -1,7 +1,53 @@
-# Indoor Wheelchair Navigation — V0.6 Stage A
+# Recovery-Aware Semi-Autonomous Wheelchair Mobility for Long-Term Care Facilities
 
-This EC601 prototype turns a manually authored, single-floor indoor map into a
-NetworkX graph and compares three routing decisions:
+This project is for wheelchair-using residents who can select a destination but
+cannot reliably propel or control a chair for an entire trip. A resident chooses
+a predefined indoor destination; a caregiver remains the secondary stakeholder
+rather than the continuous driver.
+
+The intended system performs bounded point-to-point navigation on a known,
+single-floor map. It stops for temporary obstacles, attempts limited
+recovery/replanning when safe, and requests caregiver assistance when it cannot
+continue safely, while preserving resident stop/override control.
+
+Basic autonomous navigation is not the claimed contribution. The focus is
+recovery after disruption, predictable caregiver handoff, and evaluation of
+caregiver interventions alongside completion and collision metrics. The current
+repository provides the tested routing and data-provenance foundation; the
+simulator, navigation stack, motion control, and handoff loop remain pending.
+Shared control is a future/stretch direction, not part of the current MVP.
+
+## Project Goal
+
+Reduce continuous caregiver driving for routine indoor trips without hiding
+navigation failures: either complete the trip through bounded safe recovery or
+stop and escalate with enough context for a predictable caregiver takeover.
+
+## Current Scope
+
+- Known indoor map
+- Single floor
+- Predefined destinations
+- Point-to-point navigation
+- Temporary-obstacle handling
+- Bounded recovery/replanning
+- Caregiver escalation
+- Resident stop/override
+
+## Out of Scope
+
+- Elevators and stairs
+- Outdoor navigation
+- Unknown-map exploration
+- Bed/wheelchair transfer
+- Toileting
+- Unrestricted open-world autonomy
+- Shared-control driving (future/stretch)
+
+## Current implementation foundation (V0.6 Stage A)
+
+The current EC601 prototype turns a manually authored, single-floor indoor map
+into a NetworkX graph and compares three routing decisions:
 
 1. shortest physical-distance route, which may be inaccessible;
 2. shortest route after hard accessibility constraints are applied;
