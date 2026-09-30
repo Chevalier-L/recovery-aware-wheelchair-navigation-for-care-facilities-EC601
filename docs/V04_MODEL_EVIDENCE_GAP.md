@@ -89,7 +89,8 @@ choices and caregivers are the consistent operator.
 ### Candidate 1 — recommended
 
 For **wheelchair-using residents who need to choose a suitable path through an
-assisted-care facility**, the **Indoor Wheelchair Navigation project** is an
+assisted-care facility**,
+**Recovery-Aware Wheelchair Navigation for Care Facilities** is an
 **explainable route-planning prototype** that **compares feasible routes using
 accessibility attributes, personal mobility preferences, and disclosed data
 uncertainty**. Unlike **relying only on memory, trial and error, staff knowledge,
@@ -102,8 +103,9 @@ outcomes.
 
 ### Candidate 2
 
-For **wheelchair users navigating unfamiliar indoor routes**, the **Indoor
-Wheelchair Navigation project** is an **accessibility-aware decision aid** that
+For **wheelchair users navigating unfamiliar indoor routes**,
+**Recovery-Aware Wheelchair Navigation for Care Facilities** is an
+**accessibility-aware decision aid** that
 **shows how distance, slope, surfaces, doors, and uncertainty differ between
 routes**. Unlike **a generic shortest-path map**, it **explains why a longer
 route may be more suitable for a particular user**.
@@ -111,10 +113,10 @@ route may be more suitable for a particular user**.
 ### Candidate 3
 
 For **residents and caregivers who jointly plan wheelchair movement inside a
-care facility**, the **Indoor Wheelchair Navigation project** is a **shared
-route-comparison tool** that **makes known barriers, effort-related factors, and
-missing information explicit**. Unlike **informal route knowledge alone**, it
-**provides a consistent basis for discussing route options**.
+care facility**, **Recovery-Aware Wheelchair Navigation for Care Facilities** is
+a **shared route-comparison tool** that **makes known barriers, effort-related
+factors, and missing information explicit**. Unlike **informal route knowledge
+alone**, it **provides a consistent basis for discussing route options**.
 
 Candidate 3 should replace Candidate 1 only if Level 2 evidence shows that
 route selection is usually collaborative or caregiver-operated.

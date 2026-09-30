@@ -1,9 +1,9 @@
-# Recovery-Aware Semi-Autonomous Wheelchair Mobility for Long-Term Care Facilities
+# Recovery-Aware Wheelchair Navigation for Care Facilities
 
-This project is for wheelchair-using residents who can select a destination but
-cannot reliably propel or control a chair for an entire trip. A resident chooses
-a predefined indoor destination; a caregiver remains the secondary stakeholder
-rather than the continuous driver.
+Recovery-Aware Wheelchair Navigation for Care Facilities is for wheelchair-using
+residents who can select a destination but cannot reliably propel or control a
+chair for an entire trip. A resident chooses a predefined indoor destination; a
+caregiver remains the secondary stakeholder rather than the continuous driver.
 
 The intended system performs bounded point-to-point navigation on a known,
 single-floor map. It stops for temporary obstacles, attempts limited

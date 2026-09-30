@@ -1,8 +1,8 @@
-# EC601 Sprint 1 — Recovery-Aware Semi-Autonomous Wheelchair Mobility
+# EC601 Sprint 1 — Recovery-Aware Wheelchair Navigation for Care Facilities
 
 ## Mission
 
-For a wheelchair-using long-term-care resident who can choose a destination but cannot reliably propel or control the chair for a full trip, Recovery-Aware Semi-Autonomous Wheelchair Mobility is a bounded indoor mobility system that provides point-to-point travel with safe failure handling; unlike continuous caregiver pushing or escorting, it attempts limited recovery and predictable caregiver handoff while preserving user stop/override.
+For a wheelchair-using long-term-care resident who can choose a destination but cannot reliably propel or control the chair for a full trip, Recovery-Aware Wheelchair Navigation for Care Facilities is a bounded indoor mobility system that provides point-to-point travel with safe failure handling; unlike continuous caregiver pushing or escorting, it attempts limited recovery and predictable caregiver handoff while preserving user stop/override.
 
 ## Target user
 
