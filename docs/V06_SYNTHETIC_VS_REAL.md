@@ -1,29 +1,45 @@
-# V0.6 synthetic versus real comparison — awaiting Stage B
+# V0.6 — Synthetic vs External Clinic Environment
 
-No real observations have been supplied. The test fixture exercises software
-only and is not a real pilot. No route or collection-burden result is inferred
-from it. The table below is the structure for the later analysis.
+The filename is retained for link compatibility. Stage B uses an independently
+authored simulated clinic, not real-environment observations. Exact source,
+license, extraction, audit and scenarios are in [the pilot report](V06_PILOT_PLAN.md).
 
-| Dimension | V0.3/V0.5 synthetic baseline | Real pilot status / evidence to collect |
+| Dimension | Our V0.3/V0.5 assisted-care map | Raw Open-RMF Clinic pilot |
 | --- | --- | --- |
-| Completeness | Deliberately authored known/unknown states | Pending: audit complete edges and known-distance coverage |
-| Unknown data | Chosen to exercise uncertainty policy | Pending: reasons for actual unobserved fields |
-| Provenance diversity | Synthetic or unknown sources | Pending: counts by actual source and method |
-| Measurement uncertainty | No real measurements | Pending: approximate methods, precision, confidence, repeated observations |
-| Graph complexity | Authored assisted-care layout | Pending: observed nodes, edges, alternatives, disconnected components |
-| Route differences | Three repeatable scenarios under fixed profiles | Pending: 2–3 naturally supported endpoint pairs and three routing methods |
-| Collection burden | Not evidence of physical collection effort | Pending: known/unknown values, manual methods, actual time if recorded |
-| Maintenance | No real owner/update process | Pending: difficult fields, corrections and likely update burden |
+| Source independence | Hand-authored by this project to exercise the model | Independently authored official Open-RMF `rmf_demos` |
+| Topology | 18 nodes/20 edges; one floor; three deliberate scenarios | L1 graph 0: 54/55; region: 39/40; reduced: 18/19, two natural cycles |
+| Named locations | Resident rooms, nurse station, dining/activity rooms, bathroom | Treatment, two nurse centers and five waiting destinations |
+| Alternatives | Designed barriers and comfort-cost tradeoffs | Natural corridor alternatives; no barriers invented |
+| Distance | Authored metre values | Calibrated source lane geometry; simulated dimensions, not validated measurements |
+| Wheelchair attributes | Booleans, slopes, surfaces, widths and operation authored for tests | Availability/stairs/slope/surface unknown; doorway width/operation unknown |
+| Whole-network completeness | 17/20 complete edges; 64/75 m known (85.3%); four unknown values | 0/19 complete; 0/188.681 m known; 84 unknown values |
+| Provenance | Synthetic/unknown sidecars with demonstration dates | 19 `external_simulation` distances, pinned traces; 84 unknown sources; no collection/verification dates |
+| Unknown exposure | Route-dependent: Scenario 1 exposes 7/16 m | Every selected trip exposes 100% of distance |
+| Integration | Already matches flat JSON | YAML parsing, scale verification, lane/door extraction and degree-2 collapse; existing pipeline reused |
+| Assumptions | Exact profiles and map values chosen locally | Disclosed region/simplification and distance confidence; no wheelchair defaults/overlay |
+| Route evaluation | Shortest/accessibility/comfort differences under fixed profiles | Geometric routes computed; wheelchair routes indeterminate |
+| Collection/maintenance | No actual collection or maintenance | No physical collection/maintenance; retrieval is not a facility observation |
 
-Known pipeline limits to examine include positive required distance, Boolean
-availability, categorical surfaces, unsigned slope, undirected edges, and door
-defaults. Whether these caused difficulty in this pilot remains unknown until
-collection. Preserve the originals and report any unresolved mismatch rather
-than silently approximating a value or tuning weights.
+The synthetic map made it easy to assign availability, flat slopes, smooth
+surfaces, usable widths and automatic operation. Independent robot maps do not
+supply those wheelchair facts. Robot traversability and door geometry/type are
+not substitutes for wheelchair accessibility evidence.
 
-After observations arrive, record area type/boundary, software commit, exact
-CSV/map versions, fixed profiles, endpoints, audit output, and route explanations.
-Use "route selected under the current prototype profile." Record unavailable
-scenario types as limitations. Write "not recorded" for unavailable collection
-time. Any university-building results validate only this technical pipeline;
-assisted-care context fit and direct user validation remain unresolved.
+This supports topology/data-pipeline transfer and uncertainty reporting, not
+real deployment, wheelchair accessibility, measurement accuracy, user acceptance,
+clinical safety or facility data-maintenance validation.
+
+## Two separate Clinic layers
+
+| Layer | Geometry/topology | Accessibility layer | Meaning of results |
+| --- | --- | --- | --- |
+| Raw Open-RMF Clinic | Independently authored, calibrated; unchanged 18 nodes/19 edges | Unknown wheelchair availability | Geometric paths work; wheelchair routing is indeterminate |
+| Open-RMF Clinic + Synthetic Accessibility Overlay | Exactly the same nodes, edges, coordinates, distances and source traces | 10 nodes/11 edges annotated with `synthetic_scenario`; all other availability remains unknown | Existing hard constraints and rough-surface cost tradeoff execute as algorithmic tests only |
+
+The overlay is a separate, explicitly selected file, never a modification of
+the source YAML or baseline JSON. Its values are invented, not Open-RMF
+accessibility data or real facility measurements. The test does not validate
+that the rough surface exists, that users prefer the longer route, or that the
+current weights are correct. Real accessibility validation still requires
+actual facility data or direct measurements. Exact patches and results are in
+the [pilot report](V06_PILOT_PLAN.md#synthetic-accessibility-overlay-integration-tests).

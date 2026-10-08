@@ -11,7 +11,7 @@ from .routing import (
     DEFAULT_CONFIG,
     MobilityProfile,
     Route,
-    is_edge_wheelchair_accessible,
+    _edge_hard_constraint_issues,
 )
 
 
@@ -22,7 +22,7 @@ def _route_edges(route: Route) -> list[tuple[str, str]]:
 def draw_routes(
     graph: nx.Graph,
     standard_route: Route,
-    accessible_route: Route,
+    accessible_route: Route | None,
     output_path: str | Path | None = None,
     show: bool = False,
     wheelchair_route: Route | None = None,
@@ -37,15 +37,22 @@ def draw_routes(
     labels = nx.get_node_attributes(graph, "label")
     figure, axes = plt.subplots(figsize=(10, 6))
 
+    # Preserve confirmed hard constraints even when availability is unknown.
+    barrier_edges = [
+        (u, v) for u, v, data in graph.edges(data=True)
+        if _edge_hard_constraint_issues(data, profile)
+    ]
+    unknown_edges = [
+        (u, v) for u, v, data in graph.edges(data=True)
+        if (u, v) not in barrier_edges and (
+            data.get("wheelchair_accessible") == "unknown"
+            or any(graph.nodes[node].get("wheelchair_accessible") == "unknown" for node in (u, v))
+        )
+    ]
     accessible_edges = [
         (u, v)
         for u, v, data in graph.edges(data=True)
-        if is_edge_wheelchair_accessible(data, profile)
-    ]
-    barrier_edges = [
-        (u, v)
-        for u, v, data in graph.edges(data=True)
-        if not is_edge_wheelchair_accessible(data, profile)
+        if (u, v) not in unknown_edges and (u, v) not in barrier_edges
     ]
 
     nx.draw_networkx_edges(
@@ -61,16 +68,12 @@ def draw_routes(
         label=f"Shortest ({standard_route.distance:g} m)",
         ax=axes,
     )
-    nx.draw_networkx_edges(
-        graph,
-        positions,
-        edgelist=_route_edges(accessible_route),
-        edge_color="#7d3c98",
-        width=3,
-        style="dashdot",
-        label=f"Accessible shortest ({accessible_route.distance:g} m)",
-        ax=axes,
-    )
+    if accessible_route is not None:
+        nx.draw_networkx_edges(
+            graph, positions, edgelist=_route_edges(accessible_route),
+            edge_color="#7d3c98", width=3, style="dashdot",
+            label=f"Accessible shortest ({accessible_route.distance:g} m)", ax=axes,
+        )
     if wheelchair_route is not None:
         nx.draw_networkx_edges(
             graph,
@@ -88,19 +91,20 @@ def draw_routes(
         )
     # Draw barriers last so stair or narrow-door failures remain visible even
     # when the unconstrained shortest path uses them.
-    nx.draw_networkx_edges(
-        graph,
-        positions,
-        edgelist=barrier_edges,
-        edge_color="#c0392b",
-        style="dashed",
-        width=2.5,
-        label="Accessibility barrier",
-        ax=axes,
-    )
+    if barrier_edges:
+        nx.draw_networkx_edges(
+            graph, positions, edgelist=barrier_edges, edge_color="#c0392b",
+            style="dashed", width=2.5, label="Accessibility barrier", ax=axes,
+        )
+    if unknown_edges:
+        nx.draw_networkx_edges(
+            graph, positions, edgelist=unknown_edges, edge_color="#7f8c8d",
+            style="dotted", width=2, label="Unknown wheelchair availability", ax=axes,
+        )
 
     node_colors = [
-        "#d5f5e3" if graph.nodes[node].get("wheelchair_accessible", True) else "#f5b7b1"
+        "#d5dbdb" if graph.nodes[node].get("wheelchair_accessible") == "unknown"
+        else "#d5f5e3" if graph.nodes[node].get("wheelchair_accessible", True) else "#f5b7b1"
         for node in graph.nodes
     ]
     nx.draw_networkx_nodes(

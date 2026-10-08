@@ -1,5 +1,11 @@
 # V0.6 collection protocol and import contract
 
+This is the retained Stage A physical-collection contract, not the current
+Stage B data source. Stage B uses the external simulated Open-RMF Clinic YAML
+adapter; see [the pilot report](V06_PILOT_PLAN.md). That adapter can preserve
+unknown wheelchair availability in JSON. The CSV importer intentionally retains
+its original Boolean availability requirement and all Stage A tests.
+
 Use `data/v06_nodes_template.csv` and `data/v06_collection_template.csv` as blank
 templates. Make working copies before entering observations. The observation
 worksheet uses one row per edge/attribute, avoiding seven sets of repeated
@@ -51,7 +57,11 @@ introduced here.
   features. This field is descriptive and does not replace `stairs` observations.
 - `data_source`: `manual_measurement`, `facility_document`, `floor_plan`,
   `staff_report`, `user_report`, `literature`, `synthetic`, `inferred`, `unknown`.
-  `synthetic` is rejected for real-observation imports. Literature cannot establish
+  The shared provenance model also supports `external_simulation` for the
+  separate YAML adapter; do not label simulated values as real observations.
+  The separate prototype JSON overlay uses `synthetic_scenario` with no
+  measurement timestamps. Both `synthetic` and `synthetic_scenario` are rejected
+  for real-observation imports. Literature cannot establish
   a particular building measurement without a site-specific basis.
 - `confidence`: `high`, `medium`, `low`, `unknown`. High: repeatable direct
   observation/measurement with method recorded; medium: approximate but supported;
@@ -119,11 +129,14 @@ generated current timestamp. Existing V0.5 JSON schema and loader are reused.
 ## Audit denominators
 
 The audit is read-only. Each undirected edge counts once across all components.
-Complete-edge percentage checks the same five fields as V0.5 route coverage:
+For Boolean-availability maps, complete-edge percentage checks the five V0.5 fields:
 stairs, slope, surface, door width, door operation. Any unknown makes an edge
 incomplete. Unknown-distance exposure sums those edge lengths once each;
 known-distance coverage is the complement divided by total edge length.
 This is a dataset measure, not distance on a particular selected route.
+For V0.6 JSON external imports, an explicit unknown availability flag also makes
+an edge incomplete and contributes one unknown attribute. Unknown nodes are
+counted separately; edge-distance coverage is not a certification of node safety.
 
 Source/confidence breakdown counts all seven applicable fields per edge,
 including distance and availability, excluding `not_applicable` values.

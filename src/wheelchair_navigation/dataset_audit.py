@@ -16,7 +16,8 @@ from .provenance import PROVENANCE_ATTRIBUTES, edge_attribute_provenance
 def audit_dataset(graph: nx.Graph) -> dict:
     """Count each undirected edge once, including disconnected components.
 
-    Completeness uses the five V0.5 accessibility fields. Provenance counts
+    Completeness uses the five V0.5 fields plus explicit unknown availability.
+    Unknown node availability is reported separately. Provenance counts
     include distance and the availability flag, excluding not-applicable data.
     Timestamp coverage counts known values with an effective date / known values.
     """
@@ -44,7 +45,17 @@ def audit_dataset(graph: nx.Graph) -> dict:
                 dated += record.effective_date is not None
                 measured += record.source == "manual_measurement"
     edge_count = graph.number_of_edges()
+    unknown_availability_edges = sum(edge.get("wheelchair_accessible") == UNKNOWN
+                                     for _, _, edge in graph.edges(data=True))
+    unknown_availability_nodes = sum(node.get("wheelchair_accessible") == UNKNOWN
+                                     for _, node in graph.nodes(data=True))
     warnings = []
+    if graph.graph.get("dataset_type") == "external_simulation":
+        warnings.append("External simulated environment: not real facility measurements or deployment validation.")
+    if graph.graph.get("accessibility_overlay"):
+        warnings.append("synthetic_scenario accessibility overlay: algorithmic integration testing only, not real accessibility evidence.")
+    if unknown_availability_edges or unknown_availability_nodes:
+        warnings.append("Wheelchair availability is indeterminate; robot lanes do not establish wheelchair accessibility.")
     if graph.graph.get("synthetic"):
         warnings.append("Synthetic dataset: observations are not real facility measurements.")
     if unknown_count:
@@ -69,6 +80,8 @@ def audit_dataset(graph: nx.Graph) -> dict:
         "unknown_data_distance": unknown_distance,
         "data_coverage_ratio": (total_distance - unknown_distance) / total_distance if total_distance else None,
         "unknown_attribute_count": unknown_count,
+        "unknown_availability_edges": unknown_availability_edges,
+        "unknown_availability_nodes": unknown_availability_nodes,
         "applicable_attribute_count": applicable, "known_attribute_count": known,
         "manual_measurement_attribute_count": measured,
         "timestamp_count": dated, "timestamp_coverage_ratio": dated / known if known else None,
@@ -93,6 +106,7 @@ def format_audit(report: dict) -> str:
         f"Known-data distance: {report['known_data_distance']:g} m ({percent(report['data_coverage_ratio'])})",
         f"Unknown-distance exposure: {report['unknown_data_distance']:g} m ({percent(unknown_ratio)})",
         f"Unknown accessibility attributes: {report['unknown_attribute_count']}",
+        f"Unknown wheelchair availability: edges={report['unknown_availability_edges']}; nodes={report['unknown_availability_nodes']}",
         f"Known applicable attributes: {report['known_attribute_count']}/{report['applicable_attribute_count']}; manual measurement source: {report['manual_measurement_attribute_count']}",
         f"Sources: {sources or 'none'}",
         f"Confidence: {confidence or 'none'}",

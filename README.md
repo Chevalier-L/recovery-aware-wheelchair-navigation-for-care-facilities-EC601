@@ -44,7 +44,7 @@ stop and escalate with enough context for a predictable caregiver takeover.
 - Unrestricted open-world autonomy
 - Shared-control driving (future/stretch)
 
-## Current implementation foundation (V0.6 Stage A)
+## Current implementation foundation (V0.6 Stage B)
 
 The current EC601 prototype turns a manually authored, single-floor indoor map
 into a NetworkX graph and compares three routing decisions:
@@ -53,16 +53,66 @@ into a NetworkX graph and compares three routing decisions:
 2. shortest route after hard accessibility constraints are applied;
 3. lowest generalized-cost wheelchair route for a selected mobility profile.
 
-Matplotlib visualizes the alternatives. All maps, profiles, thresholds, and
-weights in this repository are synthetic prototype assumptions. They are not
-measurements of a real facility, population models, accessibility standards,
-or safety guidance.
+Matplotlib visualizes the alternatives. Our authored maps, profiles, thresholds
+and weights are synthetic prototype assumptions. V0.6 also imports independently
+authored Open-RMF simulated Clinic topology. Neither dataset is a real facility
+measurement, population model, accessibility certification or safety guidance.
 
-## V0.6 — Real-environment data collection pilot (Stage A)
+## V0.6 — External simulated Clinic pilot (Stage B)
+
+Stage B transfers the existing pipeline to the official Open-RMF Clinic World,
+an **independently authored simulated clinic environment**. A pinned, untouched
+YAML source is archived separately from `data/open_rmf_clinic_l1.json`. The
+adapter extracts 18 nodes and 19 edges on L1, preserving natural alternatives
+and metric lane distances derived from the upstream calibration. It does not
+install ROS/Gazebo or implement multi-floor routing.
+
+Without an overlay, wheelchair availability remains `unknown` on every Clinic node/edge. Geometric
+shortest paths run; wheelchair-accessible/optimal results are **indeterminate**,
+not successful routes and not evidence of confirmed inaccessibility. The raw
+YAML and derived baseline JSON remain unchanged. Source, license,
+reproduction commands, region, audit and three scenarios are in
+[the pilot report](docs/V06_PILOT_PLAN.md) and
+[synthetic-versus-external comparison](docs/V06_SYNTHETIC_VS_REAL.md).
+
+```bash
+source .venv/bin/activate
+python -m wheelchair_navigation.dataset_audit data/open_rmf_clinic_l1.json
+python -m wheelchair_navigation.cli --map data/open_rmf_clinic_l1.json \
+  --start L1_v395 --destination L1_v398 --output output/clinic-topology.png
+```
+
+An explicitly selected, separate
+[`synthetic_scenario` accessibility overlay](data/open_rmf_clinic_l1_prototype_overlay.json)
+annotates only the 10-node/11-edge corridor core. It preserves all topology,
+distances and upstream traces; the other eight nodes/eight edges remain unknown.
+Every supplied value has synthetic provenance and no measurement timestamps.
+It enables two algorithmic tests under the unchanged `balanced` profile:
+hard-barrier avoidance (`L1_v393` → `L1_v420`) and a slightly longer,
+lower-cost route (`L1_v401` → `L1_v420`) due to the existing rough-surface factor.
+
+```bash
+source .venv/bin/activate
+python -m wheelchair_navigation.cli --map data/open_rmf_clinic_l1.json \
+  --overlay data/open_rmf_clinic_l1_prototype_overlay.json \
+  --start L1_v401 --destination L1_v420 --output output/clinic-overlay.png
+```
+
+The CLI labels the raw and overlaid layers explicitly. The overlay demonstrates
+technical compatibility between external topology, our accessibility-data layer
+and our existing wheelchair planner—not actual surfaces, user preferences,
+weight correctness, or accessibility evidence. Real accessibility validation
+requires actual facility data or direct measurements.
+This does not validate real accessibility,
+nursing-home deployment, facility measurement accuracy, user acceptance,
+clinical safety or facility data-maintenance workflow.
+
+### Retained Stage A collection infrastructure
 
 Stage A provides collection worksheets, an importer, and a read-only dataset
 audit. No actual building has been selected or measured, and no real pilot map
-has been generated. Stage B begins only after actual observations are supplied.
+has been generated. Physical collection is an optional future pilot, not the
+data source for this Stage B.
 A university corridor can serve as a technical proxy; it does not validate the
 assisted-care product context or replace direct user validation.
 
@@ -72,8 +122,9 @@ Start with [the pilot plan](docs/V06_PILOT_PLAN.md) and
 [edge observations](data/v06_collection_template.csv). Use seven observation
 rows per edge to keep source, confidence, dates, and method notes independent.
 Unknown values remain explicit; approximate measurements retain their methods
-and qualitative confidence. Required unresolved distance/availability inputs
-block import instead of being guessed.
+and qualitative confidence. The Stage A CSV importer retains its Boolean
+availability requirement and blocks unresolved inputs instead of guessing. The separate
+Clinic YAML adapter preserves unknown availability in the shared JSON loader.
 
 ```bash
 source .venv/bin/activate
@@ -89,8 +140,8 @@ Choose a fresh output path; import refuses overwrite. This demo contains only
 invented test observations. The audit reports complete edges, known/unknown
 distance, unknown values, sources, confidence, and timestamp coverage. It does
 not certify accessibility. Routing parameters remain unchanged and unvalidated.
-[Synthetic-versus-real analysis](docs/V06_SYNTHETIC_VS_REAL.md) is explicitly
-pending Stage B, including real scenarios and collection-time evidence.
+[Synthetic-versus-external analysis](docs/V06_SYNTHETIC_VS_REAL.md) documents
+Stage B's simulated-data results; no physical collection-time evidence exists.
 
 ## V0.5 — Evidence Traceability and Data Provenance
 
@@ -129,7 +180,8 @@ represent a real observation or verification by this project.
 ```
 
 Allowed sources include manual measurements, facility documents, floor plans,
-staff/user reports, literature, synthetic or inferred data, and unknown source.
+staff/user reports, literature, synthetic or inferred data, `synthetic_scenario`, `external_simulation`,
+and unknown source.
 Confidence is `high`, `medium`, `low`, or `unknown`; these are qualitative
 labels, not probabilities. A recent or high-confidence record does not prove
 correctness or safety.
@@ -219,6 +271,13 @@ adding uncertainty cost and reporting the exposure separately. `reject` is
 available when an application needs unknown data to be a hard constraint.
 Unknown slope is never treated as zero, unknown surface is never treated as
 smooth, and unknown door width is never treated as unlimited.
+
+V0.6 separately supports explicit `wheelchair_accessible = "unknown"` on JSON
+nodes/edges. This availability gate is never provisionally accepted by either
+policy: wheelchair APIs raise `IndeterminateAccessibilityError` when the trip
+requires unknown availability. A fully known alternative can still run.
+Geometric routes expose indeterminate availability without labeling it a hard
+violation or assigning a wheelchair score. Legacy Boolean maps are unchanged.
 
 Each route reports unknown attribute count, unknown edge count, and distance
 traveled on edges with at least one unknown accessibility attribute. See

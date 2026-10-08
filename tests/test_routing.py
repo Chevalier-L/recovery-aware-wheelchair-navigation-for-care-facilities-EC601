@@ -265,3 +265,79 @@ def test_unknown_endpoint_is_rejected(example_map):
 
     with pytest.raises(ValueError, match="Unknown map node"):
         find_shortest_route(graph, "entrance", "missing")
+
+
+def test_evaluate_route_rejects_empty_route():
+    graph = _two_route_graph({})
+
+    with pytest.raises(ValueError, match="empty"):
+        evaluate_route(graph, [])
+
+
+@pytest.mark.parametrize("nodes", [
+    ["missing"],
+    ["missing", "destination"],
+    ["start", "missing", "destination"],
+    ["start", "missing"],
+])
+def test_evaluate_route_rejects_unknown_nodes(nodes):
+    graph = _two_route_graph({})
+
+    with pytest.raises(ValueError, match="Unknown map node"):
+        evaluate_route(graph, nodes)
+
+
+@pytest.mark.parametrize("unavailable_node", ["start", "middle", "destination"])
+def test_evaluate_route_reports_unavailable_nodes_as_infeasible(unavailable_node):
+    graph = _two_route_graph({})
+    graph.nodes[unavailable_node]["wheelchair_accessible"] = False
+
+    route = evaluate_route(graph, ["start", "middle", "destination"])
+
+    assert route.generalized_cost is None
+    assert route.cost_breakdown is None
+    assert any(unavailable_node in issue for issue in route.accessibility_issues)
+    assert route.distance == 4
+    assert route.violating_edge_count == 0
+
+
+def test_evaluate_route_reports_unavailable_single_node_as_infeasible():
+    graph = _two_route_graph({})
+    graph.nodes["start"]["wheelchair_accessible"] = False
+
+    route = evaluate_route(graph, ["start"])
+
+    assert route.generalized_cost is None
+    assert route.cost_breakdown is None
+    assert route.accessibility_issues
+
+
+@pytest.mark.parametrize("node_attributes", [{}, {"wheelchair_accessible": True}])
+def test_evaluate_route_preserves_eligible_zero_distance_route(node_attributes):
+    graph = nx.Graph()
+    graph.add_node("start", **node_attributes)
+
+    route = evaluate_route(graph, ["start"])
+
+    assert route.nodes == ["start"]
+    assert route.edge_count == 0
+    assert route.distance == 0
+    assert route.generalized_cost == 0
+    assert route.cost_breakdown is not None
+    assert route.cost_breakdown.total == 0
+    assert route.accessibility_issues == ()
+    assert route.data_coverage_ratio == 1.0
+
+
+def test_evaluate_route_preserves_edge_issues_when_node_is_unavailable():
+    graph = nx.Graph()
+    graph.add_edge("a", "b", **_edge(stairs=True))
+    graph.nodes["a"]["wheelchair_accessible"] = False
+
+    route = evaluate_route(graph, ["a", "b"])
+
+    assert route.generalized_cost is None
+    assert route.cost_breakdown is None
+    assert route.accessibility_issues == ("a -> b: contains stairs",)
+    assert route.violating_edge_count == 1
+    assert route.violation_reason_count == 1

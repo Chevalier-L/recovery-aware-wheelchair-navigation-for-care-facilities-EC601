@@ -1,0 +1,532 @@
+{
+  "name": "Open-RMF Clinic L1 + synthetic prototype accessibility overlay",
+  "description": "Same external topology and distances; only the 10-node/11-edge corridor core is annotated. This invented accessibility layer tests algorithmic compatibility, not real accessibility, actual surfaces, user preferences, or routing-weight validity.",
+  "nodes": [
+    {
+      "id": "L1_v393",
+      "wheelchair_accessible": true,
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "id": "L1_v394",
+      "wheelchair_accessible": true,
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "id": "L1_v396",
+      "wheelchair_accessible": true,
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "id": "L1_v399",
+      "wheelchair_accessible": true,
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "id": "L1_v401",
+      "wheelchair_accessible": true,
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "id": "L1_v416",
+      "wheelchair_accessible": true,
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "id": "L1_v417",
+      "wheelchair_accessible": true,
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "id": "L1_v420",
+      "wheelchair_accessible": true,
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "id": "L1_v421",
+      "wheelchair_accessible": true,
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "id": "L1_v423",
+      "wheelchair_accessible": true,
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "L1_v393",
+      "target": "L1_v420",
+      "wheelchair_accessible": false,
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "source": "L1_v393",
+      "target": "L1_v394",
+      "wheelchair_accessible": true,
+      "stairs": false,
+      "slope": 0,
+      "surface": "smooth",
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "stairs": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "slope": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "surface": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "source": "L1_v394",
+      "target": "L1_v396",
+      "wheelchair_accessible": true,
+      "stairs": false,
+      "slope": 0,
+      "surface": "smooth",
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "stairs": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "slope": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "surface": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "source": "L1_v396",
+      "target": "L1_v416",
+      "wheelchair_accessible": true,
+      "stairs": false,
+      "slope": 0,
+      "surface": "smooth",
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "stairs": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "slope": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "surface": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "source": "L1_v399",
+      "target": "L1_v401",
+      "wheelchair_accessible": true,
+      "stairs": false,
+      "slope": 0,
+      "surface": "smooth",
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "stairs": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "slope": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "surface": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "source": "L1_v399",
+      "target": "L1_v416",
+      "wheelchair_accessible": true,
+      "stairs": false,
+      "slope": 0,
+      "surface": "smooth",
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "stairs": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "slope": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "surface": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "source": "L1_v401",
+      "target": "L1_v420",
+      "wheelchair_accessible": true,
+      "stairs": false,
+      "slope": 0,
+      "surface": "smooth",
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "stairs": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "slope": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "surface": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "source": "L1_v416",
+      "target": "L1_v421",
+      "wheelchair_accessible": true,
+      "stairs": false,
+      "slope": 0,
+      "surface": "rough",
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "stairs": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "slope": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "surface": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "source": "L1_v417",
+      "target": "L1_v420",
+      "wheelchair_accessible": true,
+      "stairs": false,
+      "slope": 0,
+      "surface": "smooth",
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "stairs": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "slope": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "surface": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "source": "L1_v417",
+      "target": "L1_v423",
+      "wheelchair_accessible": true,
+      "stairs": false,
+      "slope": 0,
+      "surface": "smooth",
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "stairs": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "slope": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "surface": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    },
+    {
+      "source": "L1_v421",
+      "target": "L1_v423",
+      "wheelchair_accessible": true,
+      "stairs": false,
+      "slope": 0,
+      "surface": "smooth",
+      "attribute_provenance": {
+        "wheelchair_accessible": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "stairs": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "slope": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        },
+        "surface": {
+          "source": "synthetic_scenario",
+          "confidence": "low",
+          "collected_at": null,
+          "verified_at": null,
+          "notes": "Invented for algorithmic integration testing only; not Open-RMF accessibility data, facility measurements, real observations, or certification."
+        }
+      }
+    }
+  ]
+}

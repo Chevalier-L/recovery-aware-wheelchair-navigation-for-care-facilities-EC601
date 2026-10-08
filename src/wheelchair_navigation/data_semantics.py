@@ -35,8 +35,13 @@ def attribute_state(attributes: Mapping[str, Any], name: str) -> str:
 def unknown_attributes(attributes: Mapping[str, Any]) -> tuple[str, ...]:
     """List accessibility attributes whose values are unknown."""
 
-    return tuple(
+    unknowns = tuple(
         name
         for name in ACCESSIBILITY_ATTRIBUTES
         if attribute_state(attributes, name) == UNKNOWN
     )
+    # Legacy completeness is unchanged; only an explicit unknown availability
+    # adds this new exposure dimension (missing legacy flags are not redefined).
+    if attributes.get("wheelchair_accessible") == UNKNOWN:
+        unknowns += ("wheelchair_accessible",)
+    return unknowns

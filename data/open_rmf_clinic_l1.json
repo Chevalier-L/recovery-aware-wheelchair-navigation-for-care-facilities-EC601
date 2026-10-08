@@ -1,0 +1,2219 @@
+{
+  "dataset_type": "external_simulation",
+  "description": "Independently authored simulated clinic environment; not real-facility or wheelchair-accessibility validation.",
+  "edges": [
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "unknown",
+      "distance": 3.141153405661081,
+      "door_width": "unknown",
+      "kind": "doorway",
+      "slope": "unknown",
+      "source": "L1_v384",
+      "source_trace": {
+        "door_names": [
+          "L1_left_treatment_1"
+        ],
+        "geometry_metres": [
+          [
+            10.099184646744366,
+            -13.60685742856045
+          ],
+          [
+            13.23896773201032,
+            -13.514084073689485
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [
+          {
+            "name": "L1_left_treatment_1",
+            "type": "sliding",
+            "upstream_door": 28,
+            "vertices": [
+              97,
+              98
+            ]
+          }
+        ],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          4
+        ],
+        "upstream_vertices": [
+          384,
+          393
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v393",
+      "wheelchair_accessible": "unknown"
+    },
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "unknown",
+      "distance": 53.92420413853376,
+      "door_width": "unknown",
+      "kind": "doorway",
+      "slope": "unknown",
+      "source": "L1_v393",
+      "source_trace": {
+        "door_names": [
+          "L1_clinic_a",
+          "L1_clinic_b"
+        ],
+        "geometry_metres": [
+          [
+            13.23896773201032,
+            -13.514084073689485
+          ],
+          [
+            13.20978423906774,
+            -26.765220568439698
+          ],
+          [
+            13.312114918656986,
+            -31.724933656397862
+          ],
+          [
+            13.460078458520837,
+            -33.78479289258109
+          ],
+          [
+            15.043606015153276,
+            -36.801811468789694
+          ],
+          [
+            15.710384215991708,
+            -38.07220876120152
+          ],
+          [
+            16.891104188300464,
+            -40.321760701511515
+          ],
+          [
+            16.90329987308182,
+            -43.10444982885278
+          ],
+          [
+            35.31684550594211,
+            -43.3514326372063
+          ],
+          [
+            39.04589823468332,
+            -43.3393984846737
+          ],
+          [
+            40.185319795392516,
+            -42.639075420176184
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [
+          {
+            "name": "L1_clinic_a",
+            "type": "double_sliding",
+            "upstream_door": 0,
+            "vertices": [
+              23,
+              32
+            ]
+          },
+          {
+            "name": "L1_clinic_b",
+            "type": "double_sliding",
+            "upstream_door": 26,
+            "vertices": [
+              355,
+              356
+            ]
+          }
+        ],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          3,
+          42,
+          41,
+          39,
+          38,
+          37,
+          1,
+          19,
+          18,
+          24
+        ],
+        "upstream_vertices": [
+          393,
+          391,
+          433,
+          389,
+          430,
+          432,
+          388,
+          387,
+          415,
+          414,
+          420
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v420",
+      "wheelchair_accessible": "unknown"
+    },
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "not_applicable",
+      "distance": 2.975836859046951,
+      "door_width": "not_applicable",
+      "kind": "hallway",
+      "slope": "unknown",
+      "source": "L1_v393",
+      "source_trace": {
+        "door_names": [],
+        "geometry_metres": [
+          [
+            13.23896773201032,
+            -13.514084073689485
+          ],
+          [
+            15.541017653167199,
+            -11.628302757586257
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          5
+        ],
+        "upstream_vertices": [
+          393,
+          394
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v394",
+      "wheelchair_accessible": "unknown"
+    },
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "not_applicable",
+      "distance": 1.374838219650448,
+      "door_width": "not_applicable",
+      "kind": "hallway",
+      "slope": "unknown",
+      "source": "L1_v394",
+      "source_trace": {
+        "door_names": [],
+        "geometry_metres": [
+          [
+            15.541017653167199,
+            -11.628302757586257
+          ],
+          [
+            15.243098342371459,
+            -10.286131302642216
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          6
+        ],
+        "upstream_vertices": [
+          394,
+          395
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v395",
+      "wheelchair_accessible": "unknown"
+    },
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "not_applicable",
+      "distance": 5.914645805489009,
+      "door_width": "not_applicable",
+      "kind": "hallway",
+      "slope": "unknown",
+      "source": "L1_v394",
+      "source_trace": {
+        "door_names": [],
+        "geometry_metres": [
+          [
+            15.541017653167199,
+            -11.628302757586257
+          ],
+          [
+            21.45557478558519,
+            -11.595915541709944
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          44
+        ],
+        "upstream_vertices": [
+          394,
+          396
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v396",
+      "wheelchair_accessible": "unknown"
+    },
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "unknown",
+      "distance": 8.030273479297055,
+      "door_width": "unknown",
+      "kind": "doorway",
+      "slope": "unknown",
+      "source": "L1_v396",
+      "source_trace": {
+        "door_names": [
+          "L1_left_inner"
+        ],
+        "geometry_metres": [
+          [
+            21.45557478558519,
+            -11.595915541709944
+          ],
+          [
+            21.481877620091552,
+            -14.803111418791598
+          ],
+          [
+            21.523795238644688,
+            -19.625899003884484
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [
+          {
+            "name": "L1_left_inner",
+            "type": "sliding",
+            "upstream_door": 74,
+            "vertices": [
+              441,
+              440
+            ]
+          }
+        ],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          7,
+          45
+        ],
+        "upstream_vertices": [
+          396,
+          397,
+          398
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v398",
+      "wheelchair_accessible": "unknown"
+    },
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "not_applicable",
+      "distance": 11.521729680324954,
+      "door_width": "not_applicable",
+      "kind": "hallway",
+      "slope": "unknown",
+      "source": "L1_v396",
+      "source_trace": {
+        "door_names": [],
+        "geometry_metres": [
+          [
+            21.45557478558519,
+            -11.595915541709944
+          ],
+          [
+            30.94642898350066,
+            -11.543929079650793
+          ],
+          [
+            32.977131648782766,
+            -11.532810276527835
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          85,
+          86
+        ],
+        "upstream_vertices": [
+          396,
+          444,
+          416
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v416",
+      "wheelchair_accessible": "unknown"
+    },
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "not_applicable",
+      "distance": 1.4785336776097293,
+      "door_width": "not_applicable",
+      "kind": "hallway",
+      "slope": "unknown",
+      "source": "L1_v399",
+      "source_trace": {
+        "door_names": [],
+        "geometry_metres": [
+          [
+            36.84768662743744,
+            -11.511622629898861
+          ],
+          [
+            36.86968193531021,
+            -10.033252567208962
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          47
+        ],
+        "upstream_vertices": [
+          399,
+          400
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v400",
+      "wheelchair_accessible": "unknown"
+    },
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "not_applicable",
+      "distance": 4.187059482852114,
+      "door_width": "not_applicable",
+      "kind": "hallway",
+      "slope": "unknown",
+      "source": "L1_v399",
+      "source_trace": {
+        "door_names": [],
+        "geometry_metres": [
+          [
+            36.84768662743744,
+            -11.511622629898861
+          ],
+          [
+            41.034683281412285,
+            -11.488685050574988
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          8
+        ],
+        "upstream_vertices": [
+          399,
+          401
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v401",
+      "wheelchair_accessible": "unknown"
+    },
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "not_applicable",
+      "distance": 3.8706129694349616,
+      "door_width": "not_applicable",
+      "kind": "hallway",
+      "slope": "unknown",
+      "source": "L1_v399",
+      "source_trace": {
+        "door_names": [],
+        "geometry_metres": [
+          [
+            36.84768662743744,
+            -11.511622629898861
+          ],
+          [
+            32.977131648782766,
+            -11.532810276527835
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          40
+        ],
+        "upstream_vertices": [
+          399,
+          416
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v416",
+      "wheelchair_accessible": "unknown"
+    },
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "unknown",
+      "distance": 8.727949078854131,
+      "door_width": "unknown",
+      "kind": "doorway",
+      "slope": "unknown",
+      "source": "L1_v401",
+      "source_trace": {
+        "door_names": [
+          "L1_right_inner"
+        ],
+        "geometry_metres": [
+          [
+            41.034683281412285,
+            -11.488685050574988
+          ],
+          [
+            40.92788354294069,
+            -15.613303334487151
+          ],
+          [
+            40.9051613399485,
+            -20.215195569401196
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [
+          {
+            "name": "L1_right_inner",
+            "type": "sliding",
+            "upstream_door": 75,
+            "vertices": [
+              443,
+              442
+            ]
+          }
+        ],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          9,
+          46
+        ],
+        "upstream_vertices": [
+          401,
+          402,
+          403
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v403",
+      "wheelchair_accessible": "unknown"
+    },
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "not_applicable",
+      "distance": 43.99766826761262,
+      "door_width": "not_applicable",
+      "kind": "hallway",
+      "slope": "unknown",
+      "source": "L1_v401",
+      "source_trace": {
+        "door_names": [],
+        "geometry_metres": [
+          [
+            41.034683281412285,
+            -11.488685050574988
+          ],
+          [
+            43.05566708972736,
+            -11.47762009153495
+          ],
+          [
+            48.86366678204689,
+            -11.445798238529298
+          ],
+          [
+            48.80002307603558,
+            -13.657605476712448
+          ],
+          [
+            48.87314334064079,
+            -19.82864889811932
+          ],
+          [
+            49.014618668512796,
+            -31.076516287835112
+          ],
+          [
+            49.04681743009888,
+            -34.49017730087308
+          ],
+          [
+            49.07858543902162,
+            -37.173012576439405
+          ],
+          [
+            41.94012537979312,
+            -41.560524595207916
+          ],
+          [
+            40.185319795392516,
+            -42.639075420176184
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          12,
+          13,
+          74,
+          73,
+          15,
+          32,
+          34,
+          17,
+          23
+        ],
+        "upstream_vertices": [
+          401,
+          405,
+          406,
+          448,
+          408,
+          410,
+          427,
+          412,
+          413,
+          420
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v420",
+      "wheelchair_accessible": "unknown"
+    },
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "not_applicable",
+      "distance": 5.784202584060966,
+      "door_width": "not_applicable",
+      "kind": "hallway",
+      "slope": "unknown",
+      "source": "L1_v416",
+      "source_trace": {
+        "door_names": [],
+        "geometry_metres": [
+          [
+            32.977131648782766,
+            -11.532810276527835
+          ],
+          [
+            32.941513787931264,
+            -17.31690319603094
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          25
+        ],
+        "upstream_vertices": [
+          416,
+          421
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v421",
+      "wheelchair_accessible": "unknown"
+    },
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "not_applicable",
+      "distance": 1.8933948806365553,
+      "door_width": "not_applicable",
+      "kind": "hallway",
+      "slope": "unknown",
+      "source": "L1_v417",
+      "source_trace": {
+        "door_names": [],
+        "geometry_metres": [
+          [
+            32.82162993731013,
+            -33.61200723049116
+          ],
+          [
+            30.928418137763963,
+            -33.63833698703899
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          20
+        ],
+        "upstream_vertices": [
+          417,
+          418
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v418",
+      "wheelchair_accessible": "unknown"
+    },
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "not_applicable",
+      "distance": 11.774871788744207,
+      "door_width": "not_applicable",
+      "kind": "hallway",
+      "slope": "unknown",
+      "source": "L1_v417",
+      "source_trace": {
+        "door_names": [],
+        "geometry_metres": [
+          [
+            32.82162993731013,
+            -33.61200723049116
+          ],
+          [
+            36.592250298065494,
+            -39.56266682050694
+          ],
+          [
+            40.185319795392516,
+            -42.639075420176184
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          21,
+          22
+        ],
+        "upstream_vertices": [
+          417,
+          419,
+          420
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v420",
+      "wheelchair_accessible": "unknown"
+    },
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "not_applicable",
+      "distance": 9.736485243720773,
+      "door_width": "not_applicable",
+      "kind": "hallway",
+      "slope": "unknown",
+      "source": "L1_v417",
+      "source_trace": {
+        "door_names": [],
+        "geometry_metres": [
+          [
+            32.82162993731013,
+            -33.61200723049116
+          ],
+          [
+            32.893269489635045,
+            -23.875785546709764
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          29
+        ],
+        "upstream_vertices": [
+          417,
+          423
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v423",
+      "wheelchair_accessible": "unknown"
+    },
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "not_applicable",
+      "distance": 1.9517545646301244,
+      "door_width": "not_applicable",
+      "kind": "hallway",
+      "slope": "unknown",
+      "source": "L1_v421",
+      "source_trace": {
+        "door_names": [],
+        "geometry_metres": [
+          [
+            32.941513787931264,
+            -17.31690319603094
+          ],
+          [
+            30.989773470251173,
+            -17.309445790546533
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          26
+        ],
+        "upstream_vertices": [
+          421,
+          422
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v422",
+      "wheelchair_accessible": "unknown"
+    },
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "not_applicable",
+      "distance": 6.559059780362143,
+      "door_width": "not_applicable",
+      "kind": "hallway",
+      "slope": "unknown",
+      "source": "L1_v421",
+      "source_trace": {
+        "door_names": [],
+        "geometry_metres": [
+          [
+            32.941513787931264,
+            -17.31690319603094
+          ],
+          [
+            32.893269489635045,
+            -23.875785546709764
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          27
+        ],
+        "upstream_vertices": [
+          421,
+          423
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v423",
+      "wheelchair_accessible": "unknown"
+    },
+    {
+      "attribute_provenance": {
+        "automatic_door": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "distance": {
+          "collected_at": null,
+          "confidence": "medium",
+          "notes": "derived_geometry: sum source lane lengths \u00d7 0.026922041459943872 m/image-unit; https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+          "source": "external_simulation",
+          "verified_at": null
+        },
+        "door_width": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "slope": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "stairs": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "surface": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        },
+        "wheelchair_accessible": {
+          "collected_at": null,
+          "confidence": "unknown",
+          "notes": "Not supplied as wheelchair evidence by https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml; robot lanes and door types do not establish accessibility.",
+          "source": "unknown",
+          "verified_at": null
+        }
+      },
+      "automatic_door": "not_applicable",
+      "distance": 1.8368613514688397,
+      "door_width": "not_applicable",
+      "kind": "hallway",
+      "slope": "unknown",
+      "source": "L1_v423",
+      "source_trace": {
+        "door_names": [],
+        "geometry_metres": [
+          [
+            32.893269489635045,
+            -23.875785546709764
+          ],
+          [
+            31.05643244490599,
+            -23.885235183262203
+          ]
+        ],
+        "method": "locally_simplified",
+        "parsed_doors": [],
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_lanes": [
+          28
+        ],
+        "upstream_vertices": [
+          423,
+          424
+        ]
+      },
+      "stairs": "unknown",
+      "surface": "unknown",
+      "target": "L1_v424",
+      "wheelchair_accessible": "unknown"
+    }
+  ],
+  "name": "Open-RMF Clinic L1 external simulation pilot",
+  "nodes": [
+    {
+      "id": "L1_v384",
+      "label": "L1_left_treatment_1",
+      "source_trace": {
+        "method": "directly_parsed",
+        "source": "external_simulation",
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_vertex": 384
+      },
+      "wheelchair_accessible": "unknown",
+      "x": 10.099184646744366,
+      "y": -13.60685742856045
+    },
+    {
+      "id": "L1_v393",
+      "label": "junction 393",
+      "source_trace": {
+        "method": "directly_parsed",
+        "source": "external_simulation",
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_vertex": 393
+      },
+      "wheelchair_accessible": "unknown",
+      "x": 13.23896773201032,
+      "y": -13.514084073689485
+    },
+    {
+      "id": "L1_v394",
+      "label": "junction 394",
+      "source_trace": {
+        "method": "directly_parsed",
+        "source": "external_simulation",
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_vertex": 394
+      },
+      "wheelchair_accessible": "unknown",
+      "x": 15.541017653167199,
+      "y": -11.628302757586257
+    },
+    {
+      "id": "L1_v395",
+      "label": "L1_sub_waiting_area_2",
+      "source_trace": {
+        "method": "directly_parsed",
+        "source": "external_simulation",
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_vertex": 395
+      },
+      "wheelchair_accessible": "unknown",
+      "x": 15.243098342371459,
+      "y": -10.286131302642216
+    },
+    {
+      "id": "L1_v396",
+      "label": "junction 396",
+      "source_trace": {
+        "method": "directly_parsed",
+        "source": "external_simulation",
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_vertex": 396
+      },
+      "wheelchair_accessible": "unknown",
+      "x": 21.45557478558519,
+      "y": -11.595915541709944
+    },
+    {
+      "id": "L1_v398",
+      "label": "L1_left_nurse_center",
+      "source_trace": {
+        "method": "directly_parsed",
+        "source": "external_simulation",
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_vertex": 398
+      },
+      "wheelchair_accessible": "unknown",
+      "x": 21.523795238644688,
+      "y": -19.625899003884484
+    },
+    {
+      "id": "L1_v399",
+      "label": "junction 399",
+      "source_trace": {
+        "method": "directly_parsed",
+        "source": "external_simulation",
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_vertex": 399
+      },
+      "wheelchair_accessible": "unknown",
+      "x": 36.84768662743744,
+      "y": -11.511622629898861
+    },
+    {
+      "id": "L1_v400",
+      "label": "L1_sub_waiting_area_3",
+      "source_trace": {
+        "method": "directly_parsed",
+        "source": "external_simulation",
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_vertex": 400
+      },
+      "wheelchair_accessible": "unknown",
+      "x": 36.86968193531021,
+      "y": -10.033252567208962
+    },
+    {
+      "id": "L1_v401",
+      "label": "junction 401",
+      "source_trace": {
+        "method": "directly_parsed",
+        "source": "external_simulation",
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_vertex": 401
+      },
+      "wheelchair_accessible": "unknown",
+      "x": 41.034683281412285,
+      "y": -11.488685050574988
+    },
+    {
+      "id": "L1_v403",
+      "label": "L1_right_nurse_center",
+      "source_trace": {
+        "method": "directly_parsed",
+        "source": "external_simulation",
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_vertex": 403
+      },
+      "wheelchair_accessible": "unknown",
+      "x": 40.9051613399485,
+      "y": -20.215195569401196
+    },
+    {
+      "id": "L1_v416",
+      "label": "junction 416",
+      "source_trace": {
+        "method": "directly_parsed",
+        "source": "external_simulation",
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_vertex": 416
+      },
+      "wheelchair_accessible": "unknown",
+      "x": 32.977131648782766,
+      "y": -11.532810276527835
+    },
+    {
+      "id": "L1_v417",
+      "label": "junction 417",
+      "source_trace": {
+        "method": "directly_parsed",
+        "source": "external_simulation",
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_vertex": 417
+      },
+      "wheelchair_accessible": "unknown",
+      "x": 32.82162993731013,
+      "y": -33.61200723049116
+    },
+    {
+      "id": "L1_v418",
+      "label": "L1_sub_waiting_sucks_6",
+      "source_trace": {
+        "method": "directly_parsed",
+        "source": "external_simulation",
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_vertex": 418
+      },
+      "wheelchair_accessible": "unknown",
+      "x": 30.928418137763963,
+      "y": -33.63833698703899
+    },
+    {
+      "id": "L1_v420",
+      "label": "junction 420",
+      "source_trace": {
+        "method": "directly_parsed",
+        "source": "external_simulation",
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_vertex": 420
+      },
+      "wheelchair_accessible": "unknown",
+      "x": 40.185319795392516,
+      "y": -42.639075420176184
+    },
+    {
+      "id": "L1_v421",
+      "label": "junction 421",
+      "source_trace": {
+        "method": "directly_parsed",
+        "source": "external_simulation",
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_vertex": 421
+      },
+      "wheelchair_accessible": "unknown",
+      "x": 32.941513787931264,
+      "y": -17.31690319603094
+    },
+    {
+      "id": "L1_v422",
+      "label": "L1_sub_waiting_area_4",
+      "source_trace": {
+        "method": "directly_parsed",
+        "source": "external_simulation",
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_vertex": 422
+      },
+      "wheelchair_accessible": "unknown",
+      "x": 30.989773470251173,
+      "y": -17.309445790546533
+    },
+    {
+      "id": "L1_v423",
+      "label": "junction 423",
+      "source_trace": {
+        "method": "directly_parsed",
+        "source": "external_simulation",
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_vertex": 423
+      },
+      "wheelchair_accessible": "unknown",
+      "x": 32.893269489635045,
+      "y": -23.875785546709764
+    },
+    {
+      "id": "L1_v424",
+      "label": "L1_sub_waiting_area_5",
+      "source_trace": {
+        "method": "directly_parsed",
+        "source": "external_simulation",
+        "source_reference": "https://github.com/open-rmf/rmf_demos/blob/51c6463a0a14b7612c967bb9d5aa450231def8d4/rmf_demos_maps/maps/clinic/clinic.building.yaml",
+        "upstream_vertex": 424
+      },
+      "wheelchair_accessible": "unknown",
+      "x": 31.05643244490599,
+      "y": -23.885235183262203
+    }
+  ],
+  "schema_version": "0.5",
+  "source_provenance": {
+    "collapsed_vertices": [
+      387,
+      388,
+      389,
+      391,
+      397,
+      402,
+      405,
+      406,
+      408,
+      410,
+      412,
+      413,
+      414,
+      415,
+      419,
+      427,
+      430,
+      432,
+      433,
+      444,
+      448
+    ],
+    "conversion_reference": "https://github.com/open-rmf/rmf_traffic_editor/blob/06e91e59830804848bf127ba1d8882bc968084d0/rmf_building_map_tools/building_map/level.py",
+    "coordinate_system": "reference_image",
+    "excluded_graph0_lanes": [
+      0,
+      2,
+      10,
+      11,
+      14,
+      16,
+      30,
+      31,
+      33,
+      35,
+      36,
+      43,
+      64,
+      65,
+      75
+    ],
+    "file_path": "rmf_demos_maps/maps/clinic/clinic.building.yaml",
+    "graph_index": 0,
+    "level": "L1",
+    "license": "Apache-2.0",
+    "metres_per_image_unit": 0.026922041459943872,
+    "repository": "https://github.com/open-rmf/rmf_demos",
+    "retained_lanes": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      13,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      32,
+      34,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      44,
+      45,
+      46,
+      47,
+      73,
+      74,
+      85,
+      86
+    ],
+    "retained_vertices": [
+      384,
+      393,
+      394,
+      395,
+      396,
+      398,
+      399,
+      400,
+      401,
+      403,
+      416,
+      417,
+      418,
+      420,
+      421,
+      422,
+      423,
+      424
+    ],
+    "retrieved_on": "2026-10-07",
+    "revision": "51c6463a0a14b7612c967bb9d5aa450231def8d4",
+    "selected_vertices": [
+      384,
+      387,
+      388,
+      389,
+      391,
+      393,
+      394,
+      395,
+      396,
+      397,
+      398,
+      399,
+      400,
+      401,
+      402,
+      403,
+      405,
+      406,
+      408,
+      410,
+      412,
+      413,
+      414,
+      415,
+      416,
+      417,
+      418,
+      419,
+      420,
+      421,
+      422,
+      423,
+      424,
+      427,
+      430,
+      432,
+      433,
+      444,
+      448
+    ],
+    "sha256": "780bfabff950c4fb3132dd1933994255afe3b93cbc25a8265e0214adb62ff7f0"
+  },
+  "synthetic": true
+}

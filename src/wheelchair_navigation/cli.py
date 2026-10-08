@@ -11,6 +11,7 @@ from .map_graph import MapFormatError, load_indoor_map
 from .provenance import DEFAULT_STALE_AFTER_DAYS
 from .routing import (
     PROTOTYPE_PROFILES,
+    IndeterminateAccessibilityError,
     Route,
     find_accessible_route,
     find_shortest_route,
@@ -22,6 +23,7 @@ from .visualization import draw_routes
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Compare indoor wheelchair routes")
     parser.add_argument("--map", type=Path, default=Path("data/indoor_map.json"))
+    parser.add_argument("--overlay", type=Path, help="Explicit sparse synthetic accessibility overlay (not real evidence)")
     parser.add_argument("--start", default="entrance")
     parser.add_argument("--destination", default="classroom")
     parser.add_argument("--output", type=Path, default=Path("output/routes.png"))
@@ -58,6 +60,8 @@ def _attribute_coverage(route: Route, attribute: str) -> str:
 
 def _print_route(title: str, route: Route) -> None:
     cost = "not available (route violates a hard constraint)"
+    if route.availability_status == "indeterminate":
+        cost = "not available (unknown wheelchair availability; indeterminate)"
     if route.generalized_cost is not None:
         cost = f"{route.generalized_cost:g}"
     print(f"{title} ({route.distance:g} m): {_format_route(route.nodes)}")
@@ -85,6 +89,9 @@ def _print_route(title: str, route: Route) -> None:
         f"edges={route.unknown_edge_count}, "
         f"distance={route.unknown_data_distance:g} m"
     )
+    if route.availability_status == "indeterminate":
+        print(f"  Wheelchair availability: indeterminate; unknown edges={route.unknown_availability_edge_count}; "
+              f"unknown nodes={route.unknown_availability_node_count}")
     print(
         "  Provenance quality: "
         f"low confidence={route.low_confidence_attribute_count}, "
@@ -114,7 +121,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     profile = PROTOTYPE_PROFILES[args.profile]
     try:
-        graph = load_indoor_map(args.map)
+        graph = load_indoor_map(args.map, overlay=args.overlay)
         standard = find_shortest_route(
             graph,
             args.start,
@@ -122,28 +129,38 @@ def main(argv: list[str] | None = None) -> int:
             profile,
             stale_after_days=args.stale_after_days,
         )
-        accessible = find_accessible_route(
-            graph,
-            args.start,
-            args.destination,
-            profile,
-            stale_after_days=args.stale_after_days,
-        )
-        wheelchair_optimal = find_wheelchair_optimal_route(
-            graph,
-            args.start,
-            args.destination,
-            profile,
-            stale_after_days=args.stale_after_days,
-        )
+        try:
+            accessible = find_accessible_route(
+                graph, args.start, args.destination, profile,
+                stale_after_days=args.stale_after_days,
+            )
+        except IndeterminateAccessibilityError:
+            accessible = None
+        try:
+            wheelchair_optimal = find_wheelchair_optimal_route(
+                graph, args.start, args.destination, profile,
+                stale_after_days=args.stale_after_days,
+            )
+        except IndeterminateAccessibilityError:
+            wheelchair_optimal = None
     except (OSError, MapFormatError, ValueError) as exc:
         print(f"Error: {exc}")
         return 1
 
+    if graph.graph.get("accessibility_overlay"):
+        print("Accessibility layer: synthetic_scenario prototype overlay; not real accessibility evidence")
+        print(f"Overlay: {args.overlay}; topology, distances, and upstream provenance unchanged")
+        print("Purpose: algorithmic integration testing only; no real surface, preference, or weight validation")
+    elif graph.graph.get("dataset_type") == "external_simulation":
+        print("Accessibility layer: Raw Open-RMF Clinic; external topology/geometry only, wheelchair availability unknown")
     print(f"Mobility profile: {profile.name} (synthetic prototype values)")
     _print_route("Shortest route", standard)
-    _print_route("Wheelchair-accessible route", accessible)
-    _print_route("Wheelchair-optimal route", wheelchair_optimal)
+    for title, route in [("Wheelchair-accessible route", accessible),
+                         ("Wheelchair-optimal route", wheelchair_optimal)]:
+        if route is None:
+            print(f"{title}: indeterminate (unknown wheelchair availability)")
+        else:
+            _print_route(title, route)
     draw_routes(
         graph,
         standard,

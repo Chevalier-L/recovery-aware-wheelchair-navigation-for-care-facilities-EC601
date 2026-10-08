@@ -54,7 +54,9 @@ migration.
 | `user_report` | A wheelchair user or other user reported the condition | Direct experience; may be contextual or time-sensitive |
 | `literature` | Published material supplied or motivated the record | Usually inappropriate for a particular facility measurement |
 | `synthetic` | The value was authored for a prototype/demo | Never represents a real facility observation |
+| `synthetic_scenario` | Explicit V0.6 prototype accessibility-overlay value | Algorithmic testing only; never an Open-RMF wheelchair fact, measurement, observation, or certification |
 | `inferred` | The value was derived rather than directly observed | Derivation should be explained in `notes` |
+| `external_simulation` | V0.6 externally authored simulated-map data | Method/reference required; not a real facility observation or accessibility certification |
 | `unknown` | No traceable source is recorded | Must not be treated as measured or verified |
 
 These categories are not ranked automatically and do not modify route choice.
@@ -104,7 +106,7 @@ Known-distance and unknown-distance form a partition of route distance; an
 edge with several unknown values is counted once in distance exposure but each
 unknown value is counted in `unknown_attribute_count`.
 
-The completeness check covers exactly `stairs`, `slope`, `surface`,
+For V0.5 and legacy Boolean-availability maps, the completeness check covers `stairs`, `slope`, `surface`,
 `door_width`, and `automatic_door`. A `not_applicable` door field does not
 create unknown exposure. Distance and the required `wheelchair_accessible`
 flag are not additional completeness checks. For each traversed edge:
@@ -114,6 +116,18 @@ unknown_data_distance = sum(edge distance if any of the five values is unknown)
 known_data_distance = max(0, total route distance - unknown_data_distance)
 data_coverage_ratio = known_data_distance / total route distance
 ```
+
+V0.6 adds exposure for an **explicit unknown availability flag**: that value
+adds one to `unknown_attribute_count`, and the edge distance is unknown exposure
+even if all five other fields are known. Several unknowns still count the edge
+distance only once. Boolean availability retains exactly the V0.5 definitions.
+Unknown-node availability is reported separately, not folded into edge-distance
+coverage. `availability_status`, `unknown_availability_edge_count`, and
+`unknown_availability_node_count` explain indeterminate geometric-route reports;
+the dataset audit reports analogous node/edge counts. No wheelchair cost is
+assigned to a route with unknown availability. Unknown availability does not
+become a hard-violation reason. Source retrieval dates are root metadata, never
+substitutes for `collected_at`/`verified_at`.
 
 For a zero-distance route, both distances are zero and the ratio is `1.0` by
 convention. `unknown_data_distance` aliases the existing `unknown_distance`.

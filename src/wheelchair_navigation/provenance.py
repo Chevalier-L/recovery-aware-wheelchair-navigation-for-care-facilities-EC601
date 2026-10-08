@@ -48,6 +48,8 @@ DATA_SOURCE_CATEGORIES = frozenset(
         "literature",
         "synthetic",
         "inferred",
+        "external_simulation",
+        "synthetic_scenario",
         "unknown",
     }
 )
@@ -155,7 +157,7 @@ def _parse_optional_date(value: Any, field_name: str) -> date | None:
 
 
 def _provenance_state(attributes: Mapping[str, Any], name: str) -> str:
-    if name in ACCESSIBILITY_ATTRIBUTES:
+    if name in ACCESSIBILITY_ATTRIBUTES or name == "wheelchair_accessible":
         return attribute_state(attributes, name)
     return KNOWN
 
@@ -164,7 +166,7 @@ def build_attribute_provenance(
     attributes: Mapping[str, Any],
     metadata: Mapping[str, Any] | None,
 ) -> Mapping[str, AttributeProvenance]:
-    """Normalize an optional JSON sidecar into explicit provenance records."""
+    """Normalize a sidecar for supplied edge fields or node availability."""
 
     if metadata is None:
         metadata = {}
@@ -185,6 +187,8 @@ def build_attribute_provenance(
         "notes",
     }
     for name in PROVENANCE_ATTRIBUTES:
+        if name not in attributes:
+            continue
         raw_record = metadata.get(name, {})
         if not isinstance(raw_record, Mapping):
             raise ValueError(f"provenance for {name} must be an object")

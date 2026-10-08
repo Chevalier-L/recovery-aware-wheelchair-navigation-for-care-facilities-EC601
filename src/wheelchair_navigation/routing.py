@@ -117,6 +117,12 @@ WheelchairRoutingConfig = MobilityProfile
 DEFAULT_CONFIG = BALANCED_PROFILE
 
 
+class IndeterminateAccessibilityError(ValueError):
+    """Insufficient availability evidence, not a confirmed accessibility barrier."""
+
+    status = "indeterminate"
+
+
 @dataclass(frozen=True)
 class CostBreakdown:
     """Components of a generalized wheelchair route score."""
@@ -172,6 +178,9 @@ class Route:
     difficult_surface_distance: float = 0.0
     max_slope: float | None = None
     narrow_door_count: int = 0
+    availability_status: str = "known"
+    unknown_availability_edge_count: int = 0
+    unknown_availability_node_count: int = 0
 
     @property
     def edge_count(self) -> int:
@@ -238,7 +247,8 @@ def _edge_hard_constraint_issues(
         issues.append(f"surface {edge['surface']!r} is untraversable")
 
     if profile.unknown_data_policy == UnknownDataPolicy.REJECT:
-        issues.extend(f"unknown {name}" for name in unknown_attributes(edge))
+        issues.extend(f"unknown {name}" for name in unknown_attributes(edge)
+                      if name != "wheelchair_accessible")
 
     return tuple(issues)
 
@@ -249,6 +259,8 @@ def is_edge_wheelchair_accessible(
 ) -> bool:
     """Return whether an edge satisfies a profile's hard constraints."""
 
+    if edge.get("wheelchair_accessible") == UNKNOWN:
+        raise IndeterminateAccessibilityError("unknown wheelchair availability on edge")
     return not _edge_hard_constraint_issues(edge, config)
 
 
@@ -258,6 +270,8 @@ def wheelchair_edge_cost_breakdown(
 ) -> CostBreakdown:
     """Compute the generalized cost components for one feasible edge."""
 
+    if edge.get("wheelchair_accessible") == UNKNOWN:
+        raise IndeterminateAccessibilityError("unknown wheelchair availability on edge")
     issues = _edge_hard_constraint_issues(edge, config)
     if issues:
         raise ValueError("Inaccessible edge: " + "; ".join(issues))
@@ -381,6 +395,11 @@ def evaluate_route(
     """Evaluate distance, feasibility, costs, and data exposure for a path."""
 
     route_nodes = list(nodes)
+    if not route_nodes:
+        raise ValueError("Cannot evaluate an empty route")
+    missing = [node for node in route_nodes if node not in graph]
+    if missing:
+        raise ValueError(f"Unknown map node(s): {', '.join(missing)}")
     distance = 0.0
     breakdown = CostBreakdown()
     penalties: list[str] = []
@@ -406,12 +425,18 @@ def evaluate_route(
     difficult_surface_distance = 0.0
     maximum_slope: float | None = None
     narrow_door_count = 0
+    unknown_availability_edges = 0
+    unknown_availability_nodes = sum(
+        graph.nodes[node].get("wheelchair_accessible") == UNKNOWN
+        for node in route_nodes
+    )
 
     for source, target, edge in _path_edges(graph, route_nodes):
         edge_distance = float(edge["distance"])
         distance += edge_distance
 
         edge_unknowns = unknown_attributes(edge)
+        unknown_availability_edges += edge.get("wheelchair_accessible") == UNKNOWN
         unknown_attribute_count += len(edge_unknowns)
         if edge_unknowns:
             unknown_edge_count += 1
@@ -460,14 +485,21 @@ def evaluate_route(
         if edge_issues:
             violating_edge_count += 1
         issues.extend(f"{source} -> {target}: {issue}" for issue in edge_issues)
-        if not edge_issues:
+        if not edge_issues and edge.get("wheelchair_accessible") != UNKNOWN:
             breakdown += wheelchair_edge_cost_breakdown(edge, config)
             penalties.extend(
                 f"{source} -> {target}: {description}"
                 for description in _edge_penalty_descriptions(edge, config)
             )
 
-    feasible = not issues
+    if not issues:
+        issues.extend(
+            f"{node}: marked wheelchair-inaccessible"
+            for node in route_nodes
+            if not graph.nodes[node].get("wheelchair_accessible", True)
+        )
+    availability_status = "indeterminate" if unknown_availability_edges or unknown_availability_nodes else "known"
+    feasible = not issues and availability_status == "known"
     known_data_distance = max(0.0, distance - unknown_distance)
     data_coverage_ratio = known_data_distance / distance if distance else 1.0
     attribute_data_quality = tuple(
@@ -502,6 +534,9 @@ def evaluate_route(
         difficult_surface_distance=difficult_surface_distance,
         max_slope=maximum_slope,
         narrow_door_count=narrow_door_count,
+        availability_status=availability_status,
+        unknown_availability_edge_count=unknown_availability_edges,
+        unknown_availability_node_count=unknown_availability_nodes,
     )
 
 
@@ -514,13 +549,17 @@ def _validate_endpoints(graph: nx.Graph, start: str, destination: str) -> None:
 def _wheelchair_accessible_graph(
     graph: nx.Graph,
     config: MobilityProfile,
+    *,
+    include_unknown_availability: bool = False,
+    ignore_unknown_constraints: bool = False,
 ) -> nx.Graph:
     accessible = nx.Graph()
     accessible.graph.update(graph.graph)
     accessible.add_nodes_from(
         (node, attributes.copy())
         for node, attributes in graph.nodes(data=True)
-        if attributes.get("wheelchair_accessible", True)
+        if attributes.get("wheelchair_accessible", True) is not False
+        and (include_unknown_availability or attributes.get("wheelchair_accessible") != UNKNOWN)
     )
 
     accessible.add_edges_from(
@@ -528,9 +567,35 @@ def _wheelchair_accessible_graph(
         for source, target, attributes in graph.edges(data=True)
         if source in accessible
         and target in accessible
-        and is_edge_wheelchair_accessible(attributes, config)
+        and (include_unknown_availability or attributes.get("wheelchair_accessible") != UNKNOWN)
+        and not tuple(issue for issue in _edge_hard_constraint_issues(attributes, config)
+                      if not ignore_unknown_constraints or not issue.startswith("unknown "))
     )
     return accessible
+
+
+def _raise_unavailable_route(graph: nx.Graph, start: str, destination: str,
+                             config: MobilityProfile) -> None:
+    # This graph is only a reachability diagnostic, never a wheelchair route.
+    possible = _wheelchair_accessible_graph(graph, config, include_unknown_availability=True)
+    if start in possible and destination in possible and nx.has_path(possible, start, destination):
+        raise IndeterminateAccessibilityError(
+            f"unknown wheelchair availability prevents determining a route from {start!r} to {destination!r}"
+        )
+    # Under REJECT, simultaneous missing fields may also block the external map.
+    # Check that broader insufficiency without altering the planning policy.
+    possible = _wheelchair_accessible_graph(
+        graph, config, include_unknown_availability=True, ignore_unknown_constraints=True
+    )
+    if start in possible and destination in possible and nx.has_path(possible, start, destination):
+        candidate = nx.shortest_path(possible, start, destination, weight="distance")
+        if (any(possible.nodes[node].get("wheelchair_accessible") == UNKNOWN for node in candidate)
+                or any(edge.get("wheelchair_accessible") == UNKNOWN
+                       for _, _, edge in _path_edges(possible, candidate))):
+            raise IndeterminateAccessibilityError(
+                f"unknown wheelchair availability prevents determining a route from {start!r} to {destination!r}"
+            )
+    raise ValueError(f"No wheelchair-accessible route from {start!r} to {destination!r}")
 
 
 def standard_shortest_path(
@@ -569,10 +634,8 @@ def shortest_accessible_path(
     accessible = _wheelchair_accessible_graph(graph, config)
     try:
         nodes = nx.shortest_path(accessible, start, destination, weight="distance")
-    except (nx.NetworkXNoPath, nx.NodeNotFound) as error:
-        raise ValueError(
-            f"No wheelchair-accessible route from {start!r} to {destination!r}"
-        ) from error
+    except (nx.NetworkXNoPath, nx.NodeNotFound):
+        _raise_unavailable_route(graph, start, destination, config)
     return evaluate_route(
         graph, nodes, config, stale_after_days=stale_after_days, as_of=as_of
     )
@@ -597,10 +660,8 @@ def wheelchair_optimal_path(
 
     try:
         nodes = nx.shortest_path(accessible, start, destination, weight=cost)
-    except (nx.NetworkXNoPath, nx.NodeNotFound) as error:
-        raise ValueError(
-            f"No wheelchair-accessible route from {start!r} to {destination!r}"
-        ) from error
+    except (nx.NetworkXNoPath, nx.NodeNotFound):
+        _raise_unavailable_route(graph, start, destination, config)
     return evaluate_route(
         graph, nodes, config, stale_after_days=stale_after_days, as_of=as_of
     )

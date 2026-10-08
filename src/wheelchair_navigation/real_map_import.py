@@ -103,7 +103,7 @@ def build_map(nodes_path: str | Path, observations_path: str | Path, *,
         edge[attribute] = parse_value(attribute, row["value"], kind)
         if not row["data_source"] or not row["confidence"]:
             raise ValueError("Source and confidence are required; use unknown explicitly")
-        if dataset_type == "real_observations" and row["data_source"].lower() == "synthetic":
+        if dataset_type == "real_observations" and row["data_source"].lower() in {"synthetic", "synthetic_scenario"}:
             raise ValueError("Synthetic observations cannot be imported as real_observations")
         for field in ("collected_at", "verified_at"):
             if row[field] and date.fromisoformat(row[field]).isoformat() != row[field]:
