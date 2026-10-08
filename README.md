@@ -58,6 +58,98 @@ and weights are synthetic prototype assumptions. V0.6 also imports independently
 authored Open-RMF simulated Clinic topology. Neither dataset is a real facility
 measurement, population model, accessibility certification or safety guidance.
 
+## V0.7 — Explainable Route Comparison UI
+
+A thin Streamlit presentation layer calls the existing loaders, planners,
+route-result metrics, provenance reporting and Matplotlib visualization.
+Streamlit is declared in `pyproject.toml` (`streamlit>=1.55,<2`); install only
+in the project virtual environment:
+
+```bash
+cd /home/junyu/ec601/wheelchair-navigation
+source .venv/bin/activate
+which python
+python -m pip install -e '.[test]'
+python -m streamlit --version
+python -m streamlit run src/wheelchair_navigation/streamlit_app.py --server.address 127.0.0.1 --server.headless true --browser.gatherUsageStats false
+```
+
+Open `http://localhost:8501`. Stop the local server with Ctrl+C. The command
+binds only to the local interface and disables usage telemetry; no cloud
+deployment or accounts are needed. Run from this checkout (the data files
+are not bundled in an installed wheel).
+
+Select a map, endpoints and existing **prototype configuration**, then submit
+**Plan Route**. Equal endpoints are rejected. Planning happens only on valid
+submission; changing the map clears results until resubmission.
+
+Route Setup first shows a labeled **orientation map**: neutral markers and
+topology at the original coordinates, with nearby location names, no planned
+route, no costs and no accessibility recommendation. A shared display-name
+helper humanizes supplied names (for example `resident_room_a` becomes
+`Resident Room A`); unnamed Clinic junctions use compact IDs such as `401`,
+not invented room names. Canonical IDs remain unchanged internally and in
+waypoint details. Start/Destination dropdowns remain the selection mechanism;
+click-to-select is deferred for V0.7. No additional dependency is needed.
+
+- **Synthetic assisted-care:** prototype topology and accessibility values.
+  Try `resident_room_a → activity_room` with `balanced`.
+- **Raw Open-RMF Clinic:** external simulation geometry/topology only.
+  Geometric routing works; wheelchair results remain explicitly
+  **indeterminate**, not confirmed infeasible. Try `L1_v393 → L1_v420`.
+- **Clinic + synthetic overlay:** the same external graph plus the separate,
+  sparse `synthetic_scenario` accessibility layer, for **technical integration
+  testing only**. Try `L1_v401 → L1_v420` for the generalized-cost tradeoff,
+  or `L1_v393 → L1_v420` for the synthetic hard-barrier example. Unannotated
+  areas stay unknown; not every endpoint pair supports wheelchair routing.
+
+The four sections show setup, the primary result and schematic map, route
+comparison, and data quality/provenance. Wheelchair-optimal is the primary
+result when available; a geometric reference is not a wheelchair recommendation.
+Path existence is distinct from wheelchair feasibility: a geometric path
+crossing a known barrier is explicitly **not wheelchair-feasible**. Feasible
+means under the prototype configuration/policy, not validated accessibility.
+
+The UI opts into compact visualization: small numbered route markers, full
+names/canonical IDs in expandable waypoint lists, faint background topology,
+and legends outside the graph. Clinic uses a taller figure for its dense
+topology; synthetic maps retain the wider schematic layout. Coordinates,
+topology and distances are unchanged. Identical waypoint sequences share one
+view. Secondary **Geometric / Accessible / Wheelchair Optimal** tabs show each
+distinct alternative separately rather than overlaid. Paths already drawn
+in the primary result or another tab are explicitly referenced, not redrawn;
+each path has one expandable waypoint list. Unavailable routes show
+**infeasible** or **indeterminate**, without an empty map. The existing metric
+table remains the single route-comparison summary. Default CLI rendering is
+unchanged. Constraint reasons, weighted cost components, and detailed
+provenance remain available in expanders. Explanations use computed violations,
+unknown exposure and distance/component differences, not invented preferences.
+
+One presentation formatter uses two decimals for distance (metres), generalized
+scores, cost components and detour ratios; one decimal percent for coverage;
+three decimals for slopes (grade); and `—` for unavailable values, never zero.
+Internal route calculations and stored results retain full precision.
+
+Data quality shows known/unknown distance, completeness ratio, unknown
+availability separately, low-confidence/stale counts and attribute source
+summaries. Unknown-data distance counts each edge once if any of the five
+accessibility fields is unknown **or edge availability is explicitly unknown**;
+unknown node availability is counted separately, not added to distance.
+Coverage is known-data distance / total distance, not accessibility confidence.
+The 180-day stale threshold remains a reporting assumption, not
+a safety or validity cutoff. Unknown means neither accessible nor inaccessible;
+confirmed infeasibility and insufficient evidence are displayed separately.
+
+Limitations: an academic, single-floor, schematic routing demo—not a surveyed
+floor plan, certified accessibility tool, real-time navigator or deployment
+validation. Generalized cost is a prototype weighted score, **not** metres,
+time, energy, risk or safety. Synthetic annotations are not observations or
+accessibility certification; the overlay does not validate user preferences
+or parameter values. Routing behavior, maps, profiles, weights, thresholds and
+provenance rules are unchanged. Lightweight tests exercise the real UI through
+Streamlit's [headless AppTest API](https://docs.streamlit.io/develop/api-reference/app-testing)
+alongside the full backend suite; they do not replace visual browser review.
+
 ## V0.6 — External simulated Clinic pilot (Stage B)
 
 Stage B transfers the existing pipeline to the official Open-RMF Clinic World,

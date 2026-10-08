@@ -12,6 +12,7 @@ dependencies = [
     "matplotlib>=3.9,<4",
     "networkx>=3.4,<4",
     "PyYAML>=6,<7",
+    "streamlit>=1.55,<2",
 ]
 
 [project.optional-dependencies]
