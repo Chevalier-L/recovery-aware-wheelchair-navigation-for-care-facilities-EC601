@@ -1,0 +1,110 @@
+{
+  "artifact_sha256": {
+    "development_episodes.json": "879e51907dbe6e1052e2add0aaed97f5268f523d74302cca5b3d5178852f3fdc",
+    "development_selection.csv": "322a16a34761d3265bce979ac70ae6b21112135c48558405f6fec1a0c79e13e9",
+    "frozen_configuration.json": "43c4f1f59bf6bbbaa6204153b42babd1e848e111bcd74762ecbb1ad39794cd36",
+    "frozen_configuration.sha256": "e1e54b9b083eb0c12799d9047671ca85900a9c2f48378f21f3736356950ae98d"
+  },
+  "batch": "Stage 2B-2 Batch 1",
+  "calls_by_scenario_family": {
+    "acceptable_reroute/B-tuned": 500,
+    "acceptable_reroute/C-tuned": 3500,
+    "acceptable_reroute/D-lite": 6500,
+    "no_alternative/B-tuned": 500,
+    "no_alternative/C-tuned": 3500,
+    "no_alternative/D-lite": 6500,
+    "over_limit_reroute/B-tuned": 500,
+    "over_limit_reroute/C-tuned": 3500,
+    "over_limit_reroute/D-lite": 6500
+  },
+  "candidates_within_one_objective_unit": {
+    "acceptable_reroute/B-tuned": 1,
+    "acceptable_reroute/C-tuned": 75,
+    "acceptable_reroute/D-lite": 2,
+    "no_alternative/B-tuned": 1,
+    "no_alternative/C-tuned": 7,
+    "no_alternative/D-lite": 22,
+    "over_limit_reroute/B-tuned": 2,
+    "over_limit_reroute/C-tuned": 14,
+    "over_limit_reroute/D-lite": 46
+  },
+  "case_signatures": {
+    "acceptable_reroute": "9c89479eb5c240531581514db874e0be80071e41a32b12137b24978fa0b00e10",
+    "no_alternative": "a09e81a27a6be586aee39d2c8cfe45e4b0854666aa88e990afae0fc1c1282fad",
+    "over_limit_reroute": "bdbdda6ced93a706934f154985237c439bcc047e6f7b78ec52faf997795aab6e"
+  },
+  "checks": {
+    "artifact_roundtrip": true,
+    "call_budget": true,
+    "deterministic_selection_replay": true,
+    "development_only": true,
+    "fixed_d_assumptions": true,
+    "full_grids": true,
+    "no_model_calls": true,
+    "paired_realizations": true,
+    "route_constraints": true,
+    "source_graphs_preserved": true
+  },
+  "configured_candidate_count": 1575,
+  "d_optimizer_calls": 0,
+  "development_fingerprint": "346712266770a18d3bf7f0180680296593d1f468999d3904b5b455f6a8a01efd",
+  "episodes": 60,
+  "evaluation_plan_sha256": "0abb4a97c9ce87b50d4633f036f3377080598bd896f41e5470a5873ef3aeb376",
+  "frozen_configuration_file": "frozen_configuration.json",
+  "frozen_sha256": "43c4f1f59bf6bbbaa6204153b42babd1e848e111bcd74762ecbb1ad39794cd36",
+  "git_head": "12c6b8f72c08330f7dc61597850c64c6284b1a6a",
+  "git_tags": [
+    "49a57d763820677be96e39908d1adf51d5113ec3 refs/tags/v0.2",
+    "ae3e888955398028e954d19dca47fd811306894b refs/tags/v0.3",
+    "64ad540a857531e898c667699b9b04871c3ad42a refs/tags/v0.4",
+    "1737f22dcca47d9762393c51b57affbce06cef22 refs/tags/v0.5",
+    "c75c7ba96ed42dea60033421c992ea15ea31707a refs/tags/v0.6",
+    "12c6b8f72c08330f7dc61597850c64c6284b1a6a refs/tags/v0.7"
+  ],
+  "input_sha256": {
+    "data/assisted_care_map.json": "b4d5b0ffbd3707a9ed5847d19c3072bc874de3b5fefa363a5ea434192b05791d",
+    "data/open_rmf_clinic_l1.json": "af1923fc6f1c976123d54fe406b050353e958631b202b45029755c7744195872",
+    "data/open_rmf_clinic_l1_prototype_overlay.json": "ffc0fde0c6821317c0657bc7d4fb3a410c2029723b603ff72a11a18b28ed1c42"
+  },
+  "networkx_version": "3.7",
+  "peak_rss_kib": 41568,
+  "python_version": "3.14.4",
+  "role": "development",
+  "scope_note": "Development diagnostic only. No held-out, mismatch, sensitivity, bootstrap, or plots.",
+  "search_sizes": {
+    "B-tuned": 25,
+    "C-tuned": 175,
+    "D-lite": 325
+  },
+  "seed": 6010810,
+  "selection_rule": "Minimum bands 1e-10: J, unresolved, requests, delay; then declared parameter order",
+  "simulator_calls": 31500,
+  "source_sha256": {
+    "src/wheelchair_navigation/data_semantics.py": "0ca561a6b3b5939aff621bfbbc9a77f80b099a5af4eea43103593999832e7b36",
+    "src/wheelchair_navigation/map_graph.py": "5e8cf390c68631c307afc11f88297cc849db51ca1191de91613a9379a93e5832",
+    "src/wheelchair_navigation/policy_d.py": "79a13960a2d4f5e0b7ca5bf04c5d88252cf07f6b9d72e1466c9b1509a1f1c0ac",
+    "src/wheelchair_navigation/provenance.py": "3de4196ceed3b24a2dc633e93cb43791fe4b43ab3fdb566fb4c6f17e55a71078",
+    "src/wheelchair_navigation/recovery.py": "d51380b328d61df75436a14ee9eb93d73919ff157b99f013f6858baf4f9cfca7",
+    "src/wheelchair_navigation/recovery_experiment.py": "2e1234f3a24d3ae7ced1fc637a2df07a0814d476a0b7cc6edc7932b4461aa696",
+    "src/wheelchair_navigation/routing.py": "d9f6753b202c6657af6f1bb6f5434d8a216d929306f7fe98815f2a1038d70a0e"
+  },
+  "tied_candidate_counts": {
+    "acceptable_reroute/B-tuned": 1,
+    "acceptable_reroute/C-tuned": 75,
+    "acceptable_reroute/D-lite": 1,
+    "no_alternative/B-tuned": 1,
+    "no_alternative/C-tuned": 7,
+    "no_alternative/D-lite": 22,
+    "over_limit_reroute/B-tuned": 1,
+    "over_limit_reroute/C-tuned": 7,
+    "over_limit_reroute/D-lite": 24
+  },
+  "timing_s": {
+    "artifact_write_and_roundtrip": 0.004015540000182227,
+    "calibration": 21.578869510000004,
+    "episode_generation": 0.0011214450005354593,
+    "metadata_validation": 0.009955711999282357,
+    "setup": 0.017248875999939628,
+    "total_to_manifest": 21.874031307001133
+  }
+}

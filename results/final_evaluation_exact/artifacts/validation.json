@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "frozen_metrics_rows_checked": 80,
+  "frozen_max_absolute_difference": 2.842170943040401e-14,
+  "matched_slack_policy_accuracy_pairs": 16,
+  "scan_short_label_boundary_rows": 20,
+  "environment_deadline_branch_rows": 4,
+  "deadline_equality": {
+    "arrival": 230,
+    "deadline": 230,
+    "unresolved_probability": 0
+  },
+  "policy_case_accuracy_rows": 576,
+  "branch_rows": 1008,
+  "unique_cached_schedule_evaluations": 381,
+  "optimized_models": 300,
+  "reachable_fallback_audits": 300,
+  "fallback_overrides": 0
+}

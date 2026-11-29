@@ -2,6 +2,9 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.streamlit/secrets.toml
+.env
+media/f3/f3-reroute.mp4
 .coverage
 htmlcov/
 build/
@@ -9,3 +12,7 @@ dist/
 *.egg-info/
 output/*.png
 
+ros2_*_ws/build/
+ros2_*_ws/install/
+ros2_*_ws/log/
+ros2_*_ws/results/

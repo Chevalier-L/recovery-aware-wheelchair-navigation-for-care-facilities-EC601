@@ -1,0 +1,17 @@
+condition_id,seed,scenario_id,baseline,episodes,delta_delay_s,delta_requests,delta_unresolved_rate,delta_J,d_lower_delay,baseline_lower_delay,exact_delay_ties,d_unresolved_baseline_completed,d_completed_baseline_unresolved
+M1_short_heavy,6010830,acceptable_reroute,D-lite,25,-0.44,0.0,0.0,-0.44,18,7,0,0,0
+M1_short_heavy,6010830,over_limit_reroute,D-lite,25,4.24,-0.64,0.0,-14.959999999999999,0,7,18,0,0
+M1_short_heavy,6010830,no_alternative,D-lite,25,0.0,0.0,0.0,0.0,0,0,25,0,0
+M1_short_heavy,6010830,overall,D-lite,75,1.2666666666666666,-0.21333333333333335,0.0,-5.133333333333334,18,14,43,0,0
+M2_long_heavy,6010831,acceptable_reroute,D-lite,25,-7.36,0.0,0.0,-7.36,23,2,0,0,0
+M2_long_heavy,6010831,over_limit_reroute,D-lite,25,12.0,0.0,0.0,12.0,0,15,10,0,0
+M2_long_heavy,6010831,no_alternative,D-lite,25,0.0,0.0,0.0,0.0,0,0,25,0,0
+M2_long_heavy,6010831,overall,D-lite,75,1.5466666666666666,0.0,0.0,1.5466666666666666,23,17,35,0,0
+M3_slower_assistance,6010832,acceptable_reroute,D-lite,25,-6.04,0.0,0.0,-6.04,22,3,0,0,0
+M3_slower_assistance,6010832,over_limit_reroute,D-lite,25,8.0,-0.4,0.0,-4.0,0,10,15,0,0
+M3_slower_assistance,6010832,no_alternative,D-lite,25,0.0,0.0,0.0,0.0,0,0,25,0,0
+M3_slower_assistance,6010832,overall,D-lite,75,0.6533333333333333,-0.13333333333333333,0.0,-3.3466666666666667,22,13,40,0,0
+M4_lower_success,6010833,acceptable_reroute,D-lite,25,-3.52,0.0,0.0,-3.52,20,5,0,0,0
+M4_lower_success,6010833,over_limit_reroute,D-lite,25,6.32,-0.48,0.0,-8.079999999999998,0,8,17,0,0
+M4_lower_success,6010833,no_alternative,D-lite,25,0.0,0.0,0.0,0.0,0,0,25,0,0
+M4_lower_success,6010833,overall,D-lite,75,0.9333333333333333,-0.16,0.0,-3.8666666666666663,20,13,42,0,0

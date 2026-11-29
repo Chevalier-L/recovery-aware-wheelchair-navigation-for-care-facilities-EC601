@@ -1,0 +1,7 @@
+case_id,policy,draws,median_us,p95_us,help_at_s,reroute_at_s
+acceptable_reroute,Fixed Recovery,31,3.066,5.54,,0
+acceptable_reroute,CARE,31,4.499,5.18,,20
+acceptable_reroute,Bayesian Recovery,31,20197.137,21978.842,,20
+over_limit_reroute,Fixed Recovery,31,2.705,3.477,20,
+over_limit_reroute,CARE,31,3.517,3.717,20,
+over_limit_reroute,Bayesian Recovery,31,4549.362,4704.638,20,

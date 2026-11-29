@@ -1,0 +1,153 @@
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+- Class: rviz_common/Tool Properties
+  Name: Tool Properties
+Visualization Manager:
+  Class: ''
+  Enabled: true
+  Global Options:
+    Fixed Frame: map
+    Frame Rate: 20
+    Background Color: 32; 32; 32
+  Displays:
+  - Name: Map
+    Class: rviz_default_plugins/Map
+    Enabled: true
+    Value: true
+    Alpha: 0.5
+    Topic:
+      Value: /map
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 5
+  - Name: TF
+    Class: rviz_default_plugins/TF
+    Enabled: true
+    Value: true
+    Show Names: true
+    Marker Scale: 0.3
+  - Name: Odometry
+    Class: rviz_default_plugins/Odometry
+    Enabled: true
+    Value: true
+    Keep: 20
+    Topic:
+      Value: /odom
+      Reliability Policy: Reliable
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 5
+  - Name: Footprint
+    Class: rviz_default_plugins/Polygon
+    Enabled: true
+    Value: true
+    Color: 50; 200; 255
+    Topic:
+      Value: /local_costmap/published_footprint
+      Reliability Policy: Reliable
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 5
+  - Name: Predefined FollowPath
+    Class: rviz_default_plugins/Path
+    Enabled: true
+    Value: true
+    Color: 80; 255; 80
+    Line Width: 0.04
+    Topic:
+      Value: /demo/path
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 5
+  - Name: Trajectory
+    Class: rviz_default_plugins/Path
+    Enabled: true
+    Value: true
+    Color: 255; 220; 30
+    Topic:
+      Value: /demo/trajectory
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 5
+  - Name: Modified scan
+    Class: rviz_default_plugins/LaserScan
+    Enabled: true
+    Value: true
+    Size (m): 0.035
+    Style: Points
+    Color Transformer: FlatColor
+    Color: 255; 80; 80
+    Decay Time: 0.0
+    Topic:
+      Value: /scan
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 5
+  - Name: Raw scan
+    Class: rviz_default_plugins/LaserScan
+    Enabled: false
+    Value: false
+    Size (m): 0.02
+    Color Transformer: FlatColor
+    Color: 80; 80; 255
+    Topic:
+      Value: /scan_raw
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 5
+  - Name: Local costmap
+    Class: rviz_default_plugins/Map
+    Enabled: true
+    Value: true
+    Alpha: 0.5
+    Color Scheme: costmap
+    Topic:
+      Value: /local_costmap/costmap
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 5
+  - Name: Stop zone
+    Class: rviz_default_plugins/Polygon
+    Enabled: true
+    Value: true
+    Color: 255; 120; 20
+    Topic:
+      Value: /protection/stop_zone
+      Reliability Policy: Reliable
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 5
+  - Name: Observation and protection
+    Class: rviz_default_plugins/Marker
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /demo/status
+      Reliability Policy: Reliable
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 5
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/PublishPoint
+    Topic: /clicked_point
+    Single click: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Scale: 70
+      X: -1.5
+      Y: -1.5
+      Angle: 0
+      Target Frame: map
+  Value: true
+Window Geometry:
+  Width: 1100
+  Height: 800

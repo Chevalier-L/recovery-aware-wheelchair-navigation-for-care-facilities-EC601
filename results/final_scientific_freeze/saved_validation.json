@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "numerical_replays": 0,
+  "final_case_accuracy_groups": 72,
+  "final_policy_rows": 576,
+  "final_branch_rows": 1008,
+  "reference_overall_rows": 16,
+  "pareto_groups": 74,
+  "d4_metric_overlap_rows": 60,
+  "phase1_reconstruction_contexts": 3,
+  "phase2_reference_rows": 12,
+  "largest_absolute_discrepancy": 2.842170943040401e-14,
+  "checksum_entries": {
+    "D4": 10,
+    "final_evaluation": 12,
+    "statistical_batch5": 8
+  }
+}

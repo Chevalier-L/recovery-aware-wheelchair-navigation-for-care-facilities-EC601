@@ -1,0 +1,707 @@
+{
+  "gate_0": "PASS",
+  "gate_1": {
+    "status": "PASS",
+    "tolerance": 1e-09,
+    "max_absolute_difference": 2.842170943040401e-14,
+    "aggregate": [
+      {
+        "context": "B",
+        "policy": "C20_REFERENCE",
+        "expected": {
+          "expected_delay": 54.134860228025204,
+          "expected_requests": 0.6666666666666666,
+          "unresolved_probability": 0.01432407407407407,
+          "objective": 77.57263800580299,
+          "reroute_probability": 0.0,
+          "acquisition_attempts": 0.0,
+          "J_cost_0": 77.57263800580299,
+          "J_cost_1": 77.57263800580299,
+          "plan_change_probability_vs_c20": 0.0
+        },
+        "obtained": {
+          "expected_delay": 54.134860228025204,
+          "expected_requests": 0.6666666666666666,
+          "unresolved_probability": 0.014324074074074072,
+          "objective": 77.57263800580297,
+          "reroute_probability": 0.0,
+          "acquisition_attempts": 0,
+          "J_cost_0": 77.57263800580297,
+          "J_cost_1": 77.57263800580297,
+          "plan_change_probability_vs_c20": 0.0
+        },
+        "difference": {
+          "expected_delay": 0.0,
+          "expected_requests": 0.0,
+          "unresolved_probability": 1.734723475976807e-18,
+          "objective": -1.4210854715202004e-14,
+          "reroute_probability": 0.0,
+          "acquisition_attempts": 0.0,
+          "J_cost_0": -1.4210854715202004e-14,
+          "J_cost_1": -1.4210854715202004e-14,
+          "plan_change_probability_vs_c20": 0.0
+        }
+      },
+      {
+        "context": "B",
+        "policy": "OBSERVATION_RULE",
+        "expected": {
+          "expected_delay": 54.49098003431785,
+          "expected_requests": 0.4833333333333333,
+          "unresolved_probability": 0.013902777777777776,
+          "objective": 72.3276467009845,
+          "reroute_probability": 0.0,
+          "acquisition_attempts": 1.0,
+          "J_cost_0": 72.3276467009845,
+          "J_cost_1": 73.3276467009845,
+          "plan_change_probability_vs_c20": 0.6666666666666666
+        },
+        "obtained": {
+          "expected_delay": 54.49098003431785,
+          "expected_requests": 0.48333333333333334,
+          "unresolved_probability": 0.013902777777777778,
+          "objective": 72.32764670098452,
+          "reroute_probability": 0.0,
+          "acquisition_attempts": 1,
+          "J_cost_0": 72.32764670098452,
+          "J_cost_1": 73.32764670098452,
+          "plan_change_probability_vs_c20": 0.6666666666666666
+        },
+        "difference": {
+          "expected_delay": 0.0,
+          "expected_requests": 5.551115123125783e-17,
+          "unresolved_probability": 1.734723475976807e-18,
+          "objective": 1.4210854715202004e-14,
+          "reroute_probability": 0.0,
+          "acquisition_attempts": 0.0,
+          "J_cost_0": 1.4210854715202004e-14,
+          "J_cost_1": 1.4210854715202004e-14,
+          "plan_change_probability_vs_c20": 0.0
+        }
+      },
+      {
+        "context": "F",
+        "policy": "C20_REFERENCE",
+        "expected": {
+          "expected_delay": 49.99999999999999,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 49.99999999999999,
+          "reroute_probability": 0.9999999999999998,
+          "acquisition_attempts": 0.0,
+          "J_cost_0": 49.99999999999999,
+          "J_cost_1": 49.99999999999999,
+          "plan_change_probability_vs_c20": 0.0
+        },
+        "obtained": {
+          "expected_delay": 50.0,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 50.0,
+          "reroute_probability": 1.0,
+          "acquisition_attempts": 0,
+          "J_cost_0": 50.0,
+          "J_cost_1": 50.0,
+          "plan_change_probability_vs_c20": 0.0
+        },
+        "difference": {
+          "expected_delay": 7.105427357601002e-15,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 7.105427357601002e-15,
+          "reroute_probability": 2.220446049250313e-16,
+          "acquisition_attempts": 0.0,
+          "J_cost_0": 7.105427357601002e-15,
+          "J_cost_1": 7.105427357601002e-15,
+          "plan_change_probability_vs_c20": 0.0
+        }
+      },
+      {
+        "context": "F",
+        "policy": "OBSERVATION_RULE",
+        "expected": {
+          "expected_delay": 47.26666666666666,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 47.26666666666666,
+          "reroute_probability": 0.8833333333333333,
+          "acquisition_attempts": 1.0,
+          "J_cost_0": 47.26666666666666,
+          "J_cost_1": 48.26666666666666,
+          "plan_change_probability_vs_c20": 0.3333333333333333
+        },
+        "obtained": {
+          "expected_delay": 47.266666666666666,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 47.266666666666666,
+          "reroute_probability": 0.8833333333333333,
+          "acquisition_attempts": 1,
+          "J_cost_0": 47.266666666666666,
+          "J_cost_1": 48.266666666666666,
+          "plan_change_probability_vs_c20": 0.3333333333333333
+        },
+        "difference": {
+          "expected_delay": 7.105427357601002e-15,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 7.105427357601002e-15,
+          "reroute_probability": 0.0,
+          "acquisition_attempts": 0.0,
+          "J_cost_0": 7.105427357601002e-15,
+          "J_cost_1": 7.105427357601002e-15,
+          "plan_change_probability_vs_c20": 0.0
+        }
+      }
+    ],
+    "per_label": [
+      {
+        "context": "B",
+        "policy": "C20_REFERENCE",
+        "label": "Short-like",
+        "schedule": {
+          "t_help": 20,
+          "t_reroute": null
+        },
+        "adapter_status": "observation_ignored",
+        "expected": {
+          "expected_delay": 30.13568710261134,
+          "expected_requests": 0.3,
+          "unresolved_probability": 0.006445833333333333,
+          "objective": 40.68268710261134,
+          "reroute_probability": 0.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.7,
+          "true_conditional_weight_Medium": 0.15,
+          "true_conditional_weight_Long": 0.15
+        },
+        "obtained": {
+          "expected_delay": 30.135687102611342,
+          "expected_requests": 0.30000000000000004,
+          "unresolved_probability": 0.006445833333333334,
+          "objective": 40.68268710261134,
+          "reroute_probability": 0.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.7,
+          "true_conditional_weight_Medium": 0.15000000000000002,
+          "true_conditional_weight_Long": 0.15000000000000002
+        },
+        "difference": {
+          "expected_delay": 3.552713678800501e-15,
+          "expected_requests": 5.551115123125783e-17,
+          "unresolved_probability": 8.673617379884035e-19,
+          "objective": 0.0,
+          "reroute_probability": 0.0,
+          "information_probability": 0.0,
+          "true_conditional_weight_Short": 0.0,
+          "true_conditional_weight_Medium": 2.7755575615628914e-17,
+          "true_conditional_weight_Long": 2.7755575615628914e-17
+        }
+      },
+      {
+        "context": "B",
+        "policy": "C20_REFERENCE",
+        "label": "Medium-like",
+        "schedule": {
+          "t_help": 20,
+          "t_reroute": null
+        },
+        "adapter_status": "observation_ignored",
+        "expected": {
+          "expected_delay": 52.96252043594467,
+          "expected_requests": 0.85,
+          "unresolved_probability": 0.006445833333333333,
+          "objective": 80.00952043594467,
+          "reroute_probability": 0.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.15,
+          "true_conditional_weight_Medium": 0.7,
+          "true_conditional_weight_Long": 0.15
+        },
+        "obtained": {
+          "expected_delay": 52.962520435944676,
+          "expected_requests": 0.85,
+          "unresolved_probability": 0.006445833333333334,
+          "objective": 80.00952043594467,
+          "reroute_probability": 0.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.15000000000000002,
+          "true_conditional_weight_Medium": 0.7,
+          "true_conditional_weight_Long": 0.15000000000000002
+        },
+        "difference": {
+          "expected_delay": 7.105427357601002e-15,
+          "expected_requests": 0.0,
+          "unresolved_probability": 8.673617379884035e-19,
+          "objective": 0.0,
+          "reroute_probability": 0.0,
+          "information_probability": 0.0,
+          "true_conditional_weight_Short": 2.7755575615628914e-17,
+          "true_conditional_weight_Medium": 0.0,
+          "true_conditional_weight_Long": 2.7755575615628914e-17
+        }
+      },
+      {
+        "context": "B",
+        "policy": "C20_REFERENCE",
+        "label": "Long-like",
+        "schedule": {
+          "t_help": 20,
+          "t_reroute": null
+        },
+        "adapter_status": "observation_ignored",
+        "expected": {
+          "expected_delay": 79.3063731455196,
+          "expected_requests": 0.85,
+          "unresolved_probability": 0.03008055555555555,
+          "objective": 112.02570647885294,
+          "reroute_probability": 0.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.15,
+          "true_conditional_weight_Medium": 0.15,
+          "true_conditional_weight_Long": 0.7
+        },
+        "obtained": {
+          "expected_delay": 79.3063731455196,
+          "expected_requests": 0.85,
+          "unresolved_probability": 0.03008055555555555,
+          "objective": 112.02570647885291,
+          "reroute_probability": 0.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.15000000000000002,
+          "true_conditional_weight_Medium": 0.15000000000000002,
+          "true_conditional_weight_Long": 0.7
+        },
+        "difference": {
+          "expected_delay": 0.0,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": -2.842170943040401e-14,
+          "reroute_probability": 0.0,
+          "information_probability": 0.0,
+          "true_conditional_weight_Short": 2.7755575615628914e-17,
+          "true_conditional_weight_Medium": 2.7755575615628914e-17,
+          "true_conditional_weight_Long": 0.0
+        }
+      },
+      {
+        "context": "B",
+        "policy": "OBSERVATION_RULE",
+        "label": "Short-like",
+        "schedule": {
+          "t_help": 20,
+          "t_reroute": null
+        },
+        "adapter_status": "fixed_rule",
+        "expected": {
+          "expected_delay": 30.13568710261134,
+          "expected_requests": 0.3,
+          "unresolved_probability": 0.006445833333333333,
+          "objective": 40.68268710261134,
+          "reroute_probability": 0.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.7,
+          "true_conditional_weight_Medium": 0.15,
+          "true_conditional_weight_Long": 0.15
+        },
+        "obtained": {
+          "expected_delay": 30.135687102611342,
+          "expected_requests": 0.30000000000000004,
+          "unresolved_probability": 0.006445833333333334,
+          "objective": 40.68268710261134,
+          "reroute_probability": 0.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.7,
+          "true_conditional_weight_Medium": 0.15000000000000002,
+          "true_conditional_weight_Long": 0.15000000000000002
+        },
+        "difference": {
+          "expected_delay": 3.552713678800501e-15,
+          "expected_requests": 5.551115123125783e-17,
+          "unresolved_probability": 8.673617379884035e-19,
+          "objective": 0.0,
+          "reroute_probability": 0.0,
+          "information_probability": 0.0,
+          "true_conditional_weight_Short": 0.0,
+          "true_conditional_weight_Medium": 2.7755575615628914e-17,
+          "true_conditional_weight_Long": 2.7755575615628914e-17
+        }
+      },
+      {
+        "context": "B",
+        "policy": "OBSERVATION_RULE",
+        "label": "Medium-like",
+        "schedule": {
+          "t_help": 90,
+          "t_reroute": null
+        },
+        "adapter_status": "fixed_rule",
+        "expected": {
+          "expected_delay": 65.40373384597748,
+          "expected_requests": 0.15000000000000002,
+          "unresolved_probability": 0.0102375,
+          "objective": 72.36073384597748,
+          "reroute_probability": 0.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.15,
+          "true_conditional_weight_Medium": 0.7,
+          "true_conditional_weight_Long": 0.15
+        },
+        "obtained": {
+          "expected_delay": 65.40373384597748,
+          "expected_requests": 0.15000000000000002,
+          "unresolved_probability": 0.010237500000000002,
+          "objective": 72.36073384597749,
+          "reroute_probability": 0.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.15000000000000002,
+          "true_conditional_weight_Medium": 0.7,
+          "true_conditional_weight_Long": 0.15000000000000002
+        },
+        "difference": {
+          "expected_delay": 0.0,
+          "expected_requests": 0.0,
+          "unresolved_probability": 1.734723475976807e-18,
+          "objective": 1.4210854715202004e-14,
+          "reroute_probability": 0.0,
+          "information_probability": 0.0,
+          "true_conditional_weight_Short": 2.7755575615628914e-17,
+          "true_conditional_weight_Medium": 0.0,
+          "true_conditional_weight_Long": 2.7755575615628914e-17
+        }
+      },
+      {
+        "context": "B",
+        "policy": "OBSERVATION_RULE",
+        "label": "Long-like",
+        "schedule": {
+          "t_help": 0,
+          "t_reroute": null
+        },
+        "adapter_status": "fixed_rule",
+        "expected": {
+          "expected_delay": 67.93351915436473,
+          "expected_requests": 1.0,
+          "unresolved_probability": 0.025025,
+          "objective": 103.93951915436473,
+          "reroute_probability": 0.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.15,
+          "true_conditional_weight_Medium": 0.15,
+          "true_conditional_weight_Long": 0.7
+        },
+        "obtained": {
+          "expected_delay": 67.93351915436473,
+          "expected_requests": 1.0,
+          "unresolved_probability": 0.025024999999999995,
+          "objective": 103.93951915436473,
+          "reroute_probability": 0.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.15000000000000002,
+          "true_conditional_weight_Medium": 0.15000000000000002,
+          "true_conditional_weight_Long": 0.7
+        },
+        "difference": {
+          "expected_delay": 0.0,
+          "expected_requests": 0.0,
+          "unresolved_probability": -3.469446951953614e-18,
+          "objective": 0.0,
+          "reroute_probability": 0.0,
+          "information_probability": 0.0,
+          "true_conditional_weight_Short": 2.7755575615628914e-17,
+          "true_conditional_weight_Medium": 2.7755575615628914e-17,
+          "true_conditional_weight_Long": 0.0
+        }
+      },
+      {
+        "context": "F",
+        "policy": "C20_REFERENCE",
+        "label": "Short-like",
+        "schedule": {
+          "t_help": null,
+          "t_reroute": 0
+        },
+        "adapter_status": "observation_ignored",
+        "expected": {
+          "expected_delay": 49.99999999999999,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 49.99999999999999,
+          "reroute_probability": 0.9999999999999999,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.7,
+          "true_conditional_weight_Medium": 0.15,
+          "true_conditional_weight_Long": 0.15
+        },
+        "obtained": {
+          "expected_delay": 50.0,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 50.0,
+          "reroute_probability": 1.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.7,
+          "true_conditional_weight_Medium": 0.15000000000000002,
+          "true_conditional_weight_Long": 0.15000000000000002
+        },
+        "difference": {
+          "expected_delay": 7.105427357601002e-15,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 7.105427357601002e-15,
+          "reroute_probability": 1.1102230246251565e-16,
+          "information_probability": 0.0,
+          "true_conditional_weight_Short": 0.0,
+          "true_conditional_weight_Medium": 2.7755575615628914e-17,
+          "true_conditional_weight_Long": 2.7755575615628914e-17
+        }
+      },
+      {
+        "context": "F",
+        "policy": "C20_REFERENCE",
+        "label": "Medium-like",
+        "schedule": {
+          "t_help": null,
+          "t_reroute": 0
+        },
+        "adapter_status": "observation_ignored",
+        "expected": {
+          "expected_delay": 49.99999999999999,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 49.99999999999999,
+          "reroute_probability": 0.9999999999999999,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.15,
+          "true_conditional_weight_Medium": 0.7,
+          "true_conditional_weight_Long": 0.15
+        },
+        "obtained": {
+          "expected_delay": 50.0,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 50.0,
+          "reroute_probability": 1.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.15000000000000002,
+          "true_conditional_weight_Medium": 0.7,
+          "true_conditional_weight_Long": 0.15000000000000002
+        },
+        "difference": {
+          "expected_delay": 7.105427357601002e-15,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 7.105427357601002e-15,
+          "reroute_probability": 1.1102230246251565e-16,
+          "information_probability": 0.0,
+          "true_conditional_weight_Short": 2.7755575615628914e-17,
+          "true_conditional_weight_Medium": 0.0,
+          "true_conditional_weight_Long": 2.7755575615628914e-17
+        }
+      },
+      {
+        "context": "F",
+        "policy": "C20_REFERENCE",
+        "label": "Long-like",
+        "schedule": {
+          "t_help": null,
+          "t_reroute": 0
+        },
+        "adapter_status": "observation_ignored",
+        "expected": {
+          "expected_delay": 50.0,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 50.0,
+          "reroute_probability": 1.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.15,
+          "true_conditional_weight_Medium": 0.15,
+          "true_conditional_weight_Long": 0.7
+        },
+        "obtained": {
+          "expected_delay": 50.0,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 50.0,
+          "reroute_probability": 1.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.15000000000000002,
+          "true_conditional_weight_Medium": 0.15000000000000002,
+          "true_conditional_weight_Long": 0.7
+        },
+        "difference": {
+          "expected_delay": 0.0,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 0.0,
+          "reroute_probability": 0.0,
+          "information_probability": 0.0,
+          "true_conditional_weight_Short": 2.7755575615628914e-17,
+          "true_conditional_weight_Medium": 2.7755575615628914e-17,
+          "true_conditional_weight_Long": 0.0
+        }
+      },
+      {
+        "context": "F",
+        "policy": "OBSERVATION_RULE",
+        "label": "Short-like",
+        "schedule": {
+          "t_help": null,
+          "t_reroute": 10
+        },
+        "adapter_status": "fixed_rule",
+        "expected": {
+          "expected_delay": 41.8,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 41.8,
+          "reroute_probability": 0.65,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.7,
+          "true_conditional_weight_Medium": 0.15,
+          "true_conditional_weight_Long": 0.15
+        },
+        "obtained": {
+          "expected_delay": 41.8,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 41.8,
+          "reroute_probability": 0.65,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.7,
+          "true_conditional_weight_Medium": 0.15000000000000002,
+          "true_conditional_weight_Long": 0.15000000000000002
+        },
+        "difference": {
+          "expected_delay": 0.0,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 0.0,
+          "reroute_probability": 0.0,
+          "information_probability": 0.0,
+          "true_conditional_weight_Short": 0.0,
+          "true_conditional_weight_Medium": 2.7755575615628914e-17,
+          "true_conditional_weight_Long": 2.7755575615628914e-17
+        }
+      },
+      {
+        "context": "F",
+        "policy": "OBSERVATION_RULE",
+        "label": "Medium-like",
+        "schedule": {
+          "t_help": null,
+          "t_reroute": 0
+        },
+        "adapter_status": "fixed_rule",
+        "expected": {
+          "expected_delay": 49.99999999999999,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 49.99999999999999,
+          "reroute_probability": 0.9999999999999999,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.15,
+          "true_conditional_weight_Medium": 0.7,
+          "true_conditional_weight_Long": 0.15
+        },
+        "obtained": {
+          "expected_delay": 50.0,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 50.0,
+          "reroute_probability": 1.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.15000000000000002,
+          "true_conditional_weight_Medium": 0.7,
+          "true_conditional_weight_Long": 0.15000000000000002
+        },
+        "difference": {
+          "expected_delay": 7.105427357601002e-15,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 7.105427357601002e-15,
+          "reroute_probability": 1.1102230246251565e-16,
+          "information_probability": 0.0,
+          "true_conditional_weight_Short": 2.7755575615628914e-17,
+          "true_conditional_weight_Medium": 0.0,
+          "true_conditional_weight_Long": 2.7755575615628914e-17
+        }
+      },
+      {
+        "context": "F",
+        "policy": "OBSERVATION_RULE",
+        "label": "Long-like",
+        "schedule": {
+          "t_help": null,
+          "t_reroute": 0
+        },
+        "adapter_status": "fixed_rule",
+        "expected": {
+          "expected_delay": 50.0,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 50.0,
+          "reroute_probability": 1.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.15,
+          "true_conditional_weight_Medium": 0.15,
+          "true_conditional_weight_Long": 0.7
+        },
+        "obtained": {
+          "expected_delay": 50.0,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 50.0,
+          "reroute_probability": 1.0,
+          "information_probability": 0.3333333333333333,
+          "true_conditional_weight_Short": 0.15000000000000002,
+          "true_conditional_weight_Medium": 0.15000000000000002,
+          "true_conditional_weight_Long": 0.7
+        },
+        "difference": {
+          "expected_delay": 0.0,
+          "expected_requests": 0.0,
+          "unresolved_probability": 0.0,
+          "objective": 0.0,
+          "reroute_probability": 0.0,
+          "information_probability": 0.0,
+          "true_conditional_weight_Short": 2.7755575615628914e-17,
+          "true_conditional_weight_Medium": 2.7755575615628914e-17,
+          "true_conditional_weight_Long": 0.0
+        }
+      }
+    ]
+  },
+  "phase_1": "PASS",
+  "phase_2": "PASS",
+  "event_boundary_checks": [
+    "natural_beats_request",
+    "natural_beats_reroute",
+    "pending_assistance_beats_reroute",
+    "arrival_at_deadline",
+    "arrival_after_deadline",
+    "still_waiting_at_deadline"
+  ],
+  "independent_enumeration_max_abs_diff": {
+    "B": 1.4210854715202004e-14,
+    "F": 0.0
+  },
+  "negative_control_D": "PASS",
+  "F_directional_J_difference": 0.0,
+  "F_directional_J_equal_within_tolerance": true,
+  "valid_directional_channels_and_symmetric_reconstruction": true,
+  "overlap_marginal_max_abs_diff": 6.938893903907228e-18,
+  "original_long_tail_preserved": true,
+  "C20_invariance_max_abs_diff": {
+    "B": 7.105427357601002e-15,
+    "F": 7.105427357601002e-15
+  },
+  "privileged_inputs_to_selectors": false,
+  "frozen_inputs_and_sources_before_after_match": true,
+  "unique_fixed_schedule_evaluations": {
+    "B": 16,
+    "F": 11,
+    "D": 3
+  }
+}

@@ -57,16 +57,58 @@ def test_valid_import_preserves_values_provenance_dates_and_routing(tmp_path):
     assert route.data_coverage_ratio == .6
 
 
-def test_real_import_mode_with_explicitly_mock_observations(tmp_path):
+@pytest.mark.parametrize("source", [
+    "manual_measurement", "facility_document", "floor_plan", "staff_report",
+    "user_report", "literature", "inferred", "unknown",
+])
+def test_real_import_mode_with_explicitly_mock_observations(tmp_path, source):
     # Exercise real-mode parsing only; these invented observations are not real evidence.
     rows = read_rows(OBSERVATIONS, COLLECTION_COLUMNS)
     for row in rows:
         if row["data_source"] == "synthetic":
-            row["data_source"] = "manual_measurement"
+            row["data_source"] = source
     document = build(observations=worksheet(tmp_path, rows), dataset_type="real_observations")
     assert document["synthetic"] is False
     assert document["name"] == "synthetic_test_fixture"
-    assert document["edges"][0]["attribute_provenance"]["distance"]["source"] == "manual_measurement"
+    assert document["edges"][0]["attribute_provenance"]["distance"]["source"] == source
+
+
+@pytest.mark.parametrize("source", ["synthetic", "synthetic_scenario", "external_simulation"])
+def test_simulated_source_rejected_in_real_mode(tmp_path, source):
+    rows = read_rows(OBSERVATIONS, COLLECTION_COLUMNS)
+    for row in rows:
+        row["data_source"] = "manual_measurement"
+    rows[-1]["data_source"] = source
+
+    with pytest.raises(ValueError, match="cannot be imported as real_observations"):
+        build(observations=worksheet(tmp_path, rows), dataset_type="real_observations")
+
+
+def test_csv_provenance_rejects_reversed_dates(tmp_path):
+    rows = read_rows(OBSERVATIONS, COLLECTION_COLUMNS)
+    rows[0].update(collected_at="2026-10-01", verified_at="2026-01-01")
+
+    with pytest.raises(ValueError, match="verified_at cannot precede collected_at"):
+        build(observations=worksheet(tmp_path, rows))
+
+
+@pytest.mark.parametrize("collected_at,verified_at,effective_date", [
+    ("", "", None),
+    ("2026-09-28", "", date(2026, 9, 28)),
+    ("", "2026-09-29", date(2026, 9, 29)),
+    ("2026-09-28", "2026-09-28", date(2026, 9, 28)),
+    ("2026-09-28", "2026-09-29", date(2026, 9, 29)),
+])
+def test_csv_provenance_accepts_valid_or_optional_dates(
+    tmp_path, collected_at, verified_at, effective_date
+):
+    rows = read_rows(OBSERVATIONS, COLLECTION_COLUMNS)
+    rows[0].update(collected_at=collected_at, verified_at=verified_at)
+    output = tmp_path / "valid-dates.json"
+    write_map(build(observations=worksheet(tmp_path, rows)), output)
+    graph = load_indoor_map(output)
+
+    assert graph["a"]["b"]["attribute_provenance"]["distance"].effective_date == effective_date
 
 
 def test_synthetic_source_rejected_in_real_mode():

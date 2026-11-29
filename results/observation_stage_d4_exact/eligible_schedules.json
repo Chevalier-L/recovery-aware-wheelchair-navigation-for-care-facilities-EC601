@@ -1,0 +1,2917 @@
+{
+  "acceptable_reroute": {
+    "schedule_count": 256,
+    "permitted_reroute_epochs": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120,
+      130,
+      140,
+      150,
+      160,
+      170,
+      180,
+      190,
+      200
+    ],
+    "schedules": [
+      {
+        "t_help": null,
+        "t_reroute": null
+      },
+      {
+        "t_help": 0,
+        "t_reroute": null
+      },
+      {
+        "t_help": 10,
+        "t_reroute": null
+      },
+      {
+        "t_help": 20,
+        "t_reroute": null
+      },
+      {
+        "t_help": 30,
+        "t_reroute": null
+      },
+      {
+        "t_help": 40,
+        "t_reroute": null
+      },
+      {
+        "t_help": 50,
+        "t_reroute": null
+      },
+      {
+        "t_help": 60,
+        "t_reroute": null
+      },
+      {
+        "t_help": 70,
+        "t_reroute": null
+      },
+      {
+        "t_help": 80,
+        "t_reroute": null
+      },
+      {
+        "t_help": 90,
+        "t_reroute": null
+      },
+      {
+        "t_help": 100,
+        "t_reroute": null
+      },
+      {
+        "t_help": 110,
+        "t_reroute": null
+      },
+      {
+        "t_help": 120,
+        "t_reroute": null
+      },
+      {
+        "t_help": 130,
+        "t_reroute": null
+      },
+      {
+        "t_help": 140,
+        "t_reroute": null
+      },
+      {
+        "t_help": 150,
+        "t_reroute": null
+      },
+      {
+        "t_help": 160,
+        "t_reroute": null
+      },
+      {
+        "t_help": 170,
+        "t_reroute": null
+      },
+      {
+        "t_help": 180,
+        "t_reroute": null
+      },
+      {
+        "t_help": 190,
+        "t_reroute": null
+      },
+      {
+        "t_help": 200,
+        "t_reroute": null
+      },
+      {
+        "t_help": 210,
+        "t_reroute": null
+      },
+      {
+        "t_help": 220,
+        "t_reroute": null
+      },
+      {
+        "t_help": 230,
+        "t_reroute": null
+      },
+      {
+        "t_help": null,
+        "t_reroute": 0
+      },
+      {
+        "t_help": null,
+        "t_reroute": 10
+      },
+      {
+        "t_help": null,
+        "t_reroute": 20
+      },
+      {
+        "t_help": null,
+        "t_reroute": 30
+      },
+      {
+        "t_help": null,
+        "t_reroute": 40
+      },
+      {
+        "t_help": null,
+        "t_reroute": 50
+      },
+      {
+        "t_help": null,
+        "t_reroute": 60
+      },
+      {
+        "t_help": null,
+        "t_reroute": 70
+      },
+      {
+        "t_help": null,
+        "t_reroute": 80
+      },
+      {
+        "t_help": null,
+        "t_reroute": 90
+      },
+      {
+        "t_help": null,
+        "t_reroute": 100
+      },
+      {
+        "t_help": null,
+        "t_reroute": 110
+      },
+      {
+        "t_help": null,
+        "t_reroute": 120
+      },
+      {
+        "t_help": null,
+        "t_reroute": 130
+      },
+      {
+        "t_help": null,
+        "t_reroute": 140
+      },
+      {
+        "t_help": null,
+        "t_reroute": 150
+      },
+      {
+        "t_help": null,
+        "t_reroute": 160
+      },
+      {
+        "t_help": null,
+        "t_reroute": 170
+      },
+      {
+        "t_help": null,
+        "t_reroute": 180
+      },
+      {
+        "t_help": null,
+        "t_reroute": 190
+      },
+      {
+        "t_help": null,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 10
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 20
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 20
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 30
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 30
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 30
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 40
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 40
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 40
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 40
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 50
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 50
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 50
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 50
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 50
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 60
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 60
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 60
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 60
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 60
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 60
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 90
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 90
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 90
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 90
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 90
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 90
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 90
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 90
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 90
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 120,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 120,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 130,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 120,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 130,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 140,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 120,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 130,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 140,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 150,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 120,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 130,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 140,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 150,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 160,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 120,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 130,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 140,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 150,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 160,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 170,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 120,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 130,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 140,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 150,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 160,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 170,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 180,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 120,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 130,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 140,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 150,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 160,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 170,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 180,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 190,
+        "t_reroute": 200
+      }
+    ]
+  },
+  "over_limit_reroute": {
+    "schedule_count": 25,
+    "permitted_reroute_epochs": [],
+    "schedules": [
+      {
+        "t_help": null,
+        "t_reroute": null
+      },
+      {
+        "t_help": 0,
+        "t_reroute": null
+      },
+      {
+        "t_help": 10,
+        "t_reroute": null
+      },
+      {
+        "t_help": 20,
+        "t_reroute": null
+      },
+      {
+        "t_help": 30,
+        "t_reroute": null
+      },
+      {
+        "t_help": 40,
+        "t_reroute": null
+      },
+      {
+        "t_help": 50,
+        "t_reroute": null
+      },
+      {
+        "t_help": 60,
+        "t_reroute": null
+      },
+      {
+        "t_help": 70,
+        "t_reroute": null
+      },
+      {
+        "t_help": 80,
+        "t_reroute": null
+      },
+      {
+        "t_help": 90,
+        "t_reroute": null
+      },
+      {
+        "t_help": 100,
+        "t_reroute": null
+      },
+      {
+        "t_help": 110,
+        "t_reroute": null
+      },
+      {
+        "t_help": 120,
+        "t_reroute": null
+      },
+      {
+        "t_help": 130,
+        "t_reroute": null
+      },
+      {
+        "t_help": 140,
+        "t_reroute": null
+      },
+      {
+        "t_help": 150,
+        "t_reroute": null
+      },
+      {
+        "t_help": 160,
+        "t_reroute": null
+      },
+      {
+        "t_help": 170,
+        "t_reroute": null
+      },
+      {
+        "t_help": 180,
+        "t_reroute": null
+      },
+      {
+        "t_help": 190,
+        "t_reroute": null
+      },
+      {
+        "t_help": 200,
+        "t_reroute": null
+      },
+      {
+        "t_help": 210,
+        "t_reroute": null
+      },
+      {
+        "t_help": 220,
+        "t_reroute": null
+      },
+      {
+        "t_help": 230,
+        "t_reroute": null
+      }
+    ]
+  },
+  "no_alternative": {
+    "schedule_count": 25,
+    "permitted_reroute_epochs": [],
+    "schedules": [
+      {
+        "t_help": null,
+        "t_reroute": null
+      },
+      {
+        "t_help": 0,
+        "t_reroute": null
+      },
+      {
+        "t_help": 10,
+        "t_reroute": null
+      },
+      {
+        "t_help": 20,
+        "t_reroute": null
+      },
+      {
+        "t_help": 30,
+        "t_reroute": null
+      },
+      {
+        "t_help": 40,
+        "t_reroute": null
+      },
+      {
+        "t_help": 50,
+        "t_reroute": null
+      },
+      {
+        "t_help": 60,
+        "t_reroute": null
+      },
+      {
+        "t_help": 70,
+        "t_reroute": null
+      },
+      {
+        "t_help": 80,
+        "t_reroute": null
+      },
+      {
+        "t_help": 90,
+        "t_reroute": null
+      },
+      {
+        "t_help": 100,
+        "t_reroute": null
+      },
+      {
+        "t_help": 110,
+        "t_reroute": null
+      },
+      {
+        "t_help": 120,
+        "t_reroute": null
+      },
+      {
+        "t_help": 130,
+        "t_reroute": null
+      },
+      {
+        "t_help": 140,
+        "t_reroute": null
+      },
+      {
+        "t_help": 150,
+        "t_reroute": null
+      },
+      {
+        "t_help": 160,
+        "t_reroute": null
+      },
+      {
+        "t_help": 170,
+        "t_reroute": null
+      },
+      {
+        "t_help": 180,
+        "t_reroute": null
+      },
+      {
+        "t_help": 190,
+        "t_reroute": null
+      },
+      {
+        "t_help": 200,
+        "t_reroute": null
+      },
+      {
+        "t_help": 210,
+        "t_reroute": null
+      },
+      {
+        "t_help": 220,
+        "t_reroute": null
+      },
+      {
+        "t_help": 230,
+        "t_reroute": null
+      }
+    ]
+  },
+  "analytical_6_11": {
+    "schedule_count": 301,
+    "permitted_reroute_epochs": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120,
+      130,
+      140,
+      150,
+      160,
+      170,
+      180,
+      190,
+      200,
+      210,
+      220
+    ],
+    "schedules": [
+      {
+        "t_help": null,
+        "t_reroute": null
+      },
+      {
+        "t_help": 0,
+        "t_reroute": null
+      },
+      {
+        "t_help": 10,
+        "t_reroute": null
+      },
+      {
+        "t_help": 20,
+        "t_reroute": null
+      },
+      {
+        "t_help": 30,
+        "t_reroute": null
+      },
+      {
+        "t_help": 40,
+        "t_reroute": null
+      },
+      {
+        "t_help": 50,
+        "t_reroute": null
+      },
+      {
+        "t_help": 60,
+        "t_reroute": null
+      },
+      {
+        "t_help": 70,
+        "t_reroute": null
+      },
+      {
+        "t_help": 80,
+        "t_reroute": null
+      },
+      {
+        "t_help": 90,
+        "t_reroute": null
+      },
+      {
+        "t_help": 100,
+        "t_reroute": null
+      },
+      {
+        "t_help": 110,
+        "t_reroute": null
+      },
+      {
+        "t_help": 120,
+        "t_reroute": null
+      },
+      {
+        "t_help": 130,
+        "t_reroute": null
+      },
+      {
+        "t_help": 140,
+        "t_reroute": null
+      },
+      {
+        "t_help": 150,
+        "t_reroute": null
+      },
+      {
+        "t_help": 160,
+        "t_reroute": null
+      },
+      {
+        "t_help": 170,
+        "t_reroute": null
+      },
+      {
+        "t_help": 180,
+        "t_reroute": null
+      },
+      {
+        "t_help": 190,
+        "t_reroute": null
+      },
+      {
+        "t_help": 200,
+        "t_reroute": null
+      },
+      {
+        "t_help": 210,
+        "t_reroute": null
+      },
+      {
+        "t_help": 220,
+        "t_reroute": null
+      },
+      {
+        "t_help": 230,
+        "t_reroute": null
+      },
+      {
+        "t_help": null,
+        "t_reroute": 0
+      },
+      {
+        "t_help": null,
+        "t_reroute": 10
+      },
+      {
+        "t_help": null,
+        "t_reroute": 20
+      },
+      {
+        "t_help": null,
+        "t_reroute": 30
+      },
+      {
+        "t_help": null,
+        "t_reroute": 40
+      },
+      {
+        "t_help": null,
+        "t_reroute": 50
+      },
+      {
+        "t_help": null,
+        "t_reroute": 60
+      },
+      {
+        "t_help": null,
+        "t_reroute": 70
+      },
+      {
+        "t_help": null,
+        "t_reroute": 80
+      },
+      {
+        "t_help": null,
+        "t_reroute": 90
+      },
+      {
+        "t_help": null,
+        "t_reroute": 100
+      },
+      {
+        "t_help": null,
+        "t_reroute": 110
+      },
+      {
+        "t_help": null,
+        "t_reroute": 120
+      },
+      {
+        "t_help": null,
+        "t_reroute": 130
+      },
+      {
+        "t_help": null,
+        "t_reroute": 140
+      },
+      {
+        "t_help": null,
+        "t_reroute": 150
+      },
+      {
+        "t_help": null,
+        "t_reroute": 160
+      },
+      {
+        "t_help": null,
+        "t_reroute": 170
+      },
+      {
+        "t_help": null,
+        "t_reroute": 180
+      },
+      {
+        "t_help": null,
+        "t_reroute": 190
+      },
+      {
+        "t_help": null,
+        "t_reroute": 200
+      },
+      {
+        "t_help": null,
+        "t_reroute": 210
+      },
+      {
+        "t_help": null,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 10
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 20
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 20
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 30
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 30
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 30
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 40
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 40
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 40
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 40
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 50
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 50
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 50
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 50
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 50
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 60
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 60
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 60
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 60
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 60
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 60
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 90
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 90
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 90
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 90
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 90
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 90
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 90
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 90
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 90
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 100
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 110
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 120
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 120,
+        "t_reroute": 130
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 120,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 130,
+        "t_reroute": 140
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 120,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 130,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 140,
+        "t_reroute": 150
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 120,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 130,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 140,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 150,
+        "t_reroute": 160
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 120,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 130,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 140,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 150,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 160,
+        "t_reroute": 170
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 120,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 130,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 140,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 150,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 160,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 170,
+        "t_reroute": 180
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 120,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 130,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 140,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 150,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 160,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 170,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 180,
+        "t_reroute": 190
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 120,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 130,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 140,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 150,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 160,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 170,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 180,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 190,
+        "t_reroute": 200
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 120,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 130,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 140,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 150,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 160,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 170,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 180,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 190,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 200,
+        "t_reroute": 210
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 80,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 90,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 100,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 110,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 120,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 130,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 140,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 150,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 160,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 170,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 180,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 190,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 200,
+        "t_reroute": 220
+      },
+      {
+        "t_help": 210,
+        "t_reroute": 220
+      }
+    ]
+  },
+  "analytical_120_160": {
+    "schedule_count": 70,
+    "permitted_reroute_epochs": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80
+    ],
+    "schedules": [
+      {
+        "t_help": null,
+        "t_reroute": null
+      },
+      {
+        "t_help": 0,
+        "t_reroute": null
+      },
+      {
+        "t_help": 10,
+        "t_reroute": null
+      },
+      {
+        "t_help": 20,
+        "t_reroute": null
+      },
+      {
+        "t_help": 30,
+        "t_reroute": null
+      },
+      {
+        "t_help": 40,
+        "t_reroute": null
+      },
+      {
+        "t_help": 50,
+        "t_reroute": null
+      },
+      {
+        "t_help": 60,
+        "t_reroute": null
+      },
+      {
+        "t_help": 70,
+        "t_reroute": null
+      },
+      {
+        "t_help": 80,
+        "t_reroute": null
+      },
+      {
+        "t_help": 90,
+        "t_reroute": null
+      },
+      {
+        "t_help": 100,
+        "t_reroute": null
+      },
+      {
+        "t_help": 110,
+        "t_reroute": null
+      },
+      {
+        "t_help": 120,
+        "t_reroute": null
+      },
+      {
+        "t_help": 130,
+        "t_reroute": null
+      },
+      {
+        "t_help": 140,
+        "t_reroute": null
+      },
+      {
+        "t_help": 150,
+        "t_reroute": null
+      },
+      {
+        "t_help": 160,
+        "t_reroute": null
+      },
+      {
+        "t_help": 170,
+        "t_reroute": null
+      },
+      {
+        "t_help": 180,
+        "t_reroute": null
+      },
+      {
+        "t_help": 190,
+        "t_reroute": null
+      },
+      {
+        "t_help": 200,
+        "t_reroute": null
+      },
+      {
+        "t_help": 210,
+        "t_reroute": null
+      },
+      {
+        "t_help": 220,
+        "t_reroute": null
+      },
+      {
+        "t_help": 230,
+        "t_reroute": null
+      },
+      {
+        "t_help": null,
+        "t_reroute": 0
+      },
+      {
+        "t_help": null,
+        "t_reroute": 10
+      },
+      {
+        "t_help": null,
+        "t_reroute": 20
+      },
+      {
+        "t_help": null,
+        "t_reroute": 30
+      },
+      {
+        "t_help": null,
+        "t_reroute": 40
+      },
+      {
+        "t_help": null,
+        "t_reroute": 50
+      },
+      {
+        "t_help": null,
+        "t_reroute": 60
+      },
+      {
+        "t_help": null,
+        "t_reroute": 70
+      },
+      {
+        "t_help": null,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 10
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 20
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 20
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 30
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 30
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 30
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 40
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 40
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 40
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 40
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 50
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 50
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 50
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 50
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 50
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 60
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 60
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 60
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 60
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 60
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 60
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 70
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 10,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 20,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 30,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 40,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 50,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 60,
+        "t_reroute": 80
+      },
+      {
+        "t_help": 70,
+        "t_reroute": 80
+      }
+    ]
+  },
+  "analytical_180_230": {
+    "schedule_count": 28,
+    "permitted_reroute_epochs": [
+      0,
+      10
+    ],
+    "schedules": [
+      {
+        "t_help": null,
+        "t_reroute": null
+      },
+      {
+        "t_help": 0,
+        "t_reroute": null
+      },
+      {
+        "t_help": 10,
+        "t_reroute": null
+      },
+      {
+        "t_help": 20,
+        "t_reroute": null
+      },
+      {
+        "t_help": 30,
+        "t_reroute": null
+      },
+      {
+        "t_help": 40,
+        "t_reroute": null
+      },
+      {
+        "t_help": 50,
+        "t_reroute": null
+      },
+      {
+        "t_help": 60,
+        "t_reroute": null
+      },
+      {
+        "t_help": 70,
+        "t_reroute": null
+      },
+      {
+        "t_help": 80,
+        "t_reroute": null
+      },
+      {
+        "t_help": 90,
+        "t_reroute": null
+      },
+      {
+        "t_help": 100,
+        "t_reroute": null
+      },
+      {
+        "t_help": 110,
+        "t_reroute": null
+      },
+      {
+        "t_help": 120,
+        "t_reroute": null
+      },
+      {
+        "t_help": 130,
+        "t_reroute": null
+      },
+      {
+        "t_help": 140,
+        "t_reroute": null
+      },
+      {
+        "t_help": 150,
+        "t_reroute": null
+      },
+      {
+        "t_help": 160,
+        "t_reroute": null
+      },
+      {
+        "t_help": 170,
+        "t_reroute": null
+      },
+      {
+        "t_help": 180,
+        "t_reroute": null
+      },
+      {
+        "t_help": 190,
+        "t_reroute": null
+      },
+      {
+        "t_help": 200,
+        "t_reroute": null
+      },
+      {
+        "t_help": 210,
+        "t_reroute": null
+      },
+      {
+        "t_help": 220,
+        "t_reroute": null
+      },
+      {
+        "t_help": 230,
+        "t_reroute": null
+      },
+      {
+        "t_help": null,
+        "t_reroute": 0
+      },
+      {
+        "t_help": null,
+        "t_reroute": 10
+      },
+      {
+        "t_help": 0,
+        "t_reroute": 10
+      }
+    ]
+  }
+}

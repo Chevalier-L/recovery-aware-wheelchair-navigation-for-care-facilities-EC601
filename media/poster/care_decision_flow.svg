@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="835.2pt" height="748.8pt" viewBox="0 0 835.2 748.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>CARE decision flow</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>CARE decision flow</dc:title>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 748.8 
+L 835.2 748.8 
+L 835.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 249.168 257.181308 
+Q 262.044 257.181308 273.410654 257.181308 
+" clip-path="url(#pfe0322b922)" style="fill: none; stroke: #576a75; stroke-width: 1.35; stroke-linecap: round"/>
+    <path d="M 267.810654 254.381308 
+L 273.410654 257.181308 
+L 267.810654 259.981308 
+z
+" clip-path="url(#pfe0322b922)" style="fill: #576a75; stroke: #576a75; stroke-width: 1.35; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 468.408 257.181308 
+Q 481.284 257.181308 492.650654 257.181308 
+" clip-path="url(#pfe0322b922)" style="fill: none; stroke: #576a75; stroke-width: 1.35; stroke-linecap: round"/>
+    <path d="M 487.050654 254.381308 
+L 492.650654 257.181308 
+L 487.050654 259.981308 
+z
+" clip-path="url(#pfe0322b922)" style="fill: #576a75; stroke: #576a75; stroke-width: 1.35; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 647.976 284.124112 
+L 647.976 303.019065 
+" clip-path="url(#pfe0322b922)" style="fill: none; stroke: #576a75; stroke-width: 1.35; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 647.976 303.019065 
+L 417.6 303.019065 
+" clip-path="url(#pfe0322b922)" style="fill: none; stroke: #576a75; stroke-width: 1.35; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 417.6 303.019065 
+Q 417.6 310.717009 417.6 316.905607 
+" clip-path="url(#pfe0322b922)" style="fill: none; stroke: #576a75; stroke-width: 1.35; stroke-linecap: round"/>
+    <path d="M 420.4 311.305607 
+L 417.6 316.905607 
+L 414.8 311.305607 
+z
+" clip-path="url(#pfe0322b922)" style="fill: #576a75; stroke: #576a75; stroke-width: 1.35; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 417.6 381.398131 
+L 417.6 396.094206 
+" clip-path="url(#pfe0322b922)" style="fill: none; stroke: #576a75; stroke-width: 1.35; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 223.416 396.094206 
+L 611.784 396.094206 
+" clip-path="url(#pfe0322b922)" style="fill: none; stroke: #576a75; stroke-width: 1.35; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 223.416 396.094206 
+Q 223.416 411.490093 223.416 425.376635 
+" clip-path="url(#pfe0322b922)" style="fill: none; stroke: #576a75; stroke-width: 1.35; stroke-linecap: round"/>
+    <path d="M 226.216 419.776635 
+L 223.416 425.376635 
+L 220.616 419.776635 
+z
+" clip-path="url(#pfe0322b922)" style="fill: #576a75; stroke: #576a75; stroke-width: 1.35; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 611.784 396.094206 
+Q 611.784 411.490093 611.784 425.376635 
+" clip-path="url(#pfe0322b922)" style="fill: none; stroke: #576a75; stroke-width: 1.35; stroke-linecap: round"/>
+    <path d="M 614.584 419.776635 
+L 611.784 425.376635 
+L 608.984 419.776635 
+z
+" clip-path="url(#pfe0322b922)" style="fill: #576a75; stroke: #576a75; stroke-width: 1.35; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 223.416 645.227664 
+Q 223.416 653.625421 223.416 660.513832 
+" clip-path="url(#pfe0322b922)" style="fill: none; stroke: #576a75; stroke-width: 1.35; stroke-linecap: round"/>
+    <path d="M 226.216 654.913832 
+L 223.416 660.513832 
+L 220.616 654.913832 
+z
+" clip-path="url(#pfe0322b922)" style="fill: #576a75; stroke: #576a75; stroke-width: 1.35; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 611.784 645.227664 
+Q 611.784 653.625421 611.784 660.513832 
+" clip-path="url(#pfe0322b922)" style="fill: none; stroke: #576a75; stroke-width: 1.35; stroke-linecap: round"/>
+    <path d="M 614.584 654.913832 
+L 611.784 660.513832 
+L 608.984 654.913832 
+z
+" clip-path="url(#pfe0322b922)" style="fill: #576a75; stroke: #576a75; stroke-width: 1.35; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 42.456 186.850093 
+L 792.744 186.850093 
+Q 801.792 186.850093 801.792 177.752523 
+L 801.792 86.077009 
+Q 801.792 76.979439 792.744 76.979439 
+L 42.456 76.979439 
+Q 33.408 76.979439 33.408 86.077009 
+L 33.408 177.752523 
+Q 33.408 186.850093 42.456 186.850093 
+z
+" clip-path="url(#pfe0322b922)" style="fill: #f1f5f8; stroke: #aabdc9; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 42.456 284.124112 
+L 240.12 284.124112 
+Q 249.168 284.124112 249.168 275.026542 
+L 249.168 239.336075 
+Q 249.168 230.238505 240.12 230.238505 
+L 42.456 230.238505 
+Q 33.408 230.238505 33.408 239.336075 
+L 33.408 275.026542 
+Q 33.408 284.124112 42.456 284.124112 
+z
+" clip-path="url(#pfe0322b922)" style="fill: #f4f7f8; stroke: #cbd6db; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 283.968 284.124112 
+L 459.36 284.124112 
+Q 468.408 284.124112 468.408 275.026542 
+L 468.408 239.336075 
+Q 468.408 230.238505 459.36 230.238505 
+L 283.968 230.238505 
+Q 274.92 230.238505 274.92 239.336075 
+L 274.92 275.026542 
+Q 274.92 284.124112 283.968 284.124112 
+z
+" clip-path="url(#pfe0322b922)" style="fill: #f4f7f8; stroke: #cbd6db; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 503.208 284.124112 
+L 792.744 284.124112 
+Q 801.792 284.124112 801.792 275.026542 
+L 801.792 239.336075 
+Q 801.792 230.238505 792.744 230.238505 
+L 503.208 230.238505 
+Q 494.16 230.238505 494.16 239.336075 
+L 494.16 275.026542 
+Q 494.16 284.124112 503.208 284.124112 
+z
+" clip-path="url(#pfe0322b922)" style="fill: #f4f7f8; stroke: #cbd6db; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 111.36 381.398131 
+L 723.84 381.398131 
+Q 732.888 381.398131 732.888 372.300561 
+L 732.888 327.512523 
+Q 732.888 318.414953 723.84 318.414953 
+L 111.36 318.414953 
+Q 102.312 318.414953 102.312 327.512523 
+L 102.312 372.300561 
+Q 102.312 381.398131 111.36 381.398131 
+z
+" clip-path="url(#pfe0322b922)" style="fill: #e8f5f2; stroke: #86b7b0; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 42.456 645.227664 
+L 404.376 645.227664 
+Q 413.424 645.227664 413.424 636.130093 
+L 413.424 435.983551 
+Q 413.424 426.885981 404.376 426.885981 
+L 42.456 426.885981 
+Q 33.408 426.885981 33.408 435.983551 
+L 33.408 636.130093 
+Q 33.408 645.227664 42.456 645.227664 
+z
+" clip-path="url(#pfe0322b922)" style="fill: #ffffff; stroke: #86b7b0; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 430.824 645.227664 
+L 792.744 645.227664 
+Q 801.792 645.227664 801.792 636.130093 
+L 801.792 435.983551 
+Q 801.792 426.885981 792.744 426.885981 
+L 430.824 426.885981 
+Q 421.776 426.885981 421.776 435.983551 
+L 421.776 636.130093 
+Q 421.776 645.227664 430.824 645.227664 
+z
+" clip-path="url(#pfe0322b922)" style="fill: #ffffff; stroke: #d8ac93; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 42.456 717.308411 
+L 792.744 717.308411 
+Q 801.792 717.308411 801.792 708.210841 
+L 801.792 671.120748 
+Q 801.792 662.023178 792.744 662.023178 
+L 42.456 662.023178 
+Q 33.408 662.023178 33.408 671.120748 
+L 33.408 708.210841 
+Q 33.408 717.308411 42.456 717.308411 
+z
+" clip-path="url(#pfe0322b922)" style="fill: #f4f7f8; stroke: #cbd6db; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 50.808 156.058318 
+L 784.392 156.058318 
+" clip-path="url(#pfe0322b922)" style="fill: none; stroke: #e6ecef; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 50.808 535.357009 
+L 395.328 535.357009 
+" clip-path="url(#pfe0322b922)" style="fill: none; stroke: #e6ecef; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 50.808 603.238879 
+L 395.328 603.238879 
+" clip-path="url(#pfe0322b922)" style="fill: none; stroke: #e6ecef; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 439.176 554.951776 
+L 784.392 554.951776 
+" clip-path="url(#pfe0322b922)" style="fill: none; stroke: #e6ecef; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 27px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172a34" x="34.104" y="38.758274" transform="rotate(-0 34.104 38.758274)">CARE decision flow</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #485d68" x="34.8" y="60.97186" transform="rotate(-0 34.8 60.97186)">Category-Aware Recovery with Escalation</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #315e86" x="50.808" y="99.799111" transform="rotate(-0 50.808 99.799111)">Offline Modeling &amp; Evaluation</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172a34" x="50.808" y="128.666933" transform="rotate(-0 50.808 128.666933)">Category survival functions</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #485d68" x="50.808" y="146.414213" transform="rotate(-0 50.808 146.414213)">Chance of remaining blocked over time</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172a34" x="304.848" y="128.666933" transform="rotate(-0 304.848 128.666933)">Caregiver response</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #485d68" x="304.848" y="146.414213" transform="rotate(-0 304.848 146.414213)">Response time and success probability</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172a34" x="558.192" y="128.666933" transform="rotate(-0 558.192 128.666933)">Observation uncertainty</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #485d68" x="558.192" y="146.414213" transform="rotate(-0 558.192 146.414213)">Label errors and missing reports</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 11.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #315e86" x="50.808" y="174.710268" transform="rotate(-0 50.808 174.710268)">Exact expected outcomes</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #485d68" x="254.736" y="174.544706" transform="rotate(-0 254.736 174.544706)">Delay  ·  requests  ·  unresolved probability  ·  observations</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #006057" x="34.104" y="216.981551" transform="rotate(-0 34.104 216.981551)">Online CARE</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #485d68" x="172.608" y="214.505301" transform="rotate(-0 172.608 214.505301)">Fixed rules use the label, route facts, and deadline</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; fill: #172a34" transform="translate(101.410266 253.844277)">Accessible</text>
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; fill: #172a34" transform="translate(85.100578 269.22373)">route planning</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #172a34" x="371.664" y="260.85373" transform="rotate(-0 371.664 260.85373)">Blockage detected</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 13.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #172a34" x="647.976" y="253.429332" transform="rotate(-0 647.976 253.429332)">Modeled Observation Label</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 11.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #485d68" x="647.976" y="270.474286" transform="rotate(-0 647.976 270.474286)">Short / Medium / Long / Unknown</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #006057" x="417.6" y="345.374346" transform="rotate(-0 417.6 345.374346)">Feasible detour?</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #172a34" x="417.6" y="366.376272" transform="rotate(-0 417.6 366.376272)">Accessible alternative avoids the blockage, adds ≤60 s, and can arrive by H if taken now.</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #006057" x="234.552" y="418.92019" transform="rotate(-0 234.552 418.92019)">YES</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9a4925" x="622.92" y="418.92019" transform="rotate(-0 622.92 418.92019)">NO</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #006057" x="50.808" y="453.704124" transform="rotate(-0 50.808 453.704124)">REROUTE</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 12.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172a34" x="50.808" y="479.907803" transform="rotate(-0 50.808 479.907803)">Short with &gt;10 s extra detour</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #172a34" transform="translate(50.808 503.086235)">WAIT, then REROUTE at the latest of</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #172a34" transform="translate(50.808 517.415923)">0, 10, or 20 s that allows arrival by H.</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 11.9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172a34" x="50.808" y="566.586705" transform="rotate(-0 50.808 566.586705)">Medium, Long, or Short with ≤10 s extra</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172a34" x="50.808" y="589.411551" transform="rotate(-0 50.808 589.411551)">REROUTE now</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 11.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #485d68" x="50.808" y="625.979332" transform="rotate(-0 50.808 625.979332)">Unknown → Fixed Recovery → REROUTE now</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9a4925" x="439.176" y="452.650374" transform="rotate(-0 439.176 452.650374)">REQUEST or WAIT</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172a34" x="439.176" y="478.573475" transform="rotate(-0 439.176 478.573475)">Short 20 s     Medium 90 s     Long 0 s</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 11.9px; font-family: 'DejaVu Sans'; fill: #172a34" transform="translate(439.176 506.769208)">At the timer, REQUEST once if the original</text>
+    <text style="font-size: 11.9px; font-family: 'DejaVu Sans'; fill: #172a34" transform="translate(439.176 521.525208)">route can still finish by H. Otherwise WAIT.</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 12.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172a34" x="439.176" y="582.091405" transform="rotate(-0 439.176 582.091405)">Unknown → Fixed Recovery</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 11.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #485d68" x="439.176" y="612.433727" transform="rotate(-0 439.176 612.433727)">REQUEST at 20 s while blocked and before H.</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #172a34" x="417.6" y="682.246285" transform="rotate(-0 417.6 682.246285)">Act at the timer only if still blocked.</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 11.3px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #485d68" x="417.6" y="704.330804" transform="rotate(-0 417.6 704.330804)">Clearance or successful assistance resumes the original route. Trips unfinished at H are unresolved.</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #485d68" x="34.8" y="737.701082" transform="rotate(-0 34.8 737.701082)">H denotes the deadline. All timers start at blockage onset.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfe0322b922">
+   <rect x="0" y="0" width="835.2" height="748.8"/>
+  </clipPath>
+ </defs>
+</svg>

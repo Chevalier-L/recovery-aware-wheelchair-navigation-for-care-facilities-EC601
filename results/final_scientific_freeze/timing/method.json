@@ -1,0 +1,12 @@
+{
+  "python": "3.14.4",
+  "machine": "x86_64",
+  "operating_system": "Linux",
+  "clock": "perf_counter_ns",
+  "clock_resolution_s": 1e-09,
+  "label": "Short-like",
+  "label_accuracy": 0.7,
+  "warmup_per_pair": 5,
+  "trials_per_pair": 31,
+  "scope": "In-process selector. Bayesian measurement includes posterior and uncached schedule optimization. Route search, sensing, I/O, ROS and execution excluded. Timing values vary by host and load."
+}

@@ -103,13 +103,13 @@ def build_map(nodes_path: str | Path, observations_path: str | Path, *,
         edge[attribute] = parse_value(attribute, row["value"], kind)
         if not row["data_source"] or not row["confidence"]:
             raise ValueError("Source and confidence are required; use unknown explicitly")
-        if dataset_type == "real_observations" and row["data_source"].lower() in {"synthetic", "synthetic_scenario"}:
-            raise ValueError("Synthetic observations cannot be imported as real_observations")
+        if dataset_type == "real_observations" and row["data_source"].lower() in {
+            "synthetic", "synthetic_scenario", "external_simulation",
+        }:
+            raise ValueError(f"Synthetic observations cannot be imported as real_observations: {row['data_source']}")
         for field in ("collected_at", "verified_at"):
             if row[field] and date.fromisoformat(row[field]).isoformat() != row[field]:
                 raise ValueError(f"{field}: use YYYY-MM-DD")
-        if row["collected_at"] and row["verified_at"] and row["verified_at"] < row["collected_at"]:
-            raise ValueError("verified_at cannot precede collected_at")
         edge["attribute_provenance"][attribute] = {
             "source": row["data_source"], "confidence": row["confidence"],
             "collected_at": row["collected_at"] or None,

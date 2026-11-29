@@ -1,0 +1,10 @@
+scenario_id,policy,waiting_threshold_s,reroute_acceptance_threshold_s,t_help_s,t_reroute_s,episode_count,mean_assistance_requests,mean_resident_delay_s,selection_objective,unresolved_count,unresolved_episode_rate
+acceptable_reroute,B-tuned,20,,,,20,0.5,49.55,76.55,1,0.05
+acceptable_reroute,C-tuned,0,40,,,20,0.0,32.0,32.0,0,0.0
+acceptable_reroute,D-lite,,,,10,20,0.0,30.05,30.05,0,0.0
+no_alternative,B-tuned,20,,,,20,0.3,26.65,35.65,0,0.0
+no_alternative,C-tuned,20,0,,,20,0.3,26.65,35.65,0,0.0
+no_alternative,D-lite,,,20,,20,0.3,26.65,35.65,0,0.0
+over_limit_reroute,B-tuned,0,,,,20,1.0,54.88129405171479,96.88129405171479,1,0.05
+over_limit_reroute,C-tuned,0,0,,,20,1.0,54.88129405171479,96.88129405171479,1,0.05
+over_limit_reroute,D-lite,,,0,,20,1.0,54.88129405171479,96.88129405171479,1,0.05

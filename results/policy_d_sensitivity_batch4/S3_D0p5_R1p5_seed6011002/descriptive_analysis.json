@@ -1,0 +1,849 @@
+{
+  "analysis_s": 0.010615680999990218,
+  "condition_id": "S3_D0p5_R1p5",
+  "d_fallback_episodes": 0,
+  "d_fallback_events": 0,
+  "dataset_fingerprint": "b67b8f647bf2764d771fa1744a0975c5cb1f9bb07763e23077be6fce04b523ec",
+  "fallback_decision_changes": 0,
+  "frozen_sha256": "43c4f1f59bf6bbbaa6204153b42babd1e848e111bcd74762ecbb1ad39794cd36",
+  "independent_primary_reference": [
+    {
+      "comparison_type": "Independent datasets: descriptive mean-gap comparison only",
+      "primary_delta_J": -6.64,
+      "primary_delta_delay_s": -6.64,
+      "primary_delta_requests": 0.0,
+      "primary_delta_unresolved_rate": 0.0,
+      "primary_seed": 6010820,
+      "scenario_id": "acceptable_reroute",
+      "sensitivity_delta_J": 4.44,
+      "sensitivity_delta_delay_s": 4.44,
+      "sensitivity_delta_requests": 0.0,
+      "sensitivity_delta_unresolved_rate": 0.0,
+      "sensitivity_seed": 6011002
+    },
+    {
+      "comparison_type": "Independent datasets: descriptive mean-gap comparison only",
+      "primary_delta_J": -9.02,
+      "primary_delta_delay_s": 5.38,
+      "primary_delta_requests": -0.48,
+      "primary_delta_unresolved_rate": 0.0,
+      "primary_seed": 6010820,
+      "scenario_id": "over_limit_reroute",
+      "sensitivity_delta_J": -5.6,
+      "sensitivity_delta_delay_s": 4.0,
+      "sensitivity_delta_requests": -0.32,
+      "sensitivity_delta_unresolved_rate": 0.0,
+      "sensitivity_seed": 6011002
+    },
+    {
+      "comparison_type": "Independent datasets: descriptive mean-gap comparison only",
+      "primary_delta_J": 0.0,
+      "primary_delta_delay_s": 0.0,
+      "primary_delta_requests": 0.0,
+      "primary_delta_unresolved_rate": 0.0,
+      "primary_seed": 6010820,
+      "scenario_id": "no_alternative",
+      "sensitivity_delta_J": 0.0,
+      "sensitivity_delta_delay_s": 0.0,
+      "sensitivity_delta_requests": 0.0,
+      "sensitivity_delta_unresolved_rate": 0.0,
+      "sensitivity_seed": 6011002
+    },
+    {
+      "comparison_type": "Independent datasets: descriptive mean-gap comparison only",
+      "primary_delta_J": -5.22,
+      "primary_delta_delay_s": -0.42,
+      "primary_delta_requests": -0.16,
+      "primary_delta_unresolved_rate": 0.0,
+      "primary_seed": 6010820,
+      "scenario_id": "overall",
+      "sensitivity_delta_J": -0.3866666666666667,
+      "sensitivity_delta_delay_s": 2.8133333333333335,
+      "sensitivity_delta_requests": -0.10666666666666667,
+      "sensitivity_delta_unresolved_rate": 0.0,
+      "sensitivity_seed": 6011002
+    }
+  ],
+  "limits": [
+    "No cross-dataset episode pairing.",
+    "No uncertainty analysis in Batch 3.",
+    "Fallback detects impossible states or invalid probabilities, not arbitrary distribution shift.",
+    "Synthetic results do not validate real-world robustness or safety."
+  ],
+  "overall_descriptive_changes_from_primary": [
+    {
+      "change_J": -3.4666666666666757,
+      "change_delay_s": -3.4666666666666686,
+      "change_requests": 0.0,
+      "change_unresolved_rate": 0.0,
+      "comparison_type": "Independent descriptive means, not episode-paired",
+      "policy": "A"
+    },
+    {
+      "change_J": -13.586666666666666,
+      "change_delay_s": -8.986666666666665,
+      "change_requests": -0.09999999999999998,
+      "change_unresolved_rate": -0.006666666666666667,
+      "comparison_type": "Independent descriptive means, not episode-paired",
+      "policy": "B"
+    },
+    {
+      "change_J": -2.846666666666664,
+      "change_delay_s": -2.846666666666664,
+      "change_requests": 0.0,
+      "change_unresolved_rate": 0.0,
+      "comparison_type": "Independent descriptive means, not episode-paired",
+      "policy": "C"
+    },
+    {
+      "change_J": -2.846666666666664,
+      "change_delay_s": -2.846666666666664,
+      "change_requests": 0.0,
+      "change_unresolved_rate": 0.0,
+      "comparison_type": "Independent descriptive means, not episode-paired",
+      "policy": "C-feasible"
+    },
+    {
+      "change_J": -11.42666666666667,
+      "change_delay_s": -6.426666666666669,
+      "change_requests": -0.11333333333333329,
+      "change_unresolved_rate": -0.006666666666666667,
+      "comparison_type": "Independent descriptive means, not episode-paired",
+      "policy": "B-tuned"
+    },
+    {
+      "change_J": -2.5933333333333337,
+      "change_delay_s": -1.393333333333338,
+      "change_requests": -0.040000000000000036,
+      "change_unresolved_rate": 0.0,
+      "comparison_type": "Independent descriptive means, not episode-paired",
+      "policy": "C-tuned"
+    },
+    {
+      "change_J": -6.286666666666662,
+      "change_delay_s": -5.086666666666666,
+      "change_requests": -0.040000000000000036,
+      "change_unresolved_rate": 0.0,
+      "comparison_type": "Independent descriptive means, not episode-paired",
+      "policy": "D-lite"
+    },
+    {
+      "change_J": -1.453333333333326,
+      "change_delay_s": -1.8533333333333317,
+      "change_requests": 0.013333333333333308,
+      "change_unresolved_rate": 0.0,
+      "comparison_type": "Independent descriptive means, not episode-paired",
+      "policy": "D"
+    }
+  ],
+  "overall_equal_scenario_weight": [
+    {
+      "condition_id": "S3_D0p5_R1p5",
+      "episode_count": 75,
+      "mean_assistance_requests": 1.0,
+      "mean_resident_delay_s": 32.48,
+      "objective_J": 62.48,
+      "policy": "A",
+      "seed": 6011002,
+      "unresolved_count": 0,
+      "unresolved_episode_rate": 0.0
+    },
+    {
+      "condition_id": "S3_D0p5_R1p5",
+      "episode_count": 75,
+      "mean_assistance_requests": 0.5333333333333333,
+      "mean_resident_delay_s": 37.50666666666667,
+      "objective_J": 53.50666666666667,
+      "policy": "B",
+      "seed": 6011002,
+      "unresolved_count": 0,
+      "unresolved_episode_rate": 0.0
+    },
+    {
+      "condition_id": "S3_D0p5_R1p5",
+      "episode_count": 75,
+      "mean_assistance_requests": 0.4000000000000001,
+      "mean_resident_delay_s": 36.22666666666667,
+      "objective_J": 48.22666666666667,
+      "policy": "C",
+      "seed": 6011002,
+      "unresolved_count": 0,
+      "unresolved_episode_rate": 0.0
+    },
+    {
+      "condition_id": "S3_D0p5_R1p5",
+      "episode_count": 75,
+      "mean_assistance_requests": 0.4000000000000001,
+      "mean_resident_delay_s": 36.22666666666667,
+      "objective_J": 48.22666666666667,
+      "policy": "C-feasible",
+      "seed": 6011002,
+      "unresolved_count": 0,
+      "unresolved_episode_rate": 0.0
+    },
+    {
+      "condition_id": "S3_D0p5_R1p5",
+      "episode_count": 75,
+      "mean_assistance_requests": 0.68,
+      "mean_resident_delay_s": 35.026666666666664,
+      "objective_J": 55.42666666666667,
+      "policy": "B-tuned",
+      "seed": 6011002,
+      "unresolved_count": 0,
+      "unresolved_episode_rate": 0.0
+    },
+    {
+      "condition_id": "S3_D0p5_R1p5",
+      "episode_count": 75,
+      "mean_assistance_requests": 0.52,
+      "mean_resident_delay_s": 34.01333333333333,
+      "objective_J": 49.61333333333334,
+      "policy": "C-tuned",
+      "seed": 6011002,
+      "unresolved_count": 0,
+      "unresolved_episode_rate": 0.0
+    },
+    {
+      "condition_id": "S3_D0p5_R1p5",
+      "episode_count": 75,
+      "mean_assistance_requests": 0.52,
+      "mean_resident_delay_s": 32.53333333333333,
+      "objective_J": 48.13333333333333,
+      "policy": "D-lite",
+      "seed": 6011002,
+      "unresolved_count": 0,
+      "unresolved_episode_rate": 0.0
+    },
+    {
+      "condition_id": "S3_D0p5_R1p5",
+      "episode_count": 75,
+      "mean_assistance_requests": 0.4133333333333334,
+      "mean_resident_delay_s": 35.346666666666664,
+      "objective_J": 47.74666666666667,
+      "policy": "D",
+      "seed": 6011002,
+      "unresolved_count": 0,
+      "unresolved_episode_rate": 0.0
+    }
+  ],
+  "paired_primary": [
+    {
+      "baseline": "D-lite",
+      "baseline_lower_delay": 10,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 15,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": 4.44,
+      "delta_delay_s": 4.44,
+      "delta_requests": 0.0,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 0,
+      "scenario_id": "acceptable_reroute",
+      "seed": 6011002
+    },
+    {
+      "baseline": "D-lite",
+      "baseline_lower_delay": 6,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 0,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -5.6,
+      "delta_delay_s": 4.0,
+      "delta_requests": -0.32,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 19,
+      "scenario_id": "over_limit_reroute",
+      "seed": 6011002
+    },
+    {
+      "baseline": "D-lite",
+      "baseline_lower_delay": 0,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 0,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": 0.0,
+      "delta_delay_s": 0.0,
+      "delta_requests": 0.0,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 25,
+      "scenario_id": "no_alternative",
+      "seed": 6011002
+    },
+    {
+      "baseline": "D-lite",
+      "baseline_lower_delay": 16,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 15,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -0.3866666666666667,
+      "delta_delay_s": 2.8133333333333335,
+      "delta_requests": -0.10666666666666667,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 75,
+      "exact_delay_ties": 44,
+      "scenario_id": "overall",
+      "seed": 6011002
+    }
+  ],
+  "paired_secondary": [
+    {
+      "baseline": "B-tuned",
+      "baseline_lower_delay": 15,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 10,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -17.439999999999998,
+      "delta_delay_s": -3.04,
+      "delta_requests": -0.48,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 0,
+      "scenario_id": "acceptable_reroute",
+      "seed": 6011002
+    },
+    {
+      "baseline": "C-tuned",
+      "baseline_lower_delay": 0,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 0,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": 0.0,
+      "delta_delay_s": 0.0,
+      "delta_requests": 0.0,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 25,
+      "scenario_id": "acceptable_reroute",
+      "seed": 6011002
+    },
+    {
+      "baseline": "C-feasible",
+      "baseline_lower_delay": 0,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 0,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": 0.0,
+      "delta_delay_s": 0.0,
+      "delta_requests": 0.0,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 25,
+      "scenario_id": "acceptable_reroute",
+      "seed": 6011002
+    },
+    {
+      "baseline": "A",
+      "baseline_lower_delay": 16,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 9,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -30.8,
+      "delta_delay_s": -0.8,
+      "delta_requests": -1.0,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 0,
+      "scenario_id": "acceptable_reroute",
+      "seed": 6011002
+    },
+    {
+      "baseline": "B",
+      "baseline_lower_delay": 15,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 10,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -15.84,
+      "delta_delay_s": -3.84,
+      "delta_requests": -0.4,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 0,
+      "scenario_id": "acceptable_reroute",
+      "seed": 6011002
+    },
+    {
+      "baseline": "C",
+      "baseline_lower_delay": 0,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 0,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": 0.0,
+      "delta_delay_s": 0.0,
+      "delta_requests": 0.0,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 25,
+      "scenario_id": "acceptable_reroute",
+      "seed": 6011002
+    },
+    {
+      "baseline": "B-tuned",
+      "baseline_lower_delay": 6,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 0,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -5.6,
+      "delta_delay_s": 4.0,
+      "delta_requests": -0.32,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 19,
+      "scenario_id": "over_limit_reroute",
+      "seed": 6011002
+    },
+    {
+      "baseline": "C-tuned",
+      "baseline_lower_delay": 6,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 0,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -5.6,
+      "delta_delay_s": 4.0,
+      "delta_requests": -0.32,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 19,
+      "scenario_id": "over_limit_reroute",
+      "seed": 6011002
+    },
+    {
+      "baseline": "C-feasible",
+      "baseline_lower_delay": 0,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 2,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -0.8,
+      "delta_delay_s": -0.8,
+      "delta_requests": 0.0,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 23,
+      "scenario_id": "over_limit_reroute",
+      "seed": 6011002
+    },
+    {
+      "baseline": "A",
+      "baseline_lower_delay": 6,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 0,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -5.6,
+      "delta_delay_s": 4.0,
+      "delta_requests": -0.32,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 19,
+      "scenario_id": "over_limit_reroute",
+      "seed": 6011002
+    },
+    {
+      "baseline": "B",
+      "baseline_lower_delay": 0,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 2,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -0.8,
+      "delta_delay_s": -0.8,
+      "delta_requests": 0.0,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 23,
+      "scenario_id": "over_limit_reroute",
+      "seed": 6011002
+    },
+    {
+      "baseline": "C",
+      "baseline_lower_delay": 0,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 2,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -0.8,
+      "delta_delay_s": -0.8,
+      "delta_requests": 0.0,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 23,
+      "scenario_id": "over_limit_reroute",
+      "seed": 6011002
+    },
+    {
+      "baseline": "B-tuned",
+      "baseline_lower_delay": 0,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 0,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": 0.0,
+      "delta_delay_s": 0.0,
+      "delta_requests": 0.0,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 25,
+      "scenario_id": "no_alternative",
+      "seed": 6011002
+    },
+    {
+      "baseline": "C-tuned",
+      "baseline_lower_delay": 0,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 0,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": 0.0,
+      "delta_delay_s": 0.0,
+      "delta_requests": 0.0,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 25,
+      "scenario_id": "no_alternative",
+      "seed": 6011002
+    },
+    {
+      "baseline": "C-feasible",
+      "baseline_lower_delay": 0,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 5,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -0.6400000000000001,
+      "delta_delay_s": -1.84,
+      "delta_requests": 0.04,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 20,
+      "scenario_id": "no_alternative",
+      "seed": 6011002
+    },
+    {
+      "baseline": "A",
+      "baseline_lower_delay": 8,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 0,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -7.799999999999999,
+      "delta_delay_s": 5.4,
+      "delta_requests": -0.44,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 17,
+      "scenario_id": "no_alternative",
+      "seed": 6011002
+    },
+    {
+      "baseline": "B",
+      "baseline_lower_delay": 0,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 5,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -0.6400000000000001,
+      "delta_delay_s": -1.84,
+      "delta_requests": 0.04,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 20,
+      "scenario_id": "no_alternative",
+      "seed": 6011002
+    },
+    {
+      "baseline": "C",
+      "baseline_lower_delay": 0,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 5,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -0.6400000000000001,
+      "delta_delay_s": -1.84,
+      "delta_requests": 0.04,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 25,
+      "exact_delay_ties": 20,
+      "scenario_id": "no_alternative",
+      "seed": 6011002
+    },
+    {
+      "baseline": "B-tuned",
+      "baseline_lower_delay": 21,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 10,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -7.68,
+      "delta_delay_s": 0.32,
+      "delta_requests": -0.26666666666666666,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 75,
+      "exact_delay_ties": 44,
+      "scenario_id": "overall",
+      "seed": 6011002
+    },
+    {
+      "baseline": "C-tuned",
+      "baseline_lower_delay": 6,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 0,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -1.866666666666667,
+      "delta_delay_s": 1.3333333333333333,
+      "delta_requests": -0.10666666666666667,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 75,
+      "exact_delay_ties": 69,
+      "scenario_id": "overall",
+      "seed": 6011002
+    },
+    {
+      "baseline": "C-feasible",
+      "baseline_lower_delay": 0,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 7,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -0.48,
+      "delta_delay_s": -0.88,
+      "delta_requests": 0.013333333333333334,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 75,
+      "exact_delay_ties": 68,
+      "scenario_id": "overall",
+      "seed": 6011002
+    },
+    {
+      "baseline": "A",
+      "baseline_lower_delay": 30,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 9,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -14.733333333333334,
+      "delta_delay_s": 2.8666666666666667,
+      "delta_requests": -0.5866666666666667,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 75,
+      "exact_delay_ties": 36,
+      "scenario_id": "overall",
+      "seed": 6011002
+    },
+    {
+      "baseline": "B",
+      "baseline_lower_delay": 15,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 17,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -5.76,
+      "delta_delay_s": -2.16,
+      "delta_requests": -0.12,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 75,
+      "exact_delay_ties": 43,
+      "scenario_id": "overall",
+      "seed": 6011002
+    },
+    {
+      "baseline": "C",
+      "baseline_lower_delay": 0,
+      "condition_id": "S3_D0p5_R1p5",
+      "d_completed_baseline_unresolved": 0,
+      "d_lower_delay": 7,
+      "d_unresolved_baseline_completed": 0,
+      "delta_J": -0.48,
+      "delta_delay_s": -0.88,
+      "delta_requests": 0.013333333333333334,
+      "delta_unresolved_rate": 0.0,
+      "episodes": 75,
+      "exact_delay_ties": 68,
+      "scenario_id": "overall",
+      "seed": 6011002
+    }
+  ],
+  "primary_comparison": "D minus frozen D-lite",
+  "schedules_and_actions": {
+    "acceptable_reroute": {
+      "D": [
+        {
+          "episodes": 25,
+          "schedule": {
+            "t_help": null,
+            "t_reroute": 0
+          }
+        }
+      ],
+      "D_lite_configured": {
+        "policy": "D-lite",
+        "t_help": null,
+        "t_reroute": 10
+      },
+      "D_lite_effective": [
+        {
+          "episodes": 25,
+          "schedule": {
+            "t_help": null,
+            "t_reroute": 10
+          }
+        }
+      ],
+      "d_action_frequencies": [
+        {
+          "episodes": 25,
+          "kind": "reroute_started",
+          "time": 0
+        }
+      ],
+      "d_fallback_episodes": 0,
+      "d_fallback_events": 0,
+      "fallback_decision_changes": 0,
+      "fallback_records": [],
+      "historical_and_feasible_c_identical": 25,
+      "identical_schedule_episodes": 0,
+      "matching_event_level_outcomes": 0
+    },
+    "no_alternative": {
+      "D": [
+        {
+          "episodes": 25,
+          "schedule": {
+            "t_help": 20,
+            "t_reroute": null
+          }
+        }
+      ],
+      "D_lite_configured": {
+        "policy": "D-lite",
+        "t_help": 20,
+        "t_reroute": null
+      },
+      "D_lite_effective": [
+        {
+          "episodes": 25,
+          "schedule": {
+            "t_help": 20,
+            "t_reroute": null
+          }
+        }
+      ],
+      "d_action_frequencies": [
+        {
+          "episodes": 14,
+          "kind": "assistance_request",
+          "time": 20
+        }
+      ],
+      "d_fallback_episodes": 0,
+      "d_fallback_events": 0,
+      "fallback_decision_changes": 0,
+      "fallback_records": [],
+      "historical_and_feasible_c_identical": 25,
+      "identical_schedule_episodes": 25,
+      "matching_event_level_outcomes": 25
+    },
+    "over_limit_reroute": {
+      "D": [
+        {
+          "episodes": 25,
+          "schedule": {
+            "t_help": 20,
+            "t_reroute": null
+          }
+        }
+      ],
+      "D_lite_configured": {
+        "policy": "D-lite",
+        "t_help": 0,
+        "t_reroute": null
+      },
+      "D_lite_effective": [
+        {
+          "episodes": 25,
+          "schedule": {
+            "t_help": 0,
+            "t_reroute": null
+          }
+        }
+      ],
+      "d_action_frequencies": [
+        {
+          "episodes": 17,
+          "kind": "assistance_request",
+          "time": 20
+        }
+      ],
+      "d_fallback_episodes": 0,
+      "d_fallback_events": 0,
+      "fallback_decision_changes": 0,
+      "fallback_records": [],
+      "historical_and_feasible_c_identical": 25,
+      "identical_schedule_episodes": 0,
+      "matching_event_level_outcomes": 0
+    }
+  },
+  "seed": 6011002,
+  "true_model": {
+    "natural_components": [
+      [
+        2.5,
+        7.5
+      ],
+      [
+        15.0,
+        45.0
+      ],
+      [
+        45.0,
+        135.0
+      ]
+    ],
+    "natural_weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "response_components": [
+      [
+        11.25,
+        33.75
+      ],
+      [
+        45.0,
+        135.0
+      ],
+      [
+        135.0,
+        405.0
+      ]
+    ],
+    "response_weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "success_probability": 0.9
+  },
+  "true_scaling_factors": {
+    "D_scale": 0.5,
+    "R_scale": 1.5,
+    "condition": "S3",
+    "seed": 6011002
+  }
+}

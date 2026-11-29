@@ -1,0 +1,187 @@
+case_id,policy,trial,elapsed_ns
+acceptable_reroute,Fixed Recovery,1,5540
+acceptable_reroute,Fixed Recovery,2,5711
+acceptable_reroute,Fixed Recovery,3,4108
+acceptable_reroute,Fixed Recovery,4,3687
+acceptable_reroute,Fixed Recovery,5,2965
+acceptable_reroute,Fixed Recovery,6,3016
+acceptable_reroute,Fixed Recovery,7,3406
+acceptable_reroute,Fixed Recovery,8,3066
+acceptable_reroute,Fixed Recovery,9,2976
+acceptable_reroute,Fixed Recovery,10,3116
+acceptable_reroute,Fixed Recovery,11,3026
+acceptable_reroute,Fixed Recovery,12,3166
+acceptable_reroute,Fixed Recovery,13,3206
+acceptable_reroute,Fixed Recovery,14,2916
+acceptable_reroute,Fixed Recovery,15,2936
+acceptable_reroute,Fixed Recovery,16,2996
+acceptable_reroute,Fixed Recovery,17,3166
+acceptable_reroute,Fixed Recovery,18,3096
+acceptable_reroute,Fixed Recovery,19,3055
+acceptable_reroute,Fixed Recovery,20,3046
+acceptable_reroute,Fixed Recovery,21,2846
+acceptable_reroute,Fixed Recovery,22,3727
+acceptable_reroute,Fixed Recovery,23,3717
+acceptable_reroute,Fixed Recovery,24,3086
+acceptable_reroute,Fixed Recovery,25,2845
+acceptable_reroute,Fixed Recovery,26,3427
+acceptable_reroute,Fixed Recovery,27,2945
+acceptable_reroute,Fixed Recovery,28,2835
+acceptable_reroute,Fixed Recovery,29,2845
+acceptable_reroute,Fixed Recovery,30,2815
+acceptable_reroute,Fixed Recovery,31,3076
+acceptable_reroute,CARE,1,4829
+acceptable_reroute,CARE,2,4789
+acceptable_reroute,CARE,3,4559
+acceptable_reroute,CARE,4,4478
+acceptable_reroute,CARE,5,4689
+acceptable_reroute,CARE,6,5180
+acceptable_reroute,CARE,7,4799
+acceptable_reroute,CARE,8,4679
+acceptable_reroute,CARE,9,4399
+acceptable_reroute,CARE,10,9528
+acceptable_reroute,CARE,11,4469
+acceptable_reroute,CARE,12,4479
+acceptable_reroute,CARE,13,4559
+acceptable_reroute,CARE,14,4568
+acceptable_reroute,CARE,15,4458
+acceptable_reroute,CARE,16,4468
+acceptable_reroute,CARE,17,5060
+acceptable_reroute,CARE,18,4518
+acceptable_reroute,CARE,19,4398
+acceptable_reroute,CARE,20,4499
+acceptable_reroute,CARE,21,4408
+acceptable_reroute,CARE,22,4459
+acceptable_reroute,CARE,23,4539
+acceptable_reroute,CARE,24,4469
+acceptable_reroute,CARE,25,4398
+acceptable_reroute,CARE,26,4459
+acceptable_reroute,CARE,27,4439
+acceptable_reroute,CARE,28,4398
+acceptable_reroute,CARE,29,4449
+acceptable_reroute,CARE,30,4629
+acceptable_reroute,CARE,31,4548
+acceptable_reroute,Bayesian Recovery,1,20258775
+acceptable_reroute,Bayesian Recovery,2,20444869
+acceptable_reroute,Bayesian Recovery,3,20197137
+acceptable_reroute,Bayesian Recovery,4,20253184
+acceptable_reroute,Bayesian Recovery,5,20234579
+acceptable_reroute,Bayesian Recovery,6,20386818
+acceptable_reroute,Bayesian Recovery,7,20333257
+acceptable_reroute,Bayesian Recovery,8,20279374
+acceptable_reroute,Bayesian Recovery,9,20349226
+acceptable_reroute,Bayesian Recovery,10,20394473
+acceptable_reroute,Bayesian Recovery,11,20319801
+acceptable_reroute,Bayesian Recovery,12,20408019
+acceptable_reroute,Bayesian Recovery,13,20573794
+acceptable_reroute,Bayesian Recovery,14,20095473
+acceptable_reroute,Bayesian Recovery,15,19994061
+acceptable_reroute,Bayesian Recovery,16,20101094
+acceptable_reroute,Bayesian Recovery,17,20026703
+acceptable_reroute,Bayesian Recovery,18,20143155
+acceptable_reroute,Bayesian Recovery,19,20099362
+acceptable_reroute,Bayesian Recovery,20,20055778
+acceptable_reroute,Bayesian Recovery,21,19983842
+acceptable_reroute,Bayesian Recovery,22,20010993
+acceptable_reroute,Bayesian Recovery,23,20025370
+acceptable_reroute,Bayesian Recovery,24,20131944
+acceptable_reroute,Bayesian Recovery,25,20111314
+acceptable_reroute,Bayesian Recovery,26,20051359
+acceptable_reroute,Bayesian Recovery,27,20122776
+acceptable_reroute,Bayesian Recovery,28,20283271
+acceptable_reroute,Bayesian Recovery,29,22243231
+acceptable_reroute,Bayesian Recovery,30,21978842
+acceptable_reroute,Bayesian Recovery,31,20129950
+over_limit_reroute,Fixed Recovery,1,3006
+over_limit_reroute,Fixed Recovery,2,3406
+over_limit_reroute,Fixed Recovery,3,3988
+over_limit_reroute,Fixed Recovery,4,3477
+over_limit_reroute,Fixed Recovery,5,3036
+over_limit_reroute,Fixed Recovery,6,2885
+over_limit_reroute,Fixed Recovery,7,2896
+over_limit_reroute,Fixed Recovery,8,3316
+over_limit_reroute,Fixed Recovery,9,2945
+over_limit_reroute,Fixed Recovery,10,2795
+over_limit_reroute,Fixed Recovery,11,2735
+over_limit_reroute,Fixed Recovery,12,2665
+over_limit_reroute,Fixed Recovery,13,2695
+over_limit_reroute,Fixed Recovery,14,2565
+over_limit_reroute,Fixed Recovery,15,2696
+over_limit_reroute,Fixed Recovery,16,2715
+over_limit_reroute,Fixed Recovery,17,2846
+over_limit_reroute,Fixed Recovery,18,2665
+over_limit_reroute,Fixed Recovery,19,2815
+over_limit_reroute,Fixed Recovery,20,2615
+over_limit_reroute,Fixed Recovery,21,2705
+over_limit_reroute,Fixed Recovery,22,2635
+over_limit_reroute,Fixed Recovery,23,2685
+over_limit_reroute,Fixed Recovery,24,2655
+over_limit_reroute,Fixed Recovery,25,2715
+over_limit_reroute,Fixed Recovery,26,2705
+over_limit_reroute,Fixed Recovery,27,2655
+over_limit_reroute,Fixed Recovery,28,2655
+over_limit_reroute,Fixed Recovery,29,2705
+over_limit_reroute,Fixed Recovery,30,2685
+over_limit_reroute,Fixed Recovery,31,2695
+over_limit_reroute,CARE,1,3657
+over_limit_reroute,CARE,2,3607
+over_limit_reroute,CARE,3,3607
+over_limit_reroute,CARE,4,3506
+over_limit_reroute,CARE,5,3466
+over_limit_reroute,CARE,6,3507
+over_limit_reroute,CARE,7,3547
+over_limit_reroute,CARE,8,3557
+over_limit_reroute,CARE,9,3496
+over_limit_reroute,CARE,10,3456
+over_limit_reroute,CARE,11,3767
+over_limit_reroute,CARE,12,3507
+over_limit_reroute,CARE,13,3477
+over_limit_reroute,CARE,14,3717
+over_limit_reroute,CARE,15,3606
+over_limit_reroute,CARE,16,3597
+over_limit_reroute,CARE,17,3637
+over_limit_reroute,CARE,18,3537
+over_limit_reroute,CARE,19,3536
+over_limit_reroute,CARE,20,3617
+over_limit_reroute,CARE,21,3457
+over_limit_reroute,CARE,22,3557
+over_limit_reroute,CARE,23,3557
+over_limit_reroute,CARE,24,3487
+over_limit_reroute,CARE,25,3517
+over_limit_reroute,CARE,26,3486
+over_limit_reroute,CARE,27,3496
+over_limit_reroute,CARE,28,3516
+over_limit_reroute,CARE,29,3506
+over_limit_reroute,CARE,30,3366
+over_limit_reroute,CARE,31,3487
+over_limit_reroute,Bayesian Recovery,1,4544022
+over_limit_reroute,Bayesian Recovery,2,4520056
+over_limit_reroute,Bayesian Recovery,3,4508705
+over_limit_reroute,Bayesian Recovery,4,4482034
+over_limit_reroute,Bayesian Recovery,5,4586474
+over_limit_reroute,Bayesian Recovery,6,4727872
+over_limit_reroute,Bayesian Recovery,7,4605599
+over_limit_reroute,Bayesian Recovery,8,4542921
+over_limit_reroute,Bayesian Recovery,9,4503505
+over_limit_reroute,Bayesian Recovery,10,4689790
+over_limit_reroute,Bayesian Recovery,11,4542249
+over_limit_reroute,Bayesian Recovery,12,4624636
+over_limit_reroute,Bayesian Recovery,13,4573719
+over_limit_reroute,Bayesian Recovery,14,4516400
+over_limit_reroute,Bayesian Recovery,15,4568348
+over_limit_reroute,Bayesian Recovery,16,4466324
+over_limit_reroute,Bayesian Recovery,17,4673870
+over_limit_reroute,Bayesian Recovery,18,4545464
+over_limit_reroute,Bayesian Recovery,19,4549362
+over_limit_reroute,Bayesian Recovery,20,4563039
+over_limit_reroute,Bayesian Recovery,21,4529264
+over_limit_reroute,Bayesian Recovery,22,4593667
+over_limit_reroute,Bayesian Recovery,23,4543371
+over_limit_reroute,Bayesian Recovery,24,4523914
+over_limit_reroute,Bayesian Recovery,25,4600520
+over_limit_reroute,Bayesian Recovery,26,4678138
+over_limit_reroute,Bayesian Recovery,27,4621369
+over_limit_reroute,Bayesian Recovery,28,4565924
+over_limit_reroute,Bayesian Recovery,29,4548350
+over_limit_reroute,Bayesian Recovery,30,4704638
+over_limit_reroute,Bayesian Recovery,31,4517962

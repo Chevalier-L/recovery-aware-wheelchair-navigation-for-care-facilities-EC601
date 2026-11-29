@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "pre_existing_paths": 485,
+  "git_state_fields": [
+    "HEAD",
+    "tag refs",
+    "tracked diff",
+    "index diff"
+  ],
+  "snapshot_sha256_before": "d573d8543d3b31fc0e95af77465014a403f2313c98d546f53acda69d99b7090b",
+  "snapshot_sha256_after": "d573d8543d3b31fc0e95af77465014a403f2313c98d546f53acda69d99b7090b",
+  "historical_numerical_replays": 0
+}

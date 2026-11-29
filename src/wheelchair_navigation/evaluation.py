@@ -105,6 +105,9 @@ def evaluate_scenario(
 ) -> tuple[ScenarioEvaluation, ...]:
     """Evaluate all profiles named by one scenario."""
 
+    if scenario.start == scenario.destination:
+        raise ValueError(f"Scenario {scenario.identifier!r}: start and destination must be different")
+
     evaluations: list[ScenarioEvaluation] = []
     for profile_name in scenario.profiles:
         profile = PROTOTYPE_PROFILES[profile_name]

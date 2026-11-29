@@ -5,7 +5,7 @@ import pytest
 
 from wheelchair_navigation.data_semantics import KNOWN, UNKNOWN
 from wheelchair_navigation.map_graph import MapFormatError, load_indoor_map
-from wheelchair_navigation.provenance import parameter_provenance_for_profile
+from wheelchair_navigation.provenance import AttributeProvenance, parameter_provenance_for_profile
 from wheelchair_navigation.routing import (
     BALANCED_PROFILE,
     evaluate_route,
@@ -69,6 +69,45 @@ def test_legacy_map_without_provenance_still_loads(example_map):
     assert record.source == UNKNOWN
     assert record.confidence == UNKNOWN
     assert record.effective_date is None
+
+
+@pytest.mark.parametrize("location", ["edge", "node"])
+def test_json_provenance_rejects_reversed_dates(tmp_path, location):
+    data = _map_with_edges([_edge("a", "b", 1)])
+    item = data["edges"][0] if location == "edge" else data["nodes"][0]
+    attribute = "slope" if location == "edge" else "wheelchair_accessible"
+    item["attribute_provenance"] = {attribute: {
+        "collected_at": "2026-10-01", "verified_at": "2026-01-01",
+    }}
+
+    with pytest.raises(MapFormatError, match="verified_at cannot precede collected_at"):
+        load_indoor_map(_write_map(tmp_path, "reversed-dates.json", data))
+
+
+@pytest.mark.parametrize("collected_at,verified_at,effective_date", [
+    (None, None, None),
+    ("2026-09-28", None, date(2026, 9, 28)),
+    (None, "2026-09-29", date(2026, 9, 29)),
+    ("2026-09-28", "2026-09-28", date(2026, 9, 28)),
+    ("2026-09-28", "2026-09-29", date(2026, 9, 29)),
+])
+def test_json_provenance_accepts_valid_or_optional_dates(
+    tmp_path, collected_at, verified_at, effective_date
+):
+    data = _map_with_edges([_edge("a", "b", 1, attribute_provenance={"slope": {
+        "collected_at": collected_at, "verified_at": verified_at,
+    }})])
+    graph = load_indoor_map(_write_map(tmp_path, "valid-dates.json", data))
+
+    assert graph["a"]["b"]["attribute_provenance"]["slope"].effective_date == effective_date
+
+
+def test_provenance_record_rejects_reversed_dates():
+    with pytest.raises(ValueError, match="verified_at cannot precede collected_at"):
+        AttributeProvenance(
+            attribute="slope", value=0, state=KNOWN,
+            collected_at=date(2026, 10, 1), verified_at=date(2026, 1, 1),
+        )
 
 
 def test_unknown_accessibility_value_keeps_explicit_unknown_provenance(

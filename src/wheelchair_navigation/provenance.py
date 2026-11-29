@@ -95,6 +95,14 @@ class AttributeProvenance:
     confidence: str = "unknown"
     notes: str = ""
 
+    def __post_init__(self) -> None:
+        if (
+            self.collected_at is not None
+            and self.verified_at is not None
+            and self.verified_at < self.collected_at
+        ):
+            raise ValueError(f"{self.attribute}: verified_at cannot precede collected_at")
+
     @property
     def effective_date(self) -> date | None:
         """Prefer the most recent verification date over collection date."""

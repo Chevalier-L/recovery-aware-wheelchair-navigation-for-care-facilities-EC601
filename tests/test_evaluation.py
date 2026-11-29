@@ -1,6 +1,29 @@
-from wheelchair_navigation.evaluation import evaluate_scenario, load_scenarios
+import json
+
+import pytest
+
+from wheelchair_navigation.evaluation import ScenarioDefinition, evaluate_scenario, load_scenarios
 from wheelchair_navigation.evaluation_cli import main
 from wheelchair_navigation.map_graph import load_indoor_map
+
+
+def test_evaluation_rejects_identical_endpoints(assisted_care_map):
+    graph = load_indoor_map(assisted_care_map)
+    scenario = ScenarioDefinition("same", "Same endpoints", "entrance", "entrance", ("balanced",))
+
+    with pytest.raises(ValueError, match="start and destination must be different"):
+        evaluate_scenario(graph, scenario)
+
+
+def test_evaluation_cli_reports_identical_endpoints(assisted_care_map, tmp_path, capsys):
+    scenarios = tmp_path / "same-endpoints.json"
+    scenarios.write_text(json.dumps({"scenarios": [{
+        "id": "same", "title": "Same endpoints", "start": "entrance",
+        "destination": "entrance", "profiles": ["balanced"],
+    }]}), encoding="utf-8")
+
+    assert main(["--map", str(assisted_care_map), "--scenarios", str(scenarios)]) == 1
+    assert "start and destination must be different" in capsys.readouterr().out
 
 
 def test_stored_scenarios_are_exactly_three_and_reproducible(

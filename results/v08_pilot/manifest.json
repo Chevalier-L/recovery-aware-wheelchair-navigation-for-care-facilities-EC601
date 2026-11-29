@@ -1,0 +1,162 @@
+{
+  "deadline_justification": "Fixed at 240 s before sampling: maximum original baseline is 8.37411897 s, leaving at least 231.625881 s for recovery. The finite window permits censoring because sampled blockage durations can reach 270 s. Not tuned to outcomes.",
+  "draw_order": "Scenario order below, then D mean, R mean, episode index; draw D, R, success each time",
+  "input_sha256": {
+    "data/assisted_care_map.json": "b4d5b0ffbd3707a9ed5847d19c3072bc874de3b5fefa363a5ea434192b05791d",
+    "data/open_rmf_clinic_l1.json": "af1923fc6f1c976123d54fe406b050353e958631b202b45029755c7744195872",
+    "data/open_rmf_clinic_l1_prototype_overlay.json": "ffc0fde0c6821317c0657bc7d4fb3a410c2029723b603ff72a11a18b28ed1c42"
+  },
+  "limitations": [
+    "All pilot settings and accessibility overlays are synthetic, not observed response data.",
+    "One selected case per stratum; differences across strata also reflect map and route differences.",
+    "50 paired episodes per cell; no population or physical safety claim.",
+    "Independent per-episode assistance; no shared caregiver queue or resource contention.",
+    "Main grid only: no additional failure-probability or deadline sensitivity checks in Step 3B."
+  ],
+  "metric_notes": "Mean delay includes censored episodes; unresolved rate is a proportion. No weighted score.",
+  "networkx_version": "3.7",
+  "profiles": {
+    "balanced": {
+      "comfortable_door_width": 0.95,
+      "comfortable_slope": 0.02,
+      "max_slope": 0.06,
+      "min_door_width": 0.8,
+      "name": "balanced",
+      "surface_factors": {
+        "difficult": 0.6,
+        "easy": 0.0,
+        "low_pile_carpet": 0.15,
+        "moderate": 0.15,
+        "rough": 0.6,
+        "smooth": 0.0
+      },
+      "unknown_data_policy": "allow_with_penalty",
+      "unknown_surface_factor": 0.3,
+      "untraversable_surfaces": [
+        "untraversable"
+      ],
+      "weights": {
+        "distance": 1.0,
+        "manual_door": 3.0,
+        "narrow_door": 4.0,
+        "slope": 100.0,
+        "surface": 1.0,
+        "unknown": 1.0
+      }
+    }
+  },
+  "python_version": "3.14.4",
+  "scenarios": [
+    {
+      "alternative_distance_m": 19.0,
+      "alternative_route": [
+        "main_junction",
+        "west_junction",
+        "lounge_shortcut",
+        "activity_room",
+        "nurse_station"
+      ],
+      "baseline_travel_time_s": 6.0,
+      "blocked_edge": [
+        "main_junction",
+        "nurse_station"
+      ],
+      "destination": "nurse_station",
+      "extra_travel_time_s": 32.0,
+      "id": "acceptable_reroute",
+      "map": "data/assisted_care_map.json",
+      "original_distance_m": 3.0,
+      "original_route": [
+        "main_junction",
+        "nurse_station"
+      ],
+      "overlay": null,
+      "profile": "balanced",
+      "start": "main_junction",
+      "stratum": "acceptable"
+    },
+    {
+      "alternative_distance_m": 81.72290063393567,
+      "alternative_route": [
+        "L1_v399",
+        "L1_v416",
+        "L1_v421",
+        "L1_v423",
+        "L1_v417",
+        "L1_v420",
+        "L1_v401"
+      ],
+      "baseline_travel_time_s": 8.374118965704229,
+      "blocked_edge": [
+        "L1_v399",
+        "L1_v401"
+      ],
+      "destination": "L1_v401",
+      "extra_travel_time_s": 155.0716823021671,
+      "id": "over_limit_reroute",
+      "map": "data/open_rmf_clinic_l1.json",
+      "original_distance_m": 4.187059482852114,
+      "original_route": [
+        "L1_v399",
+        "L1_v401"
+      ],
+      "overlay": "data/open_rmf_clinic_l1_prototype_overlay.json",
+      "profile": "balanced",
+      "start": "L1_v399",
+      "stratum": "over_limit"
+    },
+    {
+      "alternative_distance_m": null,
+      "alternative_route": null,
+      "baseline_travel_time_s": 6.0,
+      "blocked_edge": [
+        "main_junction",
+        "accessible_bathroom"
+      ],
+      "destination": "accessible_bathroom",
+      "extra_travel_time_s": null,
+      "id": "no_alternative",
+      "map": "data/assisted_care_map.json",
+      "original_distance_m": 3.0,
+      "original_route": [
+        "main_junction",
+        "accessible_bathroom"
+      ],
+      "overlay": null,
+      "profile": "balanced",
+      "start": "main_junction",
+      "stratum": "unavailable"
+    }
+  ],
+  "settings": {
+    "deadline_s": 240,
+    "delta_t_max_s": 60,
+    "distribution": "Independent Uniform(0.5 * mean, 1.5 * mean) for D and R",
+    "episodes_per_cell": 50,
+    "failure_probability": 0.1,
+    "intervention_means_s": [
+      15,
+      60,
+      180
+    ],
+    "natural_means_s": [
+      10,
+      60,
+      180
+    ],
+    "planning_time_s": 0,
+    "recovery_check_interval_s": 1,
+    "seed": 60108,
+    "speed_m_per_s": 0.5,
+    "wait_threshold_s": 30
+  },
+  "source_sha256": {
+    "src/wheelchair_navigation/data_semantics.py": "0ca561a6b3b5939aff621bfbbc9a77f80b099a5af4eea43103593999832e7b36",
+    "src/wheelchair_navigation/map_graph.py": "5e8cf390c68631c307afc11f88297cc849db51ca1191de91613a9379a93e5832",
+    "src/wheelchair_navigation/provenance.py": "3de4196ceed3b24a2dc633e93cb43791fe4b43ab3fdb566fb4c6f17e55a71078",
+    "src/wheelchair_navigation/recovery.py": "56a189155b1eb680d073376f7dcbf1cfb06e530aed3c01a16f23e54f715065f4",
+    "src/wheelchair_navigation/recovery_experiment.py": "f46db3087ee9e6b83db2e4ccfe62b98581d6a53c937df2ca1b353e4b368e7ba5",
+    "src/wheelchair_navigation/routing.py": "d9f6753b202c6657af6f1bb6f5434d8a216d929306f7fe98815f2a1038d70a0e"
+  },
+  "synthetic": true
+}

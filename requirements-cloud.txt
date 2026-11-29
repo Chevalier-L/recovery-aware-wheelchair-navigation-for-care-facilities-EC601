@@ -1,0 +1,7 @@
+# Copy to requirements.txt in the Streamlit Community Cloud release checkout.
+-e .
+streamlit==1.65.0
+matplotlib==3.11.2
+networkx==3.7
+pandas==3.0.6
+PyYAML==6.0.3
